@@ -2,31 +2,39 @@
 % Please edit documentation in R/pseudobulk.R
 \name{make_pseudobulk}
 \alias{make_pseudobulk}
-\title{Create strict cell-type pseudobulk count matrices}
+\title{Create cell-type pseudobulk count matrices}
 \usage{
 make_pseudobulk(
   seu,
-  metadata,
+  design,
   assay = "RNA",
-  min_cells_per_sample = 50,
-  min_total_cells = 200
+  min_cells_per_sample = 50L,
+  min_total_cells = 150L,
+  aggregation_method = "sum",
+  celltypes = NULL,
+  verbose = TRUE
 )
 }
 \arguments{
-\item{seu}{A Seurat object.}
+\item{seu}{A Seurat object matching \code{design}.}
 
-\item{metadata}{Output from \code{\link[=prepare_factorial_metadata]{prepare_factorial_metadata()}}.}
+\item{design}{A PASS DesignSummary object.}
 
 \item{assay}{Assay containing raw counts.}
 
 \item{min_cells_per_sample}{Minimum cells required in every sample.}
 
 \item{min_total_cells}{Minimum total cells required for a cell type.}
+
+\item{aggregation_method}{Aggregation method. Version 0.1 supports \code{sum}.}
+
+\item{celltypes}{Optional cell types to analyze.}
+
+\item{verbose}{Emit progress messages.}
 }
 \value{
-A list containing \code{pseudobulk}, \code{qc}, and \code{sample_metadata}.
+A PseudoBulk object.
 }
 \description{
-A cell type is retained only when every sample has at least the requested
-number of cells and the total cell count passes the requested threshold.
+Create cell-type pseudobulk count matrices
 }

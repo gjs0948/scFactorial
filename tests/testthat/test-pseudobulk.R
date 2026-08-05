@@ -1,73 +1,53 @@
+make_pseudobulk_fixture <- function(target_all_samples = TRUE) {
+  samples <- paste0("sample_", seq_len(12))
+  groups <- rep(c("Control", "ConditionA", "ConditionB", "Combination"), each = 3)
+  cells <- paste0("cell", seq_len(24))
+  counts <- Matrix::Matrix(
+    matrix(rep(c(1, 2), 24), nrow = 2,
+           dimnames = list(c("GeneA", "GeneB"), cells)),
+    sparse = TRUE
+  )
+  seu <- SeuratObject::CreateSeuratObject(counts = counts)
+  seu$sample_id <- rep(samples, each = 2)
+  seu$cell_type <- if (target_all_samples) "Common" else
+    c(rep("Target", 22), rep("Other", 2))
+  seu$condition_group <- rep(groups, each = 2)
+  seu
+}
+
 testthat::test_that("zero-cell samples fail strict cell-type QC", {
   testthat::skip_if_not_installed("Seurat")
   testthat::skip_if_not_installed("SeuratObject")
-
-  cells <- paste0("cell", seq_len(8))
-  counts <- Matrix::Matrix(matrix(
-    rep(c(1, 2), 8),
-    nrow = 2,
-    dimnames = list(c("GeneA", "GeneB"), cells)
-  ), sparse = TRUE)
-  seu <- SeuratObject::CreateSeuratObject(counts = counts)
-  seu$sample_id <- rep(paste0("sample_", 1:4), each = 2)
-  seu$cell_type <- c(rep("Target", 6), rep("Other", 2))
-  seu$treatment_group <- rep(
-    c("Control", "ICB", "Partner", "Combination"),
-    each = 2
-  )
-
-  metadata <- prepare_factorial_metadata(
-    seu,
-    sample_col = "sample_id",
-    celltype_col = "cell_type",
-    treatment_col = "treatment_group"
+  seu <- make_pseudobulk_fixture(FALSE)
+  design <- check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", verbose = FALSE
   )
   observed <- make_pseudobulk(
-    seu,
-    metadata,
-    min_cells_per_sample = 1,
-    min_total_cells = 1
+    seu, design, min_cells_per_sample = 1, min_total_cells = 1,
+    verbose = FALSE
   )
-  target_qc <- observed$qc[observed$qc$celltype == "Target", ]
+  target_qc <- observed$celltype_qc[observed$celltype_qc$celltype == "Target", ]
 
   testthat::expect_false(target_qc$retained)
   testthat::expect_equal(target_qc$min_cells_in_sample, 0)
-  testthat::expect_false("Target" %in% names(observed$pseudobulk))
+  testthat::expect_false("Target" %in% names(observed$counts))
 })
 
 testthat::test_that("pseudobulk preserves sample names containing underscores", {
   testthat::skip_if_not_installed("Seurat")
   testthat::skip_if_not_installed("SeuratObject")
-
-  cells <- paste0("cell", seq_len(8))
-  counts <- Matrix::Matrix(matrix(
-    rep(c(1, 2), 8),
-    nrow = 2,
-    dimnames = list(c("GeneA", "GeneB"), cells)
-  ), sparse = TRUE)
-  seu <- SeuratObject::CreateSeuratObject(counts = counts)
-  seu$sample_id <- rep(paste0("sample_", 1:4), each = 2)
-  seu$cell_type <- "Common"
-  seu$treatment_group <- rep(
-    c("Control", "ICB", "Partner", "Combination"),
-    each = 2
-  )
-
-  metadata <- prepare_factorial_metadata(
-    seu,
-    sample_col = "sample_id",
-    celltype_col = "cell_type",
-    treatment_col = "treatment_group"
+  seu <- make_pseudobulk_fixture(TRUE)
+  design <- check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", verbose = FALSE
   )
   observed <- make_pseudobulk(
-    seu,
-    metadata,
-    min_cells_per_sample = 1,
-    min_total_cells = 1
+    seu, design, min_cells_per_sample = 1, min_total_cells = 1,
+    verbose = FALSE
   )
 
   testthat::expect_identical(
-    colnames(observed$pseudobulk$Common),
-    paste0("sample_", 1:4)
+    colnames(observed$counts$Common), paste0("sample_", seq_len(12))
   )
 })

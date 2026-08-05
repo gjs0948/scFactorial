@@ -50,3 +50,12 @@
   }
   dplyr::bind_rows(x)
 }
+
+.scf_empty_failures <- function() {
+  data.frame(
+    celltype = character(),
+    stage = character(),
+    error = character(),
+    stringsAsFactors = FALSE
+  )
+}

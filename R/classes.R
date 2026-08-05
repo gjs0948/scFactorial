@@ -550,8 +550,12 @@ validate_analysis_result <- function(x) {
       .scf_stop("`", field, "` must be NULL or a ", expected_classes[[field]], " object.")
     }
   }
-  if (x$design$status != "FAIL" && (is.null(x$pseudobulk) || is.null(x$interaction))) {
-    .scf_stop("A non-failing analysis requires pseudobulk and interaction stages.")
+  if (x$design$status != "FAIL" && is.null(x$pseudobulk)) {
+    .scf_stop("A passing design requires a pseudobulk stage.")
+  }
+  if (!is.null(x$pseudobulk) && x$pseudobulk$status != "FAIL" &&
+      is.null(x$interaction)) {
+    .scf_stop("A non-failing pseudobulk stage requires an interaction stage.")
   }
   stages <- x[c("design", "pseudobulk", "interaction", "enrichment", "drug", "meta")]
   .scf_expect_status(x, .scf_analysis_status(stages))
@@ -575,8 +579,14 @@ validate_analysis_result <- function(x) {
   if (stages$design$status == "FAIL") {
     return("FAIL")
   }
-  if (is.null(stages$pseudobulk) || is.null(stages$interaction)) {
-    .scf_stop("A passing design requires pseudobulk and interaction stages.")
+  if (is.null(stages$pseudobulk)) {
+    .scf_stop("A passing design requires a pseudobulk stage.")
+  }
+  if (stages$pseudobulk$status == "FAIL") {
+    return("FAIL")
+  }
+  if (is.null(stages$interaction)) {
+    .scf_stop("A non-failing pseudobulk stage requires an interaction stage.")
   }
   required_status <- c(stages$pseudobulk$status, stages$interaction$status)
   if (any(required_status == "FAIL")) {

@@ -1,0 +1,78 @@
+---
+title: "scFactorial API and Object Flow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{scFactorial API and Object Flow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+`scFactorial` uses canonical condition labels `Control`, `ConditionA`,
+`ConditionB`, and `Combination`. Observed labels can be converted with the
+named `condition_map` argument to `check_design()` or `run_scfactorial()`.
+
+## Single-study flow
+
+```text
+Seurat
+  -> check_design()       -> DesignSummary
+  -> make_pseudobulk()    -> PseudoBulk
+  -> fit_interaction()    -> InteractionResult
+  -> run_enrichment()     -> EnrichmentResult (optional)
+  -> run_drug_reposition()-> DrugResult (optional)
+```
+
+The convenience entry point runs the required stages and optional enrichment:
+
+```{r, eval=FALSE}
+analysis <- run_scfactorial(
+  seu,
+  sample_col = "sample",
+  condition_col = "condition",
+  celltype_col = "celltype",
+  min_samples_per_condition = 3L,
+  min_cells_per_sample = 50L,
+  min_total_cells = 150L,
+  min_count = 10L,
+  alpha = 0.05,
+  gene_sets = pathways
+)
+```
+
+An invalid design or a pseudobulk result with no retained cell type produces a
+valid `AnalysisResult` with status `FAIL`; downstream modeling is not attempted.
+An unbalanced design is valid when all four groups meet the minimum sample
+count, and is recorded as a warning.
+
+`AnalysisResult` is the only object that nests stage objects. Stage objects do
+not retain their upstream objects. Optional stages can be attached explicitly
+with `add_analysis_stage()`.
+
+## Cross-study flow
+
+Meta-analysis accepts fitted results, not Seurat objects:
+
+```{r, eval=FALSE}
+interactions <- list(
+  study_1 = analysis_1$interaction,
+  study_2 = analysis_2$interaction,
+  study_3 = analysis_3$interaction
+)
+meta <- meta_interaction(interactions, method = "REML", min_studies = 3L)
+meta_gsea <- run_enrichment(meta, gene_sets = pathways)
+```
+
+Cell types and genes are matched automatically. Models use interaction
+`log2_fold_change` and `standard_error`. Meta P values are adjusted with BH
+across all successfully fitted genes separately within each cell type.
+
+## Accessors and persistence
+
+Use `get_counts()`, `get_effects()`, `get_models()`, `get_enrichment()`,
+`get_drugs()`, and `get_meta()` to access stage content. Use
+`save_scfactorial()` and `read_scfactorial()` for schema-validated RDS
+persistence.

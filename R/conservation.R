@@ -4,7 +4,6 @@
 #' @param celltype Cell-type name to extract.
 #'
 #' @return A named list containing datasets in which the cell type is present.
-#' @export
 extract_celltype_results <- function(interaction_results, celltype) {
   .scf_assert_named_list(interaction_results, "interaction_results")
   extracted <- lapply(interaction_results, function(dataset) dataset[[celltype]])
@@ -18,7 +17,6 @@ extract_celltype_results <- function(interaction_results, celltype) {
 #' @param result Result component to use.
 #'
 #' @return A data frame with one row per gene and one column per dataset.
-#' @export
 build_gene_matrix <- function(
     celltype_results,
     value = "log2FoldChange",
@@ -49,7 +47,6 @@ build_gene_matrix <- function(
 #' @param min_datasets Minimum number of datasets in which a gene is observed.
 #'
 #' @return A data frame ranked by absolute conservation score.
-#' @export
 find_conserved_genes <- function(
     logfc_matrix,
     padj_matrix,
@@ -100,7 +97,6 @@ find_conserved_genes <- function(
 #' @param max_size Maximum pathway size.
 #'
 #' @return A data frame containing dataset-specific NES and adjusted P values.
-#' @export
 build_gsea_matrix <- function(
     celltype_results,
     pathways,
@@ -139,7 +135,6 @@ build_gsea_matrix <- function(
 #' @param min_datasets Minimum number of datasets in which a pathway appears.
 #'
 #' @return A data frame ranked by absolute conservation score.
-#' @export
 find_conserved_pathways <- function(
     gsea_matrix,
     padj_cutoff = 0.05,
@@ -194,7 +189,6 @@ find_conserved_pathways <- function(
 #' @param max_size Maximum fgsea pathway size.
 #'
 #' @return Gene matrices, GSEA matrices, and conservation result tables.
-#' @export
 run_conservation_analysis <- function(
     celltype_results,
     hallmark_pathways,
@@ -244,4 +238,3 @@ run_conservation_analysis <- function(
   storage.mode(padj) <- "double"
   list(identifier = value_matrix[[identifier]], values = values, padj = padj)
 }
-

@@ -1,196 +1,186 @@
-#' Build a gene-level Meta-analysis input table
+#' Run cross-study interaction meta-analysis
 #'
-#' @param celltype_results Named dataset-level DESeq2 results for one cell type.
-#' @param result Result component containing the interaction coefficient.
+#' @param interactions A named list of InteractionResult objects. Names are
+#'   unique study identifiers.
+#' @param method Random-effects estimator. Version 0.1 supports `REML`.
+#' @param min_studies Minimum studies required for each cell type and gene.
+#' @param celltypes Optional cell types to analyze.
+#' @param p_adjust_method Multiple-testing method applied within each cell type.
+#' @param verbose Emit progress messages.
 #'
-#' @return A long data frame containing gene, beta, SE, and dataset.
+#' @return A MetaResult object.
 #' @export
-build_meta_table <- function(
-    celltype_results,
-    result = "res_interaction") {
-  .scf_assert_named_list(celltype_results, "celltype_results")
-  rows <- Map(
-    function(dataset_result, dataset_name) {
-      if (!result %in% names(dataset_result)) {
-        .scf_stop("Dataset `", dataset_name, "` has no `", result, "` component.")
-      }
-      table <- dataset_result[[result]]
-      .scf_assert_columns(
-        table,
-        c("gene", "log2FoldChange", "lfcSE"),
-        paste0("result for ", dataset_name)
-      )
-      data.frame(
-        gene = as.character(table$gene),
-        beta = as.numeric(table$log2FoldChange),
-        se = as.numeric(table$lfcSE),
-        dataset = dataset_name,
-        stringsAsFactors = FALSE
-      )
-    },
-    celltype_results,
-    names(celltype_results)
-  )
-  dplyr::bind_rows(rows)
-}
-
-#' Run gene-wise random-effects Meta-analysis
-#'
-#' Fits a REML random-effects model to each gene and performs BH correction
-#' across all successfully fitted genes.
-#'
-#' @param meta_table Output from [build_meta_table()].
-#' @param min_studies Minimum number of valid datasets required per gene.
-#' @param p_adjust_method Method passed to [stats::p.adjust()]. Defaults to BH.
-#'
-#' @return A list with BH-adjusted `summary`, per-gene `detail`, and `failures`.
-#' @export
-run_random_effects_meta <- function(
-    meta_table,
-    min_studies = 3,
-    p_adjust_method = "BH") {
-  .scf_require_namespace("metafor")
-  .scf_assert_columns(meta_table, c("gene", "beta", "se", "dataset"), "meta_table")
-  if (!is.numeric(min_studies) || length(min_studies) != 1L ||
-      is.na(min_studies) || min_studies < 2) {
-    .scf_stop("`min_studies` must be one number greater than or equal to 2.")
+meta_interaction <- function(
+    interactions,
+    method = "REML",
+    min_studies = 3L,
+    celltypes = NULL,
+    p_adjust_method = "BH",
+    verbose = TRUE) {
+  .scf_assert_named_list(interactions, "interactions")
+  if (length(interactions) < 3L || anyDuplicated(names(interactions))) {
+    .scf_stop("`interactions` must contain at least three uniquely named studies.")
+  }
+  for (study in names(interactions)) {
+    if (!inherits(interactions[[study]], "InteractionResult")) {
+      .scf_stop("Study `", study, "` is not an InteractionResult object.")
+    }
+    validate_interaction_result(interactions[[study]])
+  }
+  if (!identical(method, "REML")) {
+    .scf_stop("Version 0.1 supports only `method = \"REML\"`.")
   }
   if (!p_adjust_method %in% stats::p.adjust.methods) {
     .scf_stop("Unknown `p_adjust_method`: ", p_adjust_method, ".")
   }
+  .scf_assert_scalar(verbose, "verbose", "logical")
+  if (!is.numeric(min_studies) || length(min_studies) != 1L ||
+      is.na(min_studies) || min_studies < 3L || min_studies %% 1 != 0) {
+    .scf_stop("`min_studies` must be one integer greater than or equal to 3.")
+  }
+  .scf_require_namespace("metafor")
 
-  gene_tables <- split(meta_table, meta_table$gene)
-  details <- list()
+  presence <- lapply(interactions, function(x) x$successful_celltypes)
+  all_celltypes <- sort(unique(unlist(presence, use.names = FALSE)))
+  if (!is.null(celltypes)) {
+    unknown <- setdiff(celltypes, all_celltypes)
+    if (length(unknown) > 0L) {
+      .scf_stop("Unknown cell type(s): ", paste(unknown, collapse = ", "), ".")
+    }
+    all_celltypes <- unique(as.character(celltypes))
+  }
+  n_studies <- vapply(
+    all_celltypes,
+    function(celltype) sum(vapply(presence, function(x) celltype %in% x, logical(1))),
+    integer(1)
+  )
+  availability <- data.frame(
+    celltype = all_celltypes,
+    n_studies = unname(n_studies),
+    eligible = unname(n_studies) >= min_studies,
+    stringsAsFactors = FALSE
+  )
+  eligible <- availability$celltype[availability$eligible]
+  results <- list()
   failures <- list()
-  for (gene in names(gene_tables)) {
-    gene_data <- gene_tables[[gene]]
-    gene_data <- gene_data[
-      is.finite(gene_data$beta) & is.finite(gene_data$se) & gene_data$se > 0,
+  messages <- list()
+  for (celltype in eligible) {
+    if (verbose) message("Running REML meta-analysis: ", celltype)
+    study_tables <- lapply(names(interactions), function(study) {
+      interaction <- interactions[[study]]
+      if (!celltype %in% interaction$successful_celltypes) return(NULL)
+      table <- interaction$celltype_results[[celltype]]$effects$interaction
+      data.frame(
+        gene = table$gene,
+        study = study,
+        effect = table$log2_fold_change,
+        standard_error = table$standard_error,
+        stringsAsFactors = FALSE
+      )
+    })
+    study_data <- dplyr::bind_rows(study_tables)
+    study_data <- study_data[
+      is.finite(study_data$effect) & is.finite(study_data$standard_error) &
+        study_data$standard_error > 0,
       ,
       drop = FALSE
     ]
-    if (nrow(gene_data) < min_studies) {
-      next
+    gene_tables <- split(study_data, study_data$gene)
+    summaries <- list()
+    models <- list()
+    leave_one_out <- list()
+    for (gene in names(gene_tables)) {
+      gene_data <- gene_tables[[gene]]
+      if (length(unique(gene_data$study)) < min_studies) next
+      fit <- tryCatch(
+        .scf_fit_meta_gene(gene_data, method),
+        error = function(error) error
+      )
+      if (inherits(fit, "error")) {
+        messages[[paste(celltype, gene, sep = "::")]] <- data.frame(
+          level = "WARNING",
+          stage = "meta",
+          item = paste(celltype, gene, sep = "/"),
+          message = conditionMessage(fit),
+          stringsAsFactors = FALSE
+        )
+        next
+      }
+      summaries[[gene]] <- fit$summary
+      models[[gene]] <- fit$model
+      leave_one_out[[gene]] <- fit$leave_one_out
     }
-    fit <- tryCatch(.meta_one_gene(gene_data), error = function(error) error)
-    if (inherits(fit, "error")) {
-      failures[[gene]] <- data.frame(
-        gene = gene,
-        stage = "random_effects_meta",
-        error = conditionMessage(fit),
+    summary <- dplyr::bind_rows(summaries)
+    if (nrow(summary) == 0L) {
+      failures[[celltype]] <- data.frame(
+        celltype = celltype,
+        stage = "meta",
+        error = "No genes met the study-count and model-fitting requirements.",
         stringsAsFactors = FALSE
       )
       next
     }
-    fit$summary$gene <- gene
-    details[[gene]] <- fit
+    summary$fdr <- stats::p.adjust(summary$p_value, method = p_adjust_method)
+    summary <- summary[order(summary$fdr, summary$p_value, na.last = TRUE), .scf_meta_columns]
+    results[[celltype]] <- list(
+      summary = summary,
+      models = models,
+      leave_one_out = leave_one_out,
+      study_data = study_data
+    )
   }
-
-  summary <- .scf_bind_rows(lapply(details, `[[`, "summary"))
-  if (nrow(summary) > 0L) {
-    summary <- .adjust_meta_pvalues(summary, method = p_adjust_method)
-    summary <- summary[
-      order(summary$padj, summary$pvalue, na.last = TRUE),
-      c("gene", setdiff(colnames(summary), "gene")),
-      drop = FALSE
-    ]
-    rownames(summary) <- NULL
-  }
-  message(
-    "Random-effects Meta-analysis fitted ", nrow(summary),
-    " genes; BH correction applied across successful fits."
-  )
-  list(
-    summary = summary,
-    detail = details,
-    failures = .scf_bind_rows(failures),
-    p_adjust_method = p_adjust_method
-  )
-}
-
-.adjust_meta_pvalues <- function(summary, method = "BH") {
-  .scf_assert_columns(summary, "pvalue", "meta summary")
-  summary$padj <- stats::p.adjust(summary$pvalue, method = method)
-  summary
-}
-
-#' Run GSEA on pooled random-effects estimates
-#'
-#' This performs GSEA on gene-level pooled effects. It does not treat pathway
-#' NES values as effect sizes in a pathway-level random-effects model.
-#'
-#' @param meta_result Output from [run_random_effects_meta()].
-#' @param hallmark_pathways Named Hallmark gene sets, or `NULL`.
-#' @param immport_pathways Named ImmPort gene sets, or `NULL`.
-#' @param rank_by Meta summary column used to rank genes.
-#' @param min_size Minimum pathway size.
-#' @param max_size Maximum pathway size.
-#' @param ... Additional arguments passed to [run_gsea()].
-#'
-#' @return Hallmark and/or ImmPort fgsea results based on pooled effects.
-#' @export
-run_meta_gsea <- function(
-    meta_result,
-    hallmark_pathways = NULL,
-    immport_pathways = NULL,
-    rank_by = "pooled_beta",
-    min_size = 10,
-    max_size = 500,
-    ...) {
-  if (!is.list(meta_result) || !"summary" %in% names(meta_result)) {
-    .scf_stop("`meta_result` must be output from `run_random_effects_meta()`." )
-  }
-  ranked <- make_ranked_gene_list(
-    meta_result$summary,
-    gene_col = "gene",
-    score_col = rank_by
-  )
-  run_gsea(
-    stats = ranked,
-    hallmark_pathways = hallmark_pathways,
-    immport_pathways = immport_pathways,
-    min_size = min_size,
-    max_size = max_size,
-    ...
+  .new_meta_result(
+    method = method,
+    study_ids = names(interactions),
+    celltype_availability = availability,
+    celltype_results = results,
+    failures = if (length(failures) > 0L) .scf_bind_rows(failures) else .scf_empty_failures(),
+    parameters = list(
+      method = method,
+      min_studies = as.integer(min_studies),
+      celltypes = celltypes,
+      p_adjust_method = p_adjust_method
+    ),
+    provenance = .scf_new_provenance(match.call()),
+    messages = if (length(messages) > 0L) .scf_bind_rows(messages) else NULL
   )
 }
 
-.direction_consistency <- function(beta) {
-  signs <- sign(beta)
-  signs <- signs[signs != 0]
-  if (length(signs) == 0L) {
-    return(NA_real_)
-  }
-  max(mean(signs > 0), mean(signs < 0))
-}
-
-.meta_one_gene <- function(data) {
+.scf_fit_meta_gene <- function(data, method) {
   fit <- metafor::rma(
-    yi = beta,
-    sei = se,
-    data = data,
-    method = "REML"
+    yi = data$effect,
+    sei = data$standard_error,
+    slab = data$study,
+    method = method
   )
   summary <- data.frame(
-    pooled_beta = as.numeric(fit$b),
-    pooled_se = as.numeric(fit$se),
-    ci.lb = as.numeric(fit$ci.lb),
-    ci.ub = as.numeric(fit$ci.ub),
-    zval = as.numeric(fit$zval),
-    pvalue = as.numeric(fit$pval),
+    gene = data$gene[[1L]],
+    consensus_effect = as.numeric(fit$b),
+    standard_error = as.numeric(fit$se),
+    ci_lower = as.numeric(fit$ci.lb),
+    ci_upper = as.numeric(fit$ci.ub),
+    statistic = as.numeric(fit$zval),
+    p_value = as.numeric(fit$pval),
+    fdr = NA_real_,
     tau2 = as.numeric(fit$tau2),
-    I2 = as.numeric(fit$I2),
-    H2 = as.numeric(fit$H2),
-    QE = as.numeric(fit$QE),
-    QEp = as.numeric(fit$QEp),
-    k = as.integer(fit$k),
-    consistency = .direction_consistency(data$beta),
+    i2 = as.numeric(fit$I2),
+    h2 = as.numeric(fit$H2),
+    qe = as.numeric(fit$QE),
+    qe_p_value = as.numeric(fit$QEp),
+    n_studies = as.integer(fit$k),
+    direction_consistency = .scf_direction_consistency(data$effect),
     stringsAsFactors = FALSE
   )
   list(
     summary = summary,
     model = fit,
-    leave1out = metafor::leave1out(fit),
-    forest_data = data
+    leave_one_out = metafor::leave1out(fit)
   )
+}
+
+.scf_direction_consistency <- function(effect) {
+  signs <- sign(effect)
+  signs <- signs[signs != 0]
+  if (length(signs) == 0L) return(NA_real_)
+  max(mean(signs > 0), mean(signs < 0))
 }
