@@ -1,0 +1,39 @@
+Package: scFactorial
+Title: Factorial Interaction Analysis for Single-Cell RNA Sequencing
+Version: 0.1.0.9000
+Authors@R:
+    person("scFactorial", "Developers",
+           email = "scfactorial@example.org",
+           role = c("aut", "cre"))
+Description: Provides a modular framework for pseudobulk interaction analysis
+    of single-cell RNA sequencing experiments with a two-by-two factorial
+    design. The workflow validates experimental designs, aggregates counts by
+    biological sample and cell type, estimates main and interaction effects,
+    performs gene-set enrichment, and supports optional cross-study
+    random-effects meta-analysis and drug repositioning.
+License: MIT + file LICENSE
+URL: https://github.com/gaojs/scFactorial
+BugReports: https://github.com/gaojs/scFactorial/issues
+Encoding: UTF-8
+LazyData: false
+Depends:
+    R (>= 4.3.0)
+Imports:
+    DESeq2,
+    dplyr,
+    fgsea,
+    metafor,
+    Seurat,
+    SeuratObject,
+    stats,
+    utils
+Suggests:
+    Asgard,
+    knitr,
+    pkgdown,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

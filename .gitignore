@@ -1,0 +1,17 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.agents/
+.codex/
+*.Rcheck/
+*.tar.gz
+docs/
+results/
+test/*.rds
+test/*.RDS
+dev/**/*.rds
+dev/**/*.RDS
+inst/extdata/*.rds
+inst/extdata/*.RDS
+.DS_Store

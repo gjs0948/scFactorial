@@ -1,0 +1,32 @@
+url: https://gaojs.github.io/scFactorial/
+
+template:
+  bootstrap: 5
+
+reference:
+- title: Experimental design
+  contents:
+  - prepare_factorial_metadata
+- title: Pseudobulk and interaction analysis
+  contents:
+  - make_pseudobulk
+  - run_interaction_deseq2
+  - run_celltype_interactions
+  - annotate_interaction_deg
+- title: Enrichment
+  contents:
+  - make_ranked_gene_list
+  - run_fgsea_collection
+  - run_gsea
+- title: Cross-study analysis
+  contents:
+  - extract_celltype_results
+  - build_gene_matrix
+  - find_conserved_genes
+  - build_gsea_matrix
+  - find_conserved_pathways
+  - run_conservation_analysis
+  - build_meta_table
+  - run_random_effects_meta
+  - run_meta_gsea
+
