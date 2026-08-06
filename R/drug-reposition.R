@@ -155,6 +155,24 @@ run_drug_reposition <- function(
   )
 }
 
+#' Build ASGARD signatures from factorial effects
+#'
+#' @param interaction An InteractionResult object.
+#' @param effect Factorial effect used as the signature.
+#' @param gene_map Optional named character vector mapping input symbols to
+#'   ASGARD-compatible human symbols.
+#'
+#' @return A named list of ASGARD signature data frames.
+#' @export
+build_drug_signatures <- function(
+    interaction,
+    effect = c("interaction", "main_a", "main_b"),
+    gene_map = NULL) {
+  validate_interaction_result(interaction)
+  effect <- match.arg(effect)
+  .scf_as_asgard_signatures(interaction, effect, gene_map)
+}
+
 .scf_name_asgard_celltypes <- function(x, celltypes) {
   if (!is.list(x) || length(x) != length(celltypes)) {
     .scf_stop("ASGARD GetDrug output must contain one table per input cell type.")

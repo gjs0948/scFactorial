@@ -29,6 +29,7 @@ reference:
   - get_enrichment
 - title: Drug repositioning
   contents:
+  - build_drug_signatures
   - run_drug_reposition
   - score_positive_simulation
   - get_drugs

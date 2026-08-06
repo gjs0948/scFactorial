@@ -13,6 +13,7 @@ synthesis of 2 x 2 factorial single-cell RNA-seq experiments.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://gaojs.github.io/scFactorial/}
   \item \url{https://github.com/gaojs/scFactorial}
   \item Report bugs at \url{https://github.com/gaojs/scFactorial/issues}
 }

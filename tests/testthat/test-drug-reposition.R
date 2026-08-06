@@ -23,6 +23,14 @@ testthat::test_that("ASGARD signatures map genes and retain the strongest duplic
   testthat::expect_false(anyDuplicated(rownames(signatures[[1]])) > 0L)
 })
 
+testthat::test_that("public signature builder returns ASGARD tables", {
+  signatures <- scFactorial::build_drug_signatures(
+    mock_interaction_result(), effect = "interaction"
+  )
+  testthat::expect_named(signatures, "T cells")
+  testthat::expect_named(signatures[[1]], c("score", "P.Value", "adj.P.Val"))
+})
+
 testthat::test_that("ASGARD signature gene maps are validated", {
   interaction <- mock_interaction_result()
   testthat::expect_error(
