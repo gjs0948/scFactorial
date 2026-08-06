@@ -134,3 +134,18 @@ fit_interaction <- function(
     row.names = NULL
   )
 }
+
+# Internal compatibility helper for legacy DESeq2-style result tables.
+annotate_interaction_deg <- function(result_table, padj_cutoff = 0.05, lfc_cutoff = 1) {
+  .scf_assert_columns(result_table, c("log2FoldChange", "padj"), "result_table")
+  significant <- !is.na(result_table$padj) &
+    result_table$padj < padj_cutoff &
+    abs(result_table$log2FoldChange) > lfc_cutoff
+  result_table$significant <- significant
+  result_table$direction <- ifelse(
+    significant & result_table$log2FoldChange > 0,
+    "Up",
+    ifelse(significant & result_table$log2FoldChange < 0, "Down", "NS")
+  )
+  result_table
+}

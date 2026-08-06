@@ -25,6 +25,7 @@ run_scfactorial(
   min_size = 10L,
   max_size = 500L,
   fgsea_args = list(),
+  enrichment_seed = 1L,
   verbose = TRUE
 )
 }
@@ -60,6 +61,8 @@ run_scfactorial(
 \item{min_size, max_size}{Gene-set size limits.}
 
 \item{fgsea_args}{Additional arguments passed to fgsea.}
+
+\item{enrichment_seed}{Integer seed used by fgsea.}
 
 \item{verbose}{Emit progress messages.}
 }

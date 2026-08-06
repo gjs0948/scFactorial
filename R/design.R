@@ -51,12 +51,17 @@ check_design <- function(
   )
 
   qc <- list()
+  missing_metadata <- !stats::complete.cases(
+    cell_metadata[c("sample", "condition_input", "celltype")]
+  )
+  empty_metadata <- is.na(cell_metadata$sample) | !nzchar(cell_metadata$sample) |
+    is.na(cell_metadata$condition_input) | !nzchar(cell_metadata$condition_input) |
+    is.na(cell_metadata$celltype) | !nzchar(cell_metadata$celltype)
   qc[["complete_metadata"]] <- .scf_qc_row(
     "complete_metadata",
-    !anyNA(cell_metadata[c("sample", "condition_input", "celltype")]) &&
-      all(nzchar(cell_metadata$sample)) && all(nzchar(cell_metadata$celltype)),
+    !any(missing_metadata | empty_metadata),
     "ERROR",
-    sum(!stats::complete.cases(cell_metadata[c("sample", "condition_input", "celltype")])),
+    sum(missing_metadata | empty_metadata),
     0,
     "Every cell must have sample, condition, and cell-type metadata."
   )
@@ -115,6 +120,15 @@ check_design <- function(
     "equal sample counts",
     "Unequal condition sizes are supported but the design is unbalanced."
   )
+  sample_cell_total <- sum(group_counts)
+  qc[["sample_summary_matches_cells"]] <- .scf_qc_row(
+    "sample_summary_matches_cells",
+    sample_cell_total == nrow(sample_pairs),
+    "ERROR",
+    sample_cell_total,
+    nrow(sample_pairs),
+    "Sample-condition summary must contain one row per unique biological sample."
+  )
   qc <- dplyr::bind_rows(qc)
 
   nonconflicting <- !sample_pairs$sample %in% conflicting_samples
@@ -168,6 +182,34 @@ check_design <- function(
     )
   }
   standardized_cells <- cell_metadata[c("cell", "sample", "condition", "celltype")]
+  summarized_cell_total <- sum(design_table$n_cells)
+  qc <- dplyr::bind_rows(
+    qc,
+    .scf_qc_row(
+      "design_table_matches_cells",
+      summarized_cell_total == sum(!is.na(cell_metadata$condition)),
+      "ERROR",
+      summarized_cell_total,
+      sum(!is.na(cell_metadata$condition)),
+      "Design-table cell totals must match the number of cells with mapped conditions."
+    ),
+    .scf_qc_row(
+      "celltype_summary_matches_cells",
+      sum(celltype_summary$n_cells, na.rm = TRUE) == sum(complete_celltype),
+      "ERROR",
+      sum(celltype_summary$n_cells, na.rm = TRUE),
+      sum(complete_celltype),
+      "Cell-type summary totals must match the number of fully annotated cells."
+    ),
+    .scf_qc_row(
+      "sample_cells_match_annotations",
+      sum(sample_summary$n_cells) == sum(!is.na(cell_metadata$sample) & nzchar(cell_metadata$sample)),
+      "ERROR",
+      sum(sample_summary$n_cells),
+      sum(!is.na(cell_metadata$sample) & nzchar(cell_metadata$sample)),
+      "Sample-level cell totals must match the number of cells with valid sample annotations."
+    )
+  )
   messages <- .scf_messages_from_qc(qc, "design")
   result <- .new_design_summary(
     design_table = design_table,

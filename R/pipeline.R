@@ -16,6 +16,7 @@
 #' @param enrichment_effect Effect used for enrichment ranking.
 #' @param min_size,max_size Gene-set size limits.
 #' @param fgsea_args Additional arguments passed to fgsea.
+#' @param enrichment_seed Integer seed used by fgsea.
 #' @param verbose Emit progress messages.
 #'
 #' @return An AnalysisResult. A failed design or pseudobulk stage is returned
@@ -42,6 +43,7 @@ run_scfactorial <- function(
     min_size = 10L,
     max_size = 500L,
     fgsea_args = list(),
+    enrichment_seed = 1L,
     verbose = TRUE) {
   pipeline_call <- match.call()
   design <- check_design(
@@ -99,6 +101,7 @@ run_scfactorial <- function(
       min_size = min_size,
       max_size = max_size,
       fgsea_args = fgsea_args,
+      seed = enrichment_seed,
       verbose = verbose
     )
   }
@@ -145,9 +148,9 @@ add_analysis_stage <- function(analysis, stage, overwrite = FALSE) {
   analysis$status <- .scf_analysis_status(
     analysis[c("design", "pseudobulk", "interaction", "enrichment", "drug", "meta")]
   )
-  analysis$messages <- .scf_collect_stage_messages(
+  analysis["messages"] <- list(.scf_collect_stage_messages(
     analysis[c("design", "pseudobulk", "interaction", "enrichment", "drug", "meta")]
-  )
+  ))
   validate_analysis_result(analysis)
   analysis
 }

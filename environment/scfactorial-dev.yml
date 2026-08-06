@@ -1,0 +1,19 @@
+name: scfactorial-dev
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base>=4.5
+  - r-devtools
+  - r-testthat
+  - r-roxygen2
+  - r-rmarkdown
+  - r-pkgdown
+  - r-seurat
+  - r-seuratobject
+  - r-matrix
+  - bioconductor-deseq2
+  - bioconductor-fgsea
+  - r-metafor
+  - r-msigdbr
+

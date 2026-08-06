@@ -11,6 +11,7 @@ run_drug_reposition(
   cases,
   reference_profiles,
   gctx_paths,
+  gene_map = NULL,
   method = "ASGARD",
   connectivity = c("negative", "positive"),
   drug_type = "FDA",
@@ -32,6 +33,9 @@ run_drug_reposition(
 or a directory containing \verb{<tissue>_cmap.ref.profiles.rds}.}
 
 \item{gctx_paths}{Named list with \code{gse92742} and \code{gse70138} GCTX paths.}
+
+\item{gene_map}{Optional named character vector mapping input gene symbols to
+the gene symbols used by ASGARD, for example mouse to human symbols.}
 
 \item{method}{Drug-repositioning method. Version 0.1 supports \code{ASGARD}.}
 

@@ -16,6 +16,7 @@ run_enrichment(x, ...)
   min_size = 10L,
   max_size = 500L,
   fgsea_args = list(),
+  seed = 1L,
   verbose = TRUE,
   ...
 )
@@ -27,6 +28,7 @@ run_enrichment(x, ...)
   min_size = 10L,
   max_size = 500L,
   fgsea_args = list(),
+  seed = 1L,
   verbose = TRUE,
   ...
 )
@@ -47,6 +49,8 @@ run_enrichment(x, ...)
 \item{max_size}{Maximum pathway size.}
 
 \item{fgsea_args}{Additional named arguments passed to \code{\link[fgsea:fgsea]{fgsea::fgsea()}}.}
+
+\item{seed}{Integer random seed. The calling RNG state is restored on exit.}
 
 \item{verbose}{Emit progress messages.}
 }

@@ -4,7 +4,7 @@
 \alias{summary.scFactorialResult}
 \title{Summarize a scFactorial result object}
 \usage{
-summary.scFactorialResult(object, ...)
+\method{summary}{scFactorialResult}(object, ...)
 }
 \arguments{
 \item{object}{A scFactorial result object.}

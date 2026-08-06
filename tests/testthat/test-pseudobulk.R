@@ -19,11 +19,11 @@ testthat::test_that("zero-cell samples fail strict cell-type QC", {
   testthat::skip_if_not_installed("Seurat")
   testthat::skip_if_not_installed("SeuratObject")
   seu <- make_pseudobulk_fixture(FALSE)
-  design <- check_design(
+  design <- scFactorial::check_design(
     seu, sample_col = "sample_id", condition_col = "condition_group",
     celltype_col = "cell_type", verbose = FALSE
   )
-  observed <- make_pseudobulk(
+  observed <- scFactorial::make_pseudobulk(
     seu, design, min_cells_per_sample = 1, min_total_cells = 1,
     verbose = FALSE
   )
@@ -38,11 +38,11 @@ testthat::test_that("pseudobulk preserves sample names containing underscores", 
   testthat::skip_if_not_installed("Seurat")
   testthat::skip_if_not_installed("SeuratObject")
   seu <- make_pseudobulk_fixture(TRUE)
-  design <- check_design(
+  design <- scFactorial::check_design(
     seu, sample_col = "sample_id", condition_col = "condition_group",
     celltype_col = "cell_type", verbose = FALSE
   )
-  observed <- make_pseudobulk(
+  observed <- scFactorial::make_pseudobulk(
     seu, design, min_cells_per_sample = 1, min_total_cells = 1,
     verbose = FALSE
   )
@@ -50,4 +50,73 @@ testthat::test_that("pseudobulk preserves sample names containing underscores", 
   testthat::expect_identical(
     colnames(observed$counts$Common), paste0("sample_", seq_len(12))
   )
+})
+
+testthat::test_that("pseudobulk columns follow design sample order and retain integer counts", {
+  testthat::skip_if_not_installed("Seurat")
+  testthat::skip_if_not_installed("SeuratObject")
+  seu <- make_pseudobulk_fixture(TRUE)
+  design <- scFactorial::check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", verbose = FALSE
+  )
+  design$sample_summary <- design$sample_summary[c(12:1), ]
+  observed <- scFactorial::make_pseudobulk(
+    seu, design, min_cells_per_sample = 1, min_total_cells = 1,
+    verbose = FALSE
+  )
+
+  testthat::expect_identical(colnames(observed$counts$Common), design$sample_summary$sample)
+  testthat::expect_true(all(observed$counts$Common >= 0))
+  testthat::expect_false(anyNA(observed$counts$Common))
+  testthat::expect_true(all(observed$counts$Common@x == round(observed$counts$Common@x)))
+})
+
+testthat::test_that("pseudobulk exactly matches direct single-cell sums", {
+  testthat::skip_if_not_installed("Seurat")
+  testthat::skip_if_not_installed("SeuratObject")
+  seu <- make_pseudobulk_fixture(TRUE)
+  design <- scFactorial::check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", verbose = FALSE
+  )
+  observed <- scFactorial::make_pseudobulk(
+    seu, design, min_cells_per_sample = 1, min_total_cells = 1,
+    verbose = FALSE
+  )
+  counts <- scFactorial:::.scf_get_assay_counts(seu, "RNA")
+  cells <- rownames(seu[[]])[seu$cell_type == "Common" & seu$sample_id == "sample_1"]
+  expected <- Matrix::rowSums(counts[, cells, drop = FALSE])
+
+  testthat::expect_equal(
+    as.vector(observed$counts$Common[, "sample_1"]),
+    as.vector(expected)
+  )
+})
+
+testthat::test_that("pseudobulk uses assay cell set instead of requiring every Seurat cell", {
+  testthat::skip_if_not_installed("Seurat")
+  testthat::skip_if_not_installed("SeuratObject")
+  seu <- make_pseudobulk_fixture(TRUE)
+  suppressWarnings(seu[["ALT"]] <- seu[["RNA"]])
+  alt_counts <- scFactorial:::.scf_get_assay_counts(seu, "ALT")[, -1, drop = FALSE]
+  suppressWarnings({
+    seu[["ALT"]] <- SeuratObject::SetAssayData(
+      seu[["ALT"]],
+      layer = "counts",
+      new.data = alt_counts
+    )
+  })
+  design <- scFactorial::check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", verbose = FALSE
+  )
+
+  observed <- scFactorial::make_pseudobulk(
+    seu, design, assay = "ALT", min_cells_per_sample = 1, min_total_cells = 1,
+    verbose = FALSE
+  )
+
+  testthat::expect_true("Common" %in% names(observed$counts))
+  testthat::expect_identical(colnames(observed$counts$Common), design$sample_summary$sample)
 })

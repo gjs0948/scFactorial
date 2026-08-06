@@ -7,6 +7,8 @@
 #' @param reference_profiles An ASGARD reference-profile object, an RDS file,
 #'   or a directory containing `<tissue>_cmap.ref.profiles.rds`.
 #' @param gctx_paths Named list with `gse92742` and `gse70138` GCTX paths.
+#' @param gene_map Optional named character vector mapping input gene symbols to
+#'   the gene symbols used by ASGARD, for example mouse to human symbols.
 #' @param method Drug-repositioning method. Version 0.1 supports `ASGARD`.
 #' @param connectivity Connectivity direction passed to ASGARD.
 #' @param drug_type Drug collection passed to ASGARD.
@@ -23,6 +25,7 @@ run_drug_reposition <- function(
     cases,
     reference_profiles,
     gctx_paths,
+    gene_map = NULL,
     method = "ASGARD",
     connectivity = c("negative", "positive"),
     drug_type = "FDA",
@@ -54,6 +57,12 @@ run_drug_reposition <- function(
       any(!nzchar(cases))) {
     .scf_stop("`cases` must be a non-empty character vector.")
   }
+  available_samples <- unique(as.character(design$sample_summary$sample))
+  invalid_cases <- setdiff(cases, available_samples)
+  if (length(invalid_cases) > 0L) {
+    .scf_stop("`cases` contains sample(s) absent from `design`: ",
+              paste(invalid_cases, collapse = ", "), ".")
+  }
   .scf_assert_named_list(gctx_paths, "gctx_paths")
   missing_names <- setdiff(c("gse92742", "gse70138"), names(gctx_paths))
   if (length(missing_names) > 0L) {
@@ -70,7 +79,7 @@ run_drug_reposition <- function(
   .scf_require_namespace("Asgard")
 
   profiles <- .scf_read_reference_profiles(reference_profiles, tissue)
-  gene_list <- .scf_as_asgard_signatures(interaction, effect)
+  gene_list <- .scf_as_asgard_signatures(interaction, effect, gene_map)
   signature_summary <- data.frame(
     celltype = names(gene_list),
     n_genes = vapply(gene_list, nrow, integer(1)),
@@ -94,7 +103,7 @@ run_drug_reposition <- function(
       celltype_results = .scf_empty_drug_celltype(),
       aggregate_results = .scf_empty_drug_aggregate(),
       signature_summary = signature_summary,
-      context = list(tissue = tissue, cases = cases),
+      context = .scf_drug_context(tissue, cases),
       raw_results = if (keep_raw) list(error = identified) else NULL,
       failures = data.frame(
         celltype = "all", stage = "ASGARD GetDrug",
@@ -104,11 +113,14 @@ run_drug_reposition <- function(
       provenance = .scf_new_provenance(match.call())
     ))
   }
+  identified <- .scf_name_asgard_celltypes(identified, names(gene_list))
   celltype_results <- .scf_standardize_asgard_celltype(identified, tissue)
   if (verbose) message("Running ASGARD therapeutic scoring.")
+  cell_metadata <- design$cell_metadata
+  cell_metadata$cluster <- cell_metadata$celltype
   scored <- tryCatch(
     Asgard::DrugScore(
-      cell_metadata = design$cell_metadata,
+      cell_metadata = cell_metadata,
       cluster_degs = gene_list,
       cluster_drugs = identified,
       tissue = tissue,
@@ -135,7 +147,7 @@ run_drug_reposition <- function(
     celltype_results = celltype_results,
     aggregate_results = aggregate_results,
     signature_summary = signature_summary,
-    context = list(tissue = tissue, cases = cases),
+    context = .scf_drug_context(tissue, cases),
     raw_results = if (keep_raw) list(identified = identified, scored = scored) else NULL,
     failures = failures,
     parameters = .scf_drug_parameters(method, connectivity, drug_type, effect),
@@ -143,16 +155,53 @@ run_drug_reposition <- function(
   )
 }
 
-.scf_as_asgard_signatures <- function(interaction, effect) {
+.scf_name_asgard_celltypes <- function(x, celltypes) {
+  if (!is.list(x) || length(x) != length(celltypes)) {
+    .scf_stop("ASGARD GetDrug output must contain one table per input cell type.")
+  }
+  if (is.null(names(x)) || any(!nzchar(names(x)))) {
+    names(x) <- celltypes
+  }
+  if (!identical(names(x), celltypes)) {
+    .scf_stop("ASGARD GetDrug cell types do not match the input signatures.")
+  }
+  x
+}
+
+.scf_as_asgard_signatures <- function(interaction, effect, gene_map = NULL) {
+  if (!is.null(gene_map)) {
+    if (!is.character(gene_map) || is.null(names(gene_map))) {
+      .scf_stop("`gene_map` must be a named character vector.")
+    }
+    if (anyNA(names(gene_map)) || any(!nzchar(names(gene_map))) ||
+        anyDuplicated(names(gene_map))) {
+      .scf_stop("`gene_map` names must be unique and non-empty.")
+    }
+  }
   output <- lapply(interaction$successful_celltypes, function(celltype) {
     table <- interaction$celltype_results[[celltype]]$effects[[effect]]
     keep <- !is.na(table$gene) & nzchar(table$gene) &
       is.finite(table$log2_fold_change)
+    table <- table[keep, , drop = FALSE]
+    genes <- as.character(table$gene)
+    if (!is.null(gene_map)) {
+      genes <- unname(gene_map[genes])
+      keep_mapped <- !is.na(genes) & nzchar(genes)
+      table <- table[keep_mapped, , drop = FALSE]
+      genes <- genes[keep_mapped]
+    }
+    if (length(genes) > 0L) {
+      keep_unique <- !duplicated(genes[order(-abs(table$log2_fold_change), seq_along(genes))])
+      selected <- order(-abs(table$log2_fold_change), seq_along(genes))[keep_unique]
+      selected <- sort(selected)
+      table <- table[selected, , drop = FALSE]
+      genes <- genes[selected]
+    }
     value <- data.frame(
-      score = table$log2_fold_change[keep],
-      P.Value = table$p_value[keep],
-      adj.P.Val = table$fdr[keep],
-      row.names = table$gene[keep],
+      score = table$log2_fold_change,
+      P.Value = table$p_value,
+      adj.P.Val = table$fdr,
+      row.names = genes,
       stringsAsFactors = FALSE
     )
     value
@@ -200,7 +249,7 @@ run_drug_reposition <- function(
   if (is.null(drugs) || identical(drugs, as.character(seq_len(nrow(table))))) {
     drugs <- .scf_pick_column(table, c("Drug.name", "drug_name", "drug"))
   }
-  data.frame(
+  output <- data.frame(
     drug = as.character(drugs),
     tissue = tissue,
     celltypes_used = paste(celltypes, collapse = ","),
@@ -211,6 +260,8 @@ run_drug_reposition <- function(
     fdr = as.numeric(.scf_pick_column(table, c("FDR", "fdr", "padj"))),
     stringsAsFactors = FALSE
   )
+  output[order(-output$therapeutic_score, output$fdr, output$drug,
+               na.last = TRUE), , drop = FALSE]
 }
 
 .scf_pick_column <- function(x, candidates) {
@@ -242,5 +293,16 @@ run_drug_reposition <- function(
   list(
     method = method, connectivity = connectivity,
     drug_type = drug_type, effect = effect
+  )
+}
+
+.scf_drug_context <- function(tissue, cases) {
+  list(
+    tissue = tissue,
+    cases = cases,
+    scoring_interpretation = paste(
+      "ASGARD DrugScore uses -DEG x drug response and a treated-DEG ratio;",
+      "the therapeutic score is not a pure positive-connectivity simulation score."
+    )
   )
 }

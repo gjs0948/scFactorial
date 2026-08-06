@@ -20,6 +20,7 @@ run_enrichment.default <- function(x, ...) {
 #' @param min_size Minimum pathway size.
 #' @param max_size Maximum pathway size.
 #' @param fgsea_args Additional named arguments passed to [fgsea::fgsea()].
+#' @param seed Integer random seed. The calling RNG state is restored on exit.
 #' @param verbose Emit progress messages.
 #' @rdname run_enrichment
 #' @export
@@ -31,6 +32,7 @@ run_enrichment.InteractionResult <- function(
     min_size = 10L,
     max_size = 500L,
     fgsea_args = list(),
+    seed = 1L,
     verbose = TRUE,
     ...) {
   validate_interaction_result(x)
@@ -50,6 +52,7 @@ run_enrichment.InteractionResult <- function(
     min_size,
     max_size,
     fgsea_args,
+    seed,
     verbose,
     source = list(class = "InteractionResult", effect = effect),
     call = match.call()
@@ -71,6 +74,7 @@ run_enrichment.MetaResult <- function(
     min_size = 10L,
     max_size = 500L,
     fgsea_args = list(),
+    seed = 1L,
     verbose = TRUE,
     ...) {
   validate_meta_result(x)
@@ -89,6 +93,7 @@ run_enrichment.MetaResult <- function(
     min_size,
     max_size,
     fgsea_args,
+    seed,
     verbose,
     source = list(class = "MetaResult", effect = "consensus_effect"),
     call = match.call()
@@ -102,6 +107,7 @@ run_enrichment.MetaResult <- function(
     min_size,
     max_size,
     fgsea_args,
+    seed,
     verbose,
     source,
     call) {
@@ -112,9 +118,13 @@ run_enrichment.MetaResult <- function(
   .scf_assert_scalar(min_size, "min_size", "numeric")
   .scf_assert_scalar(max_size, "max_size", "numeric")
   .scf_assert_scalar(verbose, "verbose", "logical")
+  .scf_assert_scalar(seed, "seed", "numeric")
   if (min_size < 1 || max_size < min_size || min_size %% 1 != 0 ||
       max_size %% 1 != 0) {
     .scf_stop("`min_size` and `max_size` must be positive integers with `min_size <= max_size`.")
+  }
+  if (seed < 0 || seed > .Machine$integer.max || seed %% 1 != 0) {
+    .scf_stop("`seed` must be one non-negative integer.")
   }
   .scf_require_namespace("fgsea")
   if (!is.list(fgsea_args) || (length(fgsea_args) > 0L && is.null(names(fgsea_args)))) {
@@ -127,6 +137,16 @@ run_enrichment.MetaResult <- function(
   results <- list()
   failures <- list()
   usable_ranked <- list()
+  had_rng_state <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+  if (had_rng_state) rng_state <- get(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+  on.exit({
+    if (had_rng_state) {
+      assign(".Random.seed", rng_state, envir = .GlobalEnv)
+    } else if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
+      rm(".Random.seed", envir = .GlobalEnv)
+    }
+  }, add = TRUE)
+  set.seed(as.integer(seed))
   for (celltype in names(ranked)) {
     if (verbose) message("Running GSEA: ", celltype)
     result <- tryCatch(
@@ -171,6 +191,7 @@ run_enrichment.MetaResult <- function(
       method = method,
       min_size = as.integer(min_size),
       max_size = as.integer(max_size),
+      seed = as.integer(seed),
       fgsea_args = fgsea_args
     ),
     provenance = .scf_new_provenance(call)

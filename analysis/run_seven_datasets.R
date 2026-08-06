@@ -1,12 +1,15 @@
 #!/usr/bin/env Rscript
 
 # Seven-study analysis using the public scFactorial API.
-# Run from the package root after installing all Bioconductor dependencies.
+# Run from the package root with scFactorial and its dependencies installed.
+# Current-schema per-study checkpoints are resumed automatically. Set
+# SCFACTORIAL_SEVEN_OUTPUT_DIR to use a different isolated output directory.
 
 options(stringsAsFactors = FALSE)
 
 required_packages <- c(
-  "devtools", "Seurat", "DESeq2", "fgsea", "metafor", "msigdbr"
+  "scFactorial", "Seurat", "DESeq2", "fgsea", "metafor", "msigdbr",
+  "BiocParallel"
 )
 missing_packages <- required_packages[
   !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
@@ -14,7 +17,7 @@ missing_packages <- required_packages[
 if (length(missing_packages) > 0L) {
   stop("Missing package(s): ", paste(missing_packages, collapse = ", "), call. = FALSE)
 }
-devtools::load_all(".", quiet = TRUE)
+suppressPackageStartupMessages(library(scFactorial))
 
 # Configuration ---------------------------------------------------------------
 
@@ -28,7 +31,10 @@ dataset_paths <- c(
   GSE300712 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE300712/rds/aggr_seurat.rds"
 )
 immport_path <- "~/0_from_s1/5_Refdata/gene_set/ImmPort/mouse_filter_gene_list_list.rds"
-output_dir <- "results/seven_datasets"
+output_dir <- Sys.getenv(
+  "SCFACTORIAL_SEVEN_OUTPUT_DIR",
+  unset = "results/seven_datasets_reproduction"
+)
 
 sample_col <- "sample"
 celltype_col <- "ImmGenData_labels_major"
@@ -41,7 +47,9 @@ deseq_alpha <- 0.05
 min_studies <- 3L
 gsea_min_size <- 10L
 gsea_max_size <- 500L
-resume <- TRUE
+resume <- !tolower(Sys.getenv("SCFACTORIAL_RESUME", unset = "true")) %in%
+  c("false", "0", "no")
+enrichment_seed <- 1L
 
 dataset_paths <- stats::setNames(path.expand(unname(dataset_paths)), names(dataset_paths))
 immport_path <- path.expand(immport_path)
@@ -56,6 +64,7 @@ if (length(missing_inputs) > 0L) {
 }
 dir.create(file.path(output_dir, "datasets"), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(output_dir, "meta"), recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(output_dir, "logs"), recursive = TRUE, showWarnings = FALSE)
 
 # Gene sets -------------------------------------------------------------------
 
@@ -86,18 +95,6 @@ infer_condition <- function(x) {
   output
 }
 
-repair_gse207029 <- function(seu) {
-  seu@graphs <- list()
-  seu@neighbors <- list()
-  rna_cells <- colnames(seu[["RNA"]])
-  if (nrow(seu@meta.data) != length(rna_cells)) {
-    stop("GSE207029 metadata and RNA assay contain different cell counts.", call. = FALSE)
-  }
-  rownames(seu@meta.data) <- rna_cells
-  SeuratObject::DefaultAssay(seu) <- "RNA"
-  seu
-}
-
 run_one_study <- function(study, path) {
   checkpoint <- file.path(output_dir, "datasets", paste0(study, "_scfactorial.rds"))
   if (resume && file.exists(checkpoint)) {
@@ -111,7 +108,6 @@ run_one_study <- function(study, path) {
 
   message("[", study, "] Reading Seurat object.")
   seu <- readRDS(path)
-  if (identical(study, "GSE207029")) seu <- repair_gse207029(seu)
   metadata <- seu[[]]
   if (!source_condition_col %in% names(metadata)) {
     stop("[", study, "] Missing source condition column: ", source_condition_col)
@@ -130,7 +126,9 @@ run_one_study <- function(study, path) {
     alpha = deseq_alpha,
     gene_sets = gene_sets,
     min_size = gsea_min_size,
-    max_size = gsea_max_size
+    max_size = gsea_max_size,
+    fgsea_args = list(BPPARAM = BiocParallel::SerialParam()),
+    enrichment_seed = enrichment_seed
   )
   save_scfactorial(result, checkpoint, compress = FALSE)
   message("[", study, "] Saved checkpoint with status ", result$status, ".")
@@ -139,8 +137,31 @@ run_one_study <- function(study, path) {
 
 # Single-study analyses --------------------------------------------------------
 
-dataset_results <- Map(run_one_study, names(dataset_paths), dataset_paths)
-names(dataset_results) <- names(dataset_paths)
+dataset_results <- list()
+dataset_errors <- list()
+for (study in names(dataset_paths)) {
+  result <- tryCatch(
+    run_one_study(study, dataset_paths[[study]]),
+    error = function(error) error
+  )
+  if (inherits(result, "error")) {
+    dataset_errors[[study]] <- data.frame(
+      study = study,
+      stage = "single_study",
+      error = conditionMessage(result),
+      stringsAsFactors = FALSE
+    )
+    message("[", study, "] Failed: ", conditionMessage(result))
+  } else {
+    dataset_results[[study]] <- result
+  }
+  gc(verbose = FALSE)
+}
+dataset_errors <- if (length(dataset_errors) > 0L) {
+  dplyr::bind_rows(dataset_errors)
+} else {
+  data.frame(study = character(), stage = character(), error = character())
+}
 interaction_results <- lapply(dataset_results, `[[`, "interaction")
 usable <- !vapply(interaction_results, is.null, logical(1)) &
   vapply(interaction_results, function(x) !is.null(x) && x$status != "FAIL", logical(1))
@@ -163,7 +184,9 @@ meta_enrichment <- if (meta$status != "FAIL") {
     meta,
     gene_sets = gene_sets,
     min_size = gsea_min_size,
-    max_size = gsea_max_size
+    max_size = gsea_max_size,
+    fgsea_args = list(BPPARAM = BiocParallel::SerialParam()),
+    seed = enrichment_seed
   )
 } else {
   NULL
@@ -190,10 +213,46 @@ for (celltype in names(meta$celltype_results)) {
   )
 }
 
-dataset_failures <- sum(!usable)
+dataset_summary <- data.frame(
+  study = names(dataset_paths),
+  completed = names(dataset_paths) %in% names(dataset_results),
+  status = vapply(names(dataset_paths), function(study) {
+    if (!study %in% names(dataset_results)) return("FAIL")
+    dataset_results[[study]]$status
+  }, character(1)),
+  retained_celltypes = vapply(names(dataset_paths), function(study) {
+    if (!study %in% names(dataset_results) || is.null(dataset_results[[study]]$pseudobulk)) return(0L)
+    length(dataset_results[[study]]$pseudobulk$retained_celltypes)
+  }, integer(1)),
+  modeled_celltypes = vapply(names(dataset_paths), function(study) {
+    if (!study %in% names(dataset_results) || is.null(dataset_results[[study]]$interaction)) return(0L)
+    length(dataset_results[[study]]$interaction$successful_celltypes)
+  }, integer(1)),
+  stringsAsFactors = FALSE
+)
+utils::write.csv(dataset_summary, file.path(output_dir, "dataset_summary.csv"), row.names = FALSE)
+utils::write.csv(dataset_errors, file.path(output_dir, "dataset_failures.csv"), row.names = FALSE)
+utils::write.csv(meta$failures, file.path(output_dir, "meta_failures.csv"), row.names = FALSE)
+capture.output(sessionInfo(), file = file.path(output_dir, "session_info.txt"))
+saveRDS(
+  list(
+    dataset_files = stats::setNames(
+      file.path(output_dir, "datasets", paste0(names(dataset_results), "_scfactorial.rds")),
+      names(dataset_results)
+    ),
+    dataset_summary = dataset_summary,
+    dataset_failures = dataset_errors,
+    celltype_availability = meta$celltype_availability,
+    meta_file = file.path(output_dir, "meta_result.rds"),
+    meta_enrichment_file = if (is.null(meta_enrichment)) NULL else file.path(output_dir, "meta_enrichment.rds")
+  ),
+  file.path(output_dir, "seven_dataset_manifest.rds")
+)
+
+dataset_failure_count <- sum(!dataset_summary$completed | dataset_summary$status == "FAIL")
 message(
   "Completed seven-study analysis: ", length(meta$celltype_results),
   " successful and ", nrow(meta$failures), " failed Meta cell type(s); ",
-  dataset_failures, " study dataset(s) lacked usable interaction results. Results: ",
+  dataset_failure_count, " study dataset(s) lacked usable interaction results. Results: ",
   normalizePath(output_dir, mustWork = FALSE)
 )

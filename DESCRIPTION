@@ -22,6 +22,7 @@ Imports:
     DESeq2,
     dplyr,
     fgsea,
+    Matrix,
     metafor,
     Seurat,
     SeuratObject,

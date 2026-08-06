@@ -29,6 +29,7 @@ testthat::test_that("optional stages can be attached explicitly", {
   )
   updated <- add_analysis_stage(analysis, mock_enrichment_result())
   testthat::expect_s3_class(updated$enrichment, "EnrichmentResult")
+  testthat::expect_true("messages" %in% names(updated))
   testthat::expect_error(
     add_analysis_stage(updated, mock_enrichment_result()), "overwrite"
   )
