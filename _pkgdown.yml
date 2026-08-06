@@ -3,21 +3,35 @@ url: https://gaojs.github.io/scFactorial/
 template:
   bootstrap: 5
 
+articles:
+- title: Workflows
+  navbar: Workflows
+  contents:
+  - complete-workflow
+  - api-contract
+
 reference:
 - title: Experimental design
   contents:
-  - prepare_factorial_metadata
+  - check_design
+  - get_qc
 - title: Pseudobulk and interaction analysis
   contents:
   - make_pseudobulk
-  - run_interaction_deseq2
-  - run_celltype_interactions
-  - annotate_interaction_deg
+  - fit_interaction
+  - run_scfactorial
+  - get_counts
+  - get_effects
+  - get_models
 - title: Enrichment
   contents:
-  - make_ranked_gene_list
-  - run_fgsea_collection
-  - run_gsea
+  - run_enrichment
+  - get_enrichment
+- title: Drug repositioning
+  contents:
+  - run_drug_reposition
+  - score_positive_simulation
+  - get_drugs
 - title: Cross-study analysis
   contents:
   - extract_celltype_results
@@ -26,7 +40,18 @@ reference:
   - build_gsea_matrix
   - find_conserved_pathways
   - run_conservation_analysis
-  - build_meta_table
-  - run_random_effects_meta
-  - run_meta_gsea
-
+  - meta_interaction
+  - get_meta
+- title: Results and persistence
+  contents:
+  - add_analysis_stage
+  - result_status
+  - save_scfactorial
+  - print.scFactorialResult
+  - summary.scFactorialResult
+  - as.data.frame.DesignSummary
+  - as.data.frame.PseudoBulk
+  - as.data.frame.InteractionResult
+  - as.data.frame.EnrichmentResult
+  - as.data.frame.DrugResult
+  - as.data.frame.MetaResult

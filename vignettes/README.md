@@ -1,5 +1,6 @@
 # Vignettes
 
-Workflow, meta-analysis, and optional drug-repositioning vignettes will be
-added after the public API and S3 object contracts are finalized.
-
+- `complete-workflow.Rmd`: complete single-study workflow, including ASGARD
+  drug repositioning and positive interaction-simulation scoring.
+- `api-contract.Rmd`: result classes, accessors, persistence, and cross-study
+  object flow.

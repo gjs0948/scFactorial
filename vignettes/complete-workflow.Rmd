@@ -1,0 +1,291 @@
+---
+title: "Complete scFactorial Workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Complete scFactorial Workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+This vignette describes the complete single-study workflow from a Seurat
+object through design validation, pseudobulk aggregation, factorial interaction
+modeling, enrichment, ASGARD drug repositioning, and positive simulation of the
+interaction signature. Code chunks are not evaluated during the package build;
+replace paths and metadata column names with values appropriate for your data.
+
+## 1. Input data and factorial design
+
+The Seurat metadata must identify the biological sample, experimental
+condition, and cell type for every cell. Observed conditions must map to these
+four canonical values:
+
+| Condition | ConditionA | ConditionB |
+|---|---:|---:|
+| Control | 0 | 0 |
+| ConditionA | 1 | 0 |
+| ConditionB | 0 | 1 |
+| Combination | 1 | 1 |
+
+The model is `~ ConditionA * ConditionB`. Its interaction term estimates the
+non-additive Combination effect relative to the sum of the two single-factor
+effects. It is not a conventional Combination-versus-Control contrast.
+
+```{r input, eval=FALSE}
+library(scFactorial)
+library(Seurat)
+
+seu <- readRDS("path/to/seurat.rds")
+
+condition_map <- c(
+  untreated = "Control",
+  icb = "ConditionA",
+  partner = "ConditionB",
+  combination = "Combination"
+)
+```
+
+Each sample must belong to exactly one condition. The
+`min_samples_per_condition` threshold counts independent biological samples,
+not cells.
+
+## 2. Recommended pipeline entry point
+
+`run_scfactorial()` performs design validation, pseudobulk aggregation, and
+interaction modeling. It also runs GSEA when `gene_sets` is supplied.
+
+```{r pipeline, eval=FALSE}
+gene_sets <- readRDS("path/to/named_gene_sets.rds")
+
+analysis <- run_scfactorial(
+  seu,
+  sample_col = "sample",
+  condition_col = "treatment",
+  celltype_col = "celltype",
+  condition_map = condition_map,
+  min_samples_per_condition = 3L,
+  assay = "RNA",
+  min_cells_per_sample = 50L,
+  min_total_cells = 150L,
+  aggregation_method = "sum",
+  method = "DESeq2",
+  min_count = 10L,
+  alpha = 0.05,
+  gene_sets = gene_sets,
+  enrichment_effect = "interaction",
+  min_size = 10L,
+  max_size = 500L,
+  enrichment_seed = 1L
+)
+
+result_status(analysis)
+result_messages(analysis)
+get_qc(analysis)
+interaction_tables <- get_effects(analysis, effect = "interaction")
+enrichment_tables <- get_enrichment(analysis)
+```
+
+`PASS` means that all executed stages succeeded. `PARTIAL` means that usable
+results exist but at least one cell type or optional stage failed. `FAIL` means
+that the design or another required stage could not continue. Before drug
+analysis, inspect `analysis$interaction$successful_celltypes` and
+`analysis$interaction$failures`.
+
+## 3. Running stages separately
+
+Use the modular interface when intermediate inspection or checkpointing is
+required:
+
+```{r modular, eval=FALSE}
+design <- check_design(
+  seu,
+  sample_col = "sample",
+  condition_col = "treatment",
+  celltype_col = "celltype",
+  condition_map = condition_map
+)
+stopifnot(result_status(design) == "PASS")
+
+pseudobulk <- make_pseudobulk(
+  seu,
+  design,
+  assay = "RNA",
+  min_cells_per_sample = 50L,
+  min_total_cells = 150L
+)
+
+interaction <- fit_interaction(
+  pseudobulk,
+  method = "DESeq2",
+  min_count = 10L,
+  alpha = 0.05
+)
+
+enrichment <- run_enrichment(
+  interaction,
+  gene_sets = gene_sets,
+  effect = "interaction",
+  seed = 1L
+)
+```
+
+## 4. ASGARD environment and external data
+
+The drug stages require Asgard 1.0.0, a tissue reference, the GSE92742 and
+GSE70138 GCTX files, and a symbol map when the interaction results are not
+already human. Asgard 1.0.0 resolves its FDA and L1000 metadata from the
+attached package environment, so attach it explicitly.
+
+```{r asgard-config, eval=FALSE}
+# Only needed when Asgard is installed in a separate R library:
+.libPaths(c("/path/to/ASGARD/lib/R/library", .libPaths()))
+library(Asgard)
+stopifnot(as.character(packageVersion("Asgard")) == "1.0.0")
+
+reference_profiles <- "/path/to/cmap.ref.profiles"
+gctx_paths <- list(
+  gse92742 = "/path/to/GSE92742_Level5.gctx",
+  gse70138 = "/path/to/GSE70138_Level5.gctx"
+)
+
+map_table <- read.delim(
+  "/path/to/human2mouse.txt",
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+map_table <- map_table[
+  !is.na(map_table[["Mouse gene name"]]) &
+    nzchar(map_table[["Mouse gene name"]]) &
+    !is.na(map_table[["Gene name"]]) &
+    nzchar(map_table[["Gene name"]]),
+  c("Mouse gene name", "Gene name")
+]
+map_table <- map_table[!duplicated(map_table[["Mouse gene name"]]), ]
+gene_map <- setNames(map_table[["Gene name"]], map_table[["Mouse gene name"]])
+```
+
+`gene_map` is a named character vector whose names are source symbols and whose
+values are human symbols used by ASGARD and LINCS. If several source genes map
+to one human gene, scFactorial retains the row with the largest absolute
+interaction `log2_fold_change`.
+
+## 5. Native ASGARD drug repositioning
+
+This example uses the interaction effect, positive connectivity, FDA drugs,
+and a skin reference. Every value in `cases` must be present in
+`design$sample_summary$sample`.
+
+```{r drug-reposition, eval=FALSE}
+cases <- c("comb_1", "comb_2", "comb_3", "comb_4")
+
+drug <- run_drug_reposition(
+  interaction = analysis$interaction,
+  design = analysis$design,
+  tissue = "skin",
+  cases = cases,
+  reference_profiles = reference_profiles,
+  gctx_paths = gctx_paths,
+  gene_map = gene_map,
+  method = "ASGARD",
+  connectivity = "positive",
+  drug_type = "FDA",
+  effect = "interaction",
+  keep_raw = TRUE
+)
+
+stopifnot(result_status(drug) == "PASS")
+celltype_drugs <- get_drugs(drug, level = "celltype")
+aggregate_drugs <- get_drugs(drug, level = "aggregate")
+
+analysis <- add_analysis_stage(analysis, drug)
+```
+
+`keep_raw = TRUE` is required for the positive-simulation stage because that
+stage reuses the original cell-type tables returned by `GetDrug()`. The native
+`therapeutic_score` always uses the rule `-DEG * drug response > 0`, so it
+remains a reversal score. Positive connectivity controls candidate discovery
+in `GetDrug()` but does not change the native `DrugScore()` formula.
+
+## 6. Positive simulation of the interaction effect
+
+Positive simulation must use exactly the same ASGARD signatures passed to
+`run_drug_reposition()`. This helper reproduces the filtering, mouse-to-human
+mapping, and duplicate-human-symbol resolution performed inside scFactorial.
+
+```{r signatures, eval=FALSE}
+build_asgard_signatures <- function(analysis, gene_map) {
+  effects <- get_effects(analysis, effect = "interaction")
+  lapply(effects, function(x) {
+    keep <- !is.na(x$gene) & nzchar(x$gene) & is.finite(x$log2_fold_change)
+    x <- x[keep, , drop = FALSE]
+    human_gene <- unname(gene_map[x$gene])
+    keep <- !is.na(human_gene) & nzchar(human_gene)
+    x <- x[keep, , drop = FALSE]
+    human_gene <- human_gene[keep]
+    ordered <- order(-abs(x$log2_fold_change), seq_len(nrow(x)))
+    selected <- sort(ordered[!duplicated(human_gene[ordered])])
+    data.frame(
+      score = x$log2_fold_change[selected],
+      P.Value = x$p_value[selected],
+      adj.P.Val = x$fdr[selected],
+      row.names = human_gene[selected]
+    )
+  })
+}
+
+signatures <- build_asgard_signatures(analysis, gene_map)
+simulation_metadata <- analysis$design$cell_metadata
+simulation_metadata$cluster <- simulation_metadata$celltype
+
+positive_simulation <- score_positive_simulation(
+  cell_metadata = simulation_metadata,
+  cluster_degs = signatures,
+  cluster_drugs = drug$raw_results$identified,
+  tissue = "skin",
+  cases = cases,
+  gctx_paths = gctx_paths,
+  fda_only = TRUE
+)
+
+positive_celltype <- positive_simulation$celltype_results
+positive_aggregate <- positive_simulation$aggregate_results
+```
+
+The score follows the structure of ASGARD `DrugScore()`, but defines a
+same-direction gene by `interaction score * drug response > 0`:
+
+\[
+S_d^{positive} = \sum_c \pi_c[-\log_{10}(FDR_{dc})]R_{dc}^{positive}
+\]
+
+Here, `R` is the proportion of significant interaction DEGs whose direction
+matches the drug response, and `pi` is the cell-type proportion among the case
+samples. `combined_p_value` and `combined_fdr` combine the GetDrug P values
+across cell types. They are not significance tests of
+`positive_simulation_score` itself.
+
+## 7. Saving and restoring results
+
+The `DrugResult` can be attached to the `AnalysisResult` and saved with
+schema-aware IO. The positive-simulation result is independent and should be
+saved separately.
+
+```{r persistence, eval=FALSE}
+save_scfactorial(analysis, "analysis_with_drug.rds")
+restored <- read_scfactorial("analysis_with_drug.rds")
+
+saveRDS(positive_simulation, "positive_simulation_result.rds")
+write.csv(
+  positive_simulation$aggregate_results,
+  "positive_simulation_aggregate.csv",
+  row.names = FALSE
+)
+```
+
+Report the native `therapeutic_score` and `positive_simulation_score`
+separately. The former asks whether a drug reverses the interaction signature;
+the latter asks whether it mimics the interaction signature. Neither score by
+itself establishes in vivo pharmacological synergy with ConditionA.
