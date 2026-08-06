@@ -90,6 +90,18 @@ if (drug$status != "PASS") {
   errors <- if (nrow(drug$failures) > 0L) drug$failures$error else "unknown backend failure"
   stop("ASGARD failed: ", paste(errors, collapse = "; "), call. = FALSE)
 }
+simulation_metadata <- design$cell_metadata
+simulation_metadata$cluster <- simulation_metadata$celltype
+positive_simulation <- scFactorial::score_positive_simulation(
+  cell_metadata = simulation_metadata,
+  cluster_degs = signatures,
+  cluster_drugs = drug$raw_results$identified,
+  tissue = "skin",
+  cases = cases,
+  gctx_paths = gctx_paths,
+  fda_only = TRUE,
+  verbose = TRUE
+)
 
 output_dir <- validation_output_dir(study, "drug")
 standard_celltype <- scFactorial:::.scf_standardize_asgard_celltype(
@@ -131,7 +143,9 @@ checks <- data.frame(
     "signature_genes_unique", "signature_statistics_finite", "signature_spot_checks",
     "drug_contract", "fixed_parameters", "raw_getdrug_matches",
     "raw_drugscore_matches", "all_aggregate_drugs_retained", "aggregate_sort_stable",
-    "probabilities_valid", "scores_finite", "checkpoint_roundtrip"
+    "probabilities_valid", "scores_finite", "positive_simulation_contract",
+    "positive_direction_partition", "positive_scores_finite",
+    "positive_all_drugs_retained", "positive_sort_stable", "checkpoint_roundtrip"
   ),
   passed = c(
     setequal(interaction$successful_celltypes, expected_celltypes),
@@ -155,6 +169,30 @@ checks <- data.frame(
       valid_probability(drug$aggregate_results$p_value) &&
       valid_probability(drug$aggregate_results$fdr),
     all(is.finite(drug$aggregate_results$therapeutic_score)),
+    inherits(positive_simulation, "PositiveSimulationScore") &&
+      nrow(positive_simulation$celltype_results) > 0L &&
+      nrow(positive_simulation$aggregate_results) > 0L,
+    all(with(
+      positive_simulation$celltype_results,
+      same_direction_genes + reverse_direction_genes + zero_response_genes ==
+        overlapping_genes
+    )),
+    all(is.finite(
+      positive_simulation$aggregate_results$positive_simulation_score
+    )),
+    setequal(
+      make.names(positive_simulation$aggregate_results$drug, unique = TRUE),
+      make.names(drug$aggregate_results$drug, unique = TRUE)
+    ),
+    identical(
+      positive_simulation$aggregate_results$drug,
+      positive_simulation$aggregate_results$drug[order(
+        -positive_simulation$aggregate_results$positive_simulation_score,
+        positive_simulation$aggregate_results$combined_fdr,
+        positive_simulation$aggregate_results$drug,
+        na.last = TRUE
+      )]
+    ),
     TRUE
   ),
   stringsAsFactors = FALSE
@@ -169,10 +207,22 @@ checks$passed[checks$check == "checkpoint_roundtrip"] <-
   identical(restored$drug$aggregate_results, drug$aggregate_results)
 
 saveRDS(drug, file.path(output_dir, "drug_result.rds"))
+saveRDS(positive_simulation,
+        file.path(output_dir, "positive_simulation_result.rds"))
 utils::write.csv(drug$celltype_results,
                  file.path(output_dir, "celltype_drug_candidates.csv"), row.names = FALSE)
 utils::write.csv(drug$aggregate_results,
                  file.path(output_dir, "aggregate_drug_candidates.csv"), row.names = FALSE)
+utils::write.csv(
+  positive_simulation$celltype_results,
+  file.path(output_dir, "positive_simulation_celltype.csv"),
+  row.names = FALSE
+)
+utils::write.csv(
+  positive_simulation$aggregate_results,
+  file.path(output_dir, "positive_simulation_aggregate.csv"),
+  row.names = FALSE
+)
 utils::write.csv(signature_summary,
                  file.path(output_dir, "drug_signature_summary.csv"), row.names = FALSE)
 summary <- data.frame(
@@ -187,6 +237,7 @@ summary <- data.frame(
   celltypes = length(signatures),
   celltype_candidates = nrow(drug$celltype_results),
   aggregate_candidates = nrow(drug$aggregate_results),
+  positive_simulation_candidates = nrow(positive_simulation$aggregate_results),
   scoring_interpretation = drug$context$scoring_interpretation,
   stringsAsFactors = FALSE
 )
