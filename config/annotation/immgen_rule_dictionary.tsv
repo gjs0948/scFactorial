@@ -1,0 +1,17 @@
+rule_id	priority	fine_pattern	accepted_major	harmonized_major	harmonized_subtype	base_confidence	requires_major_concordance	requires_dc_marker_gate	fallback_subtype	evidence_source	notes	mapping_version
+TREG_EXPLICIT	10	T\.(4FP3\+25\+|Tregs?)([^A-Za-z0-9]|$)	*	T cells	Treg	High	FALSE	FALSE	Other T	SingleR label.main/label.fine; ImmGen nomenclature	Explicit regulatory T-cell fine family; may override discordant major at Moderate confidence	immgen_harmonized_v1.0.0
+CD4_EXPLICIT	20	T\.(4(Nve|NVE|Mem|MEM|EFF|SP)|CD4)	*	T cells	CD4 T	High	FALSE	FALSE	Other T	SingleR label.main/label.fine; ImmGen nomenclature	Explicit CD4 fine family; may override discordant major at Moderate confidence	immgen_harmonized_v1.0.0
+CD8_EXPLICIT	30	T\.(8(Nve|NVE|Mem|MEM|EFF|SP)|CD8)	*	T cells	CD8 T	High	FALSE	FALSE	Other T	SingleR label.main/label.fine; ImmGen nomenclature	Explicit CD8 fine family; may override discordant major at Moderate confidence	immgen_harmonized_v1.0.0
+NK_EXPLICIT	40	NK\.	*	NK	NK	High	FALSE	FALSE	NK	SingleR label.main/label.fine; ImmGen nomenclature	Explicit NK fine family	immgen_harmonized_v1.0.0
+NKT_EXPLICIT	50	NKT\.	*	NKT	NKT	High	FALSE	FALSE	NKT	SingleR label.main/label.fine; ImmGen nomenclature	Explicit NKT fine family; evaluated after T rules	immgen_harmonized_v1.0.0
+MACROPHAGE_FINE	60	(MF\.|Macrophage)	*	Macrophage	Macrophage	High	FALSE	FALSE	Macrophage	SingleR label.main/label.fine; project decision	All macrophage states collapse; no M1/M2 labels	immgen_harmonized_v1.0.0
+CDC1_CANDIDATE	70	DC\.103\+11B-	DC	DC	cDC1	High	TRUE	TRUE	DC	SingleR label.main/label.fine; study-level marker gate	Requires Xcr1/Clec9a/Batf3 evidence	immgen_harmonized_v1.0.0
+CDC2_CANDIDATE	80	DC\.103-11B\+(24\+|F4-80LO\.KD)	DC	DC	cDC2	High	TRUE	TRUE	DC	SingleR label.main/label.fine; study-level marker gate	Requires Sirpa/Cd209a/Clec10a evidence	immgen_harmonized_v1.0.0
+PDC_CANDIDATE	90	DC\.PDC\.8[+-]	DC	DC	pDC	High	TRUE	TRUE	DC	SingleR label.main/label.fine; study-level marker gate	Requires Siglech/Tcf4/Gzmb evidence; Bst2 auxiliary only	immgen_harmonized_v1.0.0
+OTHER_T_FINE	100	(T\.(DN|DP|ETP|ISP|gd)|Tgd[ .(])	*	T cells	Other T	Fallback	FALSE	FALSE	Other T	SingleR label.main/label.fine; project decision	Ambiguous developmental or gamma-delta T fine family	immgen_harmonized_v1.0.0
+MACROPHAGE_MAJOR	900	.*	Macrophages|Macrophage	Macrophage	Macrophage	Fallback	TRUE	FALSE	Macrophage	SingleR label.main; project decision	Parent-lineage fallback and cDC-like conflict downgrade	immgen_harmonized_v1.0.0
+T_MAJOR	910	.*	T cells|T cell	T cells	Other T	Fallback	TRUE	FALSE	Other T	SingleR label.main; project decision	Unresolved T parent fallback	immgen_harmonized_v1.0.0
+DC_MAJOR	920	.*	DC|Dendritic cells|Dendritic cell	DC	DC	Fallback	TRUE	FALSE	DC	SingleR label.main; project decision	Generic DC, DC.8 and LC/Langerhans remain DC	immgen_harmonized_v1.0.0
+NK_MAJOR	930	.*	NK|NK cells	NK	NK	Fallback	TRUE	FALSE	NK	SingleR label.main; project decision	NK parent fallback	immgen_harmonized_v1.0.0
+NKT_MAJOR	940	.*	NKT|NKT cells	NKT	NKT	Fallback	TRUE	FALSE	NKT	SingleR label.main; project decision	NKT parent fallback	immgen_harmonized_v1.0.0
+MAJOR_FALLBACK	9999	.*	*	{major_normalized}	{major_normalized}	Fallback	FALSE	FALSE	{major_normalized}	SingleR label.main; project decision	Normalized non-target major retained as a leaf	immgen_harmonized_v1.0.0

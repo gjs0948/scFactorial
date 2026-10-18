@@ -1,0 +1,11 @@
+candidate_subtype	gene	core_marker
+cDC1	Xcr1	TRUE
+cDC1	Clec9a	TRUE
+cDC1	Batf3	TRUE
+cDC2	Sirpa	TRUE
+cDC2	Cd209a	TRUE
+cDC2	Clec10a	TRUE
+pDC	Siglech	TRUE
+pDC	Tcf4	TRUE
+pDC	Gzmb	TRUE
+pDC	Bst2	FALSE

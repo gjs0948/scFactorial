@@ -9,7 +9,7 @@ interaction <- load_validation_artifact(study, "interaction")
 celltype <- interaction$successful_celltypes[[1L]]
 expected_rank <- scFactorial:::.scf_rank_table(
   interaction$celltype_results[[celltype]]$effects$interaction,
-  "log2_fold_change"
+  "statistic"
 )
 gene_sets <- validation_gene_sets(expected_rank)
 seed <- as.integer(Sys.getenv("SCFACTORIAL_SEED", unset = "1"))
@@ -60,7 +60,14 @@ checks <- data.frame(
     all(vapply(all_tables, function(x) all(x$pathway_size >= 10L & x$pathway_size <= 100L), logical(1))),
     isTRUE(all.equal(first$results, second$results, tolerance = 0, check.attributes = TRUE)),
     rng_restored,
-    identical(first$source, list(class = "InteractionResult", effect = "interaction"))
+    identical(
+      first$source,
+      list(
+        class = "InteractionResult",
+        effect = "interaction",
+        ranking_statistic = "deseq2_wald_statistic"
+      )
+    )
   ),
   stringsAsFactors = FALSE
 )

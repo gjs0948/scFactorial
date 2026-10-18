@@ -1,0 +1,1460 @@
+study_id	celltype_major_original	celltype_fine_original	n_cells	n_studies	rule_id	celltype_major_harmonized	celltype_subtype_candidate	base_confidence	requires_dc_marker_gate	mapping_version
+seven_study_inventory	B cells	B cells (B.CD19CONTROL)	792	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.Fo)	5210	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B.Fo)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.FO)	4661	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.FrE)	37	4	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.FRE)	146	6	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B.FRE)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (B.FRE)	3	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	B cells (B.FRE)	3	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (B.FRE)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B.FRE)	2	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	B cells (B.FRE)	1	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B.FRE)	7	2	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	B cells (B.FRE)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (B.FRE)	11	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.FrF)	953	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	B cells (B.FrF)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.GC)	1028	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B.GC)	3	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (B.GC)	2	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	B cells (B.GC)	2	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (B.GC)	4	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B.GC)	20	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B.GC)	2	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (B.GC)	3	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.MEM)	71	4	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B.MEM)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B.MEM)	1	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.MZ)	309	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B.MZ)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.T1)	68	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.T2)	403	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B.T3)	507	6	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B1a)	1152	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B1a)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (B1a)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B1a)	5	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B1a)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	B cells (B1a)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	B cells (B1a)	2	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B1A)	1624	5	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B1A)	2	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (B1A)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (B1A)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B1A)	3	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B1A)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	B cells (B1A)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (B1A)	1	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	B cells (B1A)	2	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	B cells (B1A)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (B1b)	245	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (B1b)	2	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (B1b)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (B1b)	1	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (B1b)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (preB.FrC)	15	6	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	B cells (preB.FrC)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (preB.FrC)	2	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (preB.FrC)	8	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	B cells (preB.FrC)	2	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (preB.FrC)	6	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (preB.FrC)	4	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (preB.FrC)	11	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	B cells (preB.FrC)	4	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (preB.FrD)	15	3	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (preB.FRD)	5	3	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (proB.CLP)	25	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	B cells (proB.CLP)	15	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (proB.CLP)	48	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (proB.CLP)	83	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	B cells (proB.CLP)	14	2	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	B cells (proB.CLP)	20	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (proB.CLP)	44	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	B cells (proB.CLP)	5	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (proB.CLP)	191	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	B cells (proB.CLP)	6	2	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	B cells (proB.CLP)	1	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (proB.CLP)	65	2	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	B cells (proB.CLP)	5	3	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	B cells (proB.CLP)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	B cells (proB.CLP)	3	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (proB.CLP)	722	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	B cells (proB.CLP)	36	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	B cells (proB.CLP)	2	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	B cells (proB.CLP)	7	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	B cells (proB.FrA)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	B cells (proB.FrA)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (proB.FRA)	26	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	B cells (proB.FRA)	13	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (proB.FRA)	10	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	B cells (proB.FRA)	13	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	B cells (proB.FRA)	1	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	B cells (proB.FRA)	3	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	B cells (proB.FRA)	4	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	B cells (proB.FRA)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	B cells (proB.FRA)	22	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	B cells (proB.FRA)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	B cells (proB.FRA)	6	2	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	B cells (proB.FRA)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	B cells (proB.FRA)	79	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	B cells (proB.FRA)	5	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	B cells (proB.FRA)	2	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	B cells (proB.FRA)	3	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (proB.FrBC)	5	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	B cells (proB.FrBC)	5	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	B cells (proB.FrBC)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	B cells (proB.FRBC)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Basophils (BA)	375	5	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Basophils (BA)	5	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Basophils (BA)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Basophils (BA)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.103-11B+24+)	3	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	DC (DC.103-11B+24+)	1	1	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.103-11B+24+)	435	6	CDC2_CANDIDATE	DC	cDC2	High	TRUE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.103-11B+24+)	4	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	DC (DC.103-11B+24+)	2	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.103-11B+24+)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.103-11B+24+)	210	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.103-11B+24+)	7	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.103-11B+24+)	1713	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.103-11B+24+)	291	6	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC.103-11B+24+)	77	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.103-11B+24+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.103-11B+24+)	1	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.103-11B+24+)	42	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC.103-11B+24+)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.103-11B+F4-80LO.KD)	333	6	CDC2_CANDIDATE	DC	cDC2	High	TRUE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.103-11B+F4-80LO.KD)	773	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.103-11B+F4-80LO.KD)	186	7	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC.103-11B+F4-80LO.KD)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.103-11B+F4-80LO.KD)	2	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.103+11B-)	412	6	CDC1_CANDIDATE	DC	cDC1	High	TRUE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.103+11B-)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.103+11B-)	34	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.103+11B-)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.103+11B-)	1	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.11B-)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.11B-)	31	4	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.11B-)	2	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.11B-)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	DC (DC.11B+)	1	1	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.11B+)	6	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	DC (DC.11B+)	1	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.11B+)	4	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.11B+)	460	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.11B+)	33	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC.11B+)	4	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.11B+)	1	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.8-)	2	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.8-)	359	6	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.8-)	13	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.8-)	11	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.8-)	48	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.8-)	2	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.8-)	112	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.8-)	25	7	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	DC (DC.8-)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.8-)	16	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.8-)	5	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.8-)	2	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.8-4-11B-)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.8-4-11B-)	2064	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.8-4-11B-)	3	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.8-4-11B-)	9	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.8-4-11B-)	2	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.8-4-11B-)	3	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.8-4-11B-)	13	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.8-4-11B-)	69	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	DC (DC.8-4-11B-)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.8-4-11B-)	3	2	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.8-4-11B-)	4	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.8-4-11B-)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC.8-4-11B-)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.8-4-11B-)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.8-4-11B+)	2	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.8-4-11B+)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.8-4-11B+)	3327	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.8-4-11B+)	2	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.8-4-11B+)	8	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.8-4-11B+)	25	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.8-4-11B+)	2	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.8-4-11B+)	55	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.8-4-11B+)	19	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC.8-4-11B+)	4	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.8-4-11B+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.8-4-11B+)	6	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC.8-4-11B+)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.8+)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.8+)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.8+)	605	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.8+)	16	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.8+)	10	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.8+)	32	3	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.8+)	83	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	DC (DC.8+)	1	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.8+)	13	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.8+)	2	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.8+)	47	4	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.8+)	4	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC.8+)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.8+)	2	2	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.LC)	6	4	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.LC)	2	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.LC)	275	6	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	DC (DC.LC)	289	5	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC.LC)	116	5	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.LC)	2990	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.LC)	9	3	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.LC)	1052	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	DC (DC.LC)	6	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	DC (DC.LC)	6	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.LC)	49	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC.LC)	44	3	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	DC (DC.LC)	6	5	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.LC)	2	2	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	DC (DC.LC)	172	5	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC.LC)	310	6	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.LC)	3	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.PDC.8-)	7	4	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.PDC.8-)	36	4	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.PDC.8-)	284	7	PDC_CANDIDATE	DC	pDC	High	TRUE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.PDC.8-)	5	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.PDC.8-)	21	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.PDC.8-)	15	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	DC (DC.PDC.8-)	2	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.PDC.8-)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	DC (DC.PDC.8+)	12	7	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	DC (DC.PDC.8+)	41	6	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC.PDC.8+)	421	7	PDC_CANDIDATE	DC	pDC	High	TRUE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC.PDC.8+)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC.PDC.8+)	2	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC.PDC.8+)	10	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC.PDC.8+)	15	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	DC (DC.PDC.8+)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC.PDC.8+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC.PDC.8+)	2	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	DC (DC.PDC.8+)	2	2	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	DC (DC)	2775	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	DC (DC)	2	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	DC (DC)	6	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	DC (DC)	2	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	DC (DC)	1	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	DC (DC)	3	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	DC (DC)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	DC (DC)	6	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	DC (DC)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	DC (DC)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Endothelial cells (BEC)	767	6	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Endothelial cells (BEC)	2	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Endothelial cells (BEC)	264	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Endothelial cells (BEC)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Endothelial cells (BEC)	7	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Endothelial cells (BEC)	1	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Endothelial cells (BEC)	4	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Endothelial cells (BEC)	140	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Endothelial cells (BEC)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Endothelial cells (LEC.CFA)	7	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Endothelial cells (LEC.CFA)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Endothelial cells (LEC.CFA)	6	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Endothelial cells (LEC.CFA)	12	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Endothelial cells (LEC)	538	5	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Endothelial cells (LEC)	10	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Endothelial cells (LEC)	1791	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Endothelial cells (LEC)	19	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Endothelial cells (LEC)	40	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Endothelial cells (LEC)	413	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Eosinophils (EO)	50	5	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Eosinophils (EO)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Epithelial cells (Ep.5wk.MEC.Sca1+)	6	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (Ep.5wk.MEC.Sca1+)	25	6	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (Ep.5wk.MEC.Sca1+)	37	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (Ep.5wk.MEC.Sca1+)	5	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (Ep.5wk.MEC.Sca1+)	8	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (Ep.5wk.MEChi)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Epithelial cells (Ep.8wk.CEC.Sca1+)	74	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (Ep.8wk.CEC.Sca1+)	72	5	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (Ep.8wk.CEC.Sca1+)	3216	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (Ep.8wk.CEC.Sca1+)	14	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Epithelial cells (Ep.8wk.CEC.Sca1+)	3	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (Ep.8wk.CEC.Sca1+)	186	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Epithelial cells (Ep.8wk.CEChi)	72	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (Ep.8wk.CEChi)	15	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (Ep.8wk.CEChi)	103	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (Ep.8wk.CEChi)	3	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Epithelial cells (Ep.8wk.CEChi)	4	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (Ep.8wk.CEChi)	35	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Epithelial cells (Ep.8wk.MEChi)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (Ep.8wk.MEClo)	2	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Epithelial cells (EP.MECHI)	4	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Epithelial cells (EP.MECHI)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (EP.MECHI)	11	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (EP.MECHI)	2	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (EP.MECHI)	2	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (MECHI.GFP-.ADULT)	45	5	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (MECHI.GFP-.ADULT)	1	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (MECHI.GFP-.ADULT)	4	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (MECHI.GFP-.ADULT)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Epithelial cells (MECHI.GFP+.ADULT.KO)	6	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Epithelial cells (MECHI.GFP+.ADULT.KO)	6	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (MECHI.GFP+.ADULT.KO)	7	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Epithelial cells (MECHI.GFP+.ADULT.KO)	4	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (MECHI.GFP+.ADULT.KO)	3	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Epithelial cells (MECHI.GFP+.ADULT.KO)	2	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Epithelial cells (MECHI.GFP+.ADULT.KO)	4	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Epithelial cells (MECHI.GFP+.ADULT)	2	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Epithelial cells (MECHI.GFP+.ADULT)	6	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Epithelial cells (MECHI.GFP+.ADULT)	1	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Fibroblasts (FI.MTS15+)	2	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Fibroblasts (FI.MTS15+)	177	4	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Fibroblasts (FI.MTS15+)	14	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Fibroblasts (FI.MTS15+)	17585	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Fibroblasts (FI.MTS15+)	45	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Fibroblasts (FI.MTS15+)	25	4	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Fibroblasts (FI.MTS15+)	2167	6	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Fibroblasts (FI)	3	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Fibroblasts (FI)	143	5	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Fibroblasts (FI)	7	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Fibroblasts (FI)	25756	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Fibroblasts (FI)	172	5	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Fibroblasts (FI)	5	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Fibroblasts (FI)	20	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Fibroblasts (FI)	21	4	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Fibroblasts (FI)	1250	6	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Fibroblasts (FRC.CAD11.WT)	13	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Fibroblasts (FRC.CAD11.WT)	4	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Fibroblasts (FRC.CFA)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Fibroblasts (FRC.CFA)	96	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Fibroblasts (FRC.CFA)	9	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Fibroblasts (FRC)	2	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Fibroblasts (FRC)	23	6	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Fibroblasts (FRC)	6	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Fibroblasts (FRC)	5485	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Fibroblasts (FRC)	50	5	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Fibroblasts (FRC)	3	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Fibroblasts (FRC)	160	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (ILC1.CD127+)	108	5	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	ILC (ILC1.CD127+)	12	3	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (ILC1.CD127+)	37	3	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	ILC (ILC1.CD127+)	7	2	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	ILC (ILC2)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (ILC2)	89	4	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (ILC2)	31	3	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	ILC (ILC2)	2	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (ILC3.LTI.4+)	7	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (ILC3.LTI.4+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (ILC3.LTI.CD4-)	13	4	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	ILC (ILC3.LTI.CD4+)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	ILC (ILC3.LTI.CD4+)	2	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (ILC3.LTI.CD4+)	5	3	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (ILC3.LTI.CD4+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (LIV.ILC1.DX5-)	325	6	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	ILC (LIV.ILC1.DX5-)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	ILC (LIV.ILC1.DX5-)	31	3	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (LIV.ILC1.DX5-)	26	3	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	ILC (LIV.ILC1.DX5-)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (LIV.NK.DX5+)	406	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	ILC (LIV.NK.DX5+)	2	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	ILC (LIV.NK.DX5+)	2	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	ILC (LIV.NK.DX5+)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	ILC (LIV.NK.DX5+)	486	6	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (LIV.NK.DX5+)	11	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	ILC (LIV.NK.DX5+)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	ILC (LPL.NCR+CNK)	2	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (LPL.NCR+CNK)	1513	6	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	ILC (LPL.NCR+CNK)	2	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	ILC (LPL.NCR+CNK)	5	2	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	ILC (LPL.NCR+CNK)	14	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	ILC (LPL.NCR+CNK)	491	6	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (LPL.NCR+CNK)	318	5	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	ILC (LPL.NCR+CNK)	21	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	ILC (LPL.NCR+CNK)	9	3	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	ILC (LPL.NCR+ILC1)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (LPL.NCR+ILC1)	126	4	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	ILC (LPL.NCR+ILC1)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	ILC (LPL.NCR+ILC1)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (LPL.NCR+ILC1)	18	2	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	ILC (LPL.NCR+ILC1)	3	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	ILC (LPL.NCR+ILC1)	2	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	ILC (LPL.NCR+ILC3)	16	3	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	ILC (LPL.NCR+ILC3)	3	2	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.103-11B+.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.103-11B+.SALM3)	5	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.103-11B+.SALM3)	2554	7	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.103-11B+.SALM3)	4	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.103-11B+.SALM3)	14	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.103-11B+.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.103-11B+)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.103-11B+)	365	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.103-11B+)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.103-11B+24-)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.103-11B+24-)	58	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Macrophages (MF.103-11B+24-)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.103-11B+24-)	59	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF.103-11B+24-)	6	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.103-11B+24-)	16743	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.103-11B+24-)	13	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.103-11B+24-)	542	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.103-11B+24-)	67	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.103-11B+24-)	8	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MF.103-11B+24-)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.103CLOSER)	5	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.103CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.103CLOSER)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.103CLOSER)	792	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MF.103CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.103CLOSER)	10	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.103CLOSER)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.103CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Macrophages (MF.103CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.11C-11B+)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.11C-11B+)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.11C-11B+)	78	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.11C-11B+)	12276	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.11C-11B+)	13	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.11C-11B+)	7	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.11C-11B+)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.11CLOSER.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.11CLOSER.SALM3)	23	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.11CLOSER.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF.11CLOSER.SALM3)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.11CLOSER.SALM3)	266	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF.11CLOSER.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.11CLOSER.SALM3)	4284	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.11CLOSER.SALM3)	5	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.11CLOSER.SALM3)	253	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.11CLOSER.SALM3)	15	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.11CLOSER.SALM3)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.11CLOSER.SALM3)	11	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MF.11CLOSER.SALM3)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.11CLOSER)	5	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Macrophages (MF.11CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.11CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF.11CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.11CLOSER)	44	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.11CLOSER)	7249	7	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.11CLOSER)	11	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.11CLOSER)	28	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MF.11CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.11CLOSER)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Macrophages (MF.169+11CHI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.169+11CHI)	148	7	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.169+11CHI)	92	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.169+11CHI)	67	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.169+11CHI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.169+11CHI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.480HI.NAIVE)	154	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.480HI.NAIVE)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.480INT.NAIVE)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.480INT.NAIVE)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.480INT.NAIVE)	38	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.480INT.NAIVE)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.480INT.NAIVE)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.480INT.NAIVE)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.ALV)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.ALV)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF.F480HI.GATA6KO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.F480HI.GATA6KO)	12	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.F480HI.GATA6KO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MF.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Macrophages (MF.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.II-480HI)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.II-480HI)	19	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF.II-480HI)	3	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.II-480HI)	105	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.II-480HI)	269	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.II-480HI)	12	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MF.II-480HI)	22	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.II-480HI)	13	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MF.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.II+480LO)	15	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.II+480LO)	4	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Macrophages (MF.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF.II+480LO)	3	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.II+480LO)	56	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.II+480LO)	3367	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MF.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.II+480LO)	4	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.II+480LO)	227	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.II+480LO)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.II+480LO)	4	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MF.II+480LO)	16	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.II+480LO)	6	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.MEDL)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Macrophages (MF.MEDL)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.MEDL)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.MEDL)	4	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF.MEDL)	29	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.MEDL)	1558	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MF.MEDL)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF.MEDL)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.MEDL)	1727	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.MEDL)	15	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.MEDL)	74	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Macrophages (MF.MEDL)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.MEDL)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MF.MEDL)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Macrophages (MF.MEDL)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF.RP)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.RP)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.RP)	298	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.RP)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF.SBCAPS)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MF.SBCAPS)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Macrophages (MF.SBCAPS)	18	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF.SBCAPS)	68	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Macrophages (MF.SBCAPS)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF.SBCAPS)	3	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF.SBCAPS)	497	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF.SBCAPS)	1157	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MF.SBCAPS)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF.SBCAPS)	2221	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF.SBCAPS)	12	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF.SBCAPS)	558	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Macrophages (MF.SBCAPS)	35	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF.SBCAPS)	6	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MF.SBCAPS)	11	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Macrophages (MF.SBCAPS)	8	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MF)	4	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MF)	3	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MF)	26	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MF)	46	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Macrophages (MF)	6	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MF)	27	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MF)	133	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MF)	12	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MF)	2955	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MF)	3	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MF)	9	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MF)	393	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MF)	8	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Macrophages (MF)	28	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MF)	203	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MF)	34	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MF)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Macrophages (MF)	5	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MFAR-)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MFAR-)	4	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MFAR-)	113	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MFAR-)	5	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MFAR-)	6	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MFAR-)	9	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MFAR-)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MFIO5.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MFIO5.II-480HI)	4	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MFIO5.II-480HI)	63	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MFIO5.II-480HI)	7	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MFIO5.II-480HI)	83	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MFIO5.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MFIO5.II-480HI)	1505	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MFIO5.II-480HI)	8	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MFIO5.II-480HI)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MFIO5.II-480HI)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MFIO5.II-480HI)	31	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MFIO5.II-480HI)	21	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Macrophages (MFIO5.II-480INT)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MFIO5.II-480INT)	8	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MFIO5.II-480INT)	18	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MFIO5.II-480INT)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MFIO5.II-480INT)	147	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MFIO5.II-480INT)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MFIO5.II-480INT)	9771	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MFIO5.II-480INT)	8	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MFIO5.II-480INT)	69	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MFIO5.II-480INT)	5	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MFIO5.II-480INT)	20	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MFIO5.II-480INT)	13	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Macrophages (MFIO5.II-480INT)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MFIO5.II+480INT)	3	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MFIO5.II+480INT)	18	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MFIO5.II+480INT)	12	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MFIO5.II+480INT)	3	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MFIO5.II+480INT)	58	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MFIO5.II+480INT)	14148	7	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MFIO5.II+480INT)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MFIO5.II+480INT)	10	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MFIO5.II+480INT)	71	5	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Macrophages (MFIO5.II+480INT)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MFIO5.II+480INT)	11	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MFIO5.II+480INT)	4	3	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Macrophages (MFIO5.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Macrophages (MFIO5.II+480LO)	16	4	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Macrophages (MFIO5.II+480LO)	2	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Macrophages (MFIO5.II+480LO)	2	2	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Macrophages (MFIO5.II+480LO)	6	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Macrophages (MFIO5.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Macrophages (MFIO5.II+480LO)	1058	7	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Macrophages (MFIO5.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Macrophages (MFIO5.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Macrophages (MFIO5.II+480LO)	111	6	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Macrophages (MFIO5.II+480LO)	6	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Macrophages (MFIO5.II+480LO)	1	1	MACROPHAGE_FINE	Macrophage	Macrophage	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Mast cells (MC.DIGEST)	27	4	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Mast cells (MC.DIGEST)	1	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Mast cells (MC.ES)	1	1	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Mast cells (MC.ES)	45	4	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Mast cells (MC.TO)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Mast cells (MC.TO)	45	4	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Mast cells (MC.TR)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Mast cells (MC.TR)	1	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Mast cells (MC.TR)	65	4	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Mast cells (MC)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Mast cells (MC)	11	3	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Microglia (Microglia)	96	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Microglia (Microglia)	24	3	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO.6+2+)	18	4	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6+2+)	2359	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6+2+)	2070	7	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO.6+2+)	19	3	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Monocytes (MO.6+2+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6+I-)	76	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Monocytes (MO.6C-II-)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Monocytes (MO.6C-II-)	2	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6C-II-)	7	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6C-II-)	2336	6	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Monocytes (MO.6C-II-)	2	2	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Monocytes (MO.6C-II-)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Monocytes (MO.6C-II-)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Monocytes (MO.6C-II+)	8	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Monocytes (MO.6C-II+)	7	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Monocytes (MO.6C-II+)	5	1	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO.6C-II+)	273	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Monocytes (MO.6C-II+)	11	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Monocytes (MO.6C-II+)	22	2	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Monocytes (MO.6C-II+)	26	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Monocytes (MO.6C-II+)	18	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Monocytes (MO.6C-II+)	17	3	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6C-II+)	1188	7	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Monocytes (MO.6C-II+)	2	2	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Monocytes (MO.6C-II+)	6	2	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6C-II+)	1411	7	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO.6C-II+)	5	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Monocytes (MO.6C-II+)	27	2	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Monocytes (MO.6C-II+)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Monocytes (MO.6C-II+)	129	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Monocytes (MO.6C-II+)	47	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Monocytes (MO.6C-II+)	2	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Monocytes (MO.6C-II+)	2	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Monocytes (MO.6C-IIINT)	5	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Monocytes (MO.6C-IIINT)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO.6C-IIINT)	18	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Monocytes (MO.6C-IIINT)	13	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Monocytes (MO.6C-IIINT)	8	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Monocytes (MO.6C-IIINT)	10	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Monocytes (MO.6C-IIINT)	5	3	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Monocytes (MO.6C-IIINT)	7	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6C-IIINT)	206	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Monocytes (MO.6C-IIINT)	2	2	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6C-IIINT)	2106	6	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO.6C-IIINT)	13	4	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Monocytes (MO.6C-IIINT)	4	2	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Monocytes (MO.6C-IIINT)	3	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Monocytes (MO.6C-IIINT)	134	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Monocytes (MO.6C-IIINT)	25	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Monocytes (MO.6C-IIINT)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Monocytes (MO.6C-IIINT)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Monocytes (MO.6C+II-)	25	4	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Monocytes (MO.6C+II-)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Monocytes (MO.6C+II-)	19	2	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO.6C+II-)	128	7	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Monocytes (MO.6C+II-)	3	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Monocytes (MO.6C+II-)	13	3	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Monocytes (MO.6C+II-)	8	5	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Monocytes (MO.6C+II-)	42	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Monocytes (MO.6C+II-)	210	4	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6C+II-)	3999	7	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Monocytes (MO.6C+II-)	4	4	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6C+II-)	17474	7	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO.6C+II-)	239	5	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Monocytes (MO.6C+II-)	288	4	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Monocytes (MO.6C+II-)	63	5	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Monocytes (MO.6C+II-)	14	4	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Monocytes (MO.6C+II-)	20	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Monocytes (MO.6C+II-)	42	4	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Monocytes (MO.6C+II-)	32	5	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Monocytes (MO.6C+II+)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO.6C+II+)	4	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Monocytes (MO.6C+II+)	2	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Monocytes (MO.6C+II+)	2	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Monocytes (MO.6C+II+)	4	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO.6C+II+)	336	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Monocytes (MO.6C+II+)	1	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO.6C+II+)	472	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO.6C+II+)	2	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Monocytes (MO.6C+II+)	12	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Monocytes (MO.6C+II+)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Monocytes (MO.6C+II+)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Monocytes (MO)	4	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Monocytes (MO)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Monocytes (MO)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Monocytes (MO)	321	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Monocytes (MO)	2445	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Monocytes (MO)	7	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Neutrophils (GN.ARTH)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	Neutrophils (GN.ARTH)	1	1	MAJOR_FALLBACK	Basophils	Basophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Neutrophils (GN.ARTH)	51	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Neutrophils (GN.ARTH)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Neutrophils (GN.ARTH)	6	3	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Neutrophils (GN.ARTH)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Neutrophils (GN.ARTH)	45	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Neutrophils (GN.ARTH)	10	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Neutrophils (GN.ARTH)	729	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Neutrophils (GN.ARTH)	244	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Neutrophils (GN.ARTH)	12402	6	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Neutrophils (GN.ARTH)	2	2	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Neutrophils (GN.ARTH)	2	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Neutrophils (GN.ARTH)	30	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Neutrophils (GN.Thio)	2	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Neutrophils (GN.Thio)	9	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Neutrophils (GN.Thio)	3	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Neutrophils (GN.Thio)	2	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Neutrophils (GN.Thio)	457	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Neutrophils (GN.Thio)	207	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Neutrophils (GN.Thio)	6902	7	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Neutrophils (GN.Thio)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Neutrophils (GN.Thio)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Neutrophils (GN.URAC)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Neutrophils (GN.URAC)	1	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Neutrophils (GN.URAC)	3	1	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Neutrophils (GN.URAC)	3	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Neutrophils (GN.URAC)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Neutrophils (GN.URAC)	4	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Neutrophils (GN.URAC)	1777	6	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Neutrophils (GN.URAC)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Neutrophils (GN)	316	6	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	NK cells (NK.49CI-)	8	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NK cells (NK.49CI-)	2	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.49CI-)	99	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	NK cells (NK.49CI-)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.49CI-)	222	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.49CI-)	43	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NK cells (NK.49CI-)	14	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NK cells (NK.49CI-)	12	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NK cells (NK.49CI+)	2	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	NK cells (NK.49CI+)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.49CI+)	37	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	NK cells (NK.49CI+)	12	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	NK cells (NK.49CI+)	14	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	NK cells (NK.49CI+)	3	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.49CI+)	95	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.49CI+)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.49H-)	15	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.49H-)	21	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.49H+)	81	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.49H+)	687	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.49H+)	2	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.B2M-)	10	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.B2M-)	25	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.B2M-)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.CD127-)	44	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.CD127-)	97	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	NK cells (NK.DAP10-)	2	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	NK cells (NK.DAP10-)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NK cells (NK.DAP10-)	2	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	NK cells (NK.DAP10-)	6	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.DAP10-)	3065	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	NK cells (NK.DAP10-)	33	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	NK cells (NK.DAP10-)	4	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	NK cells (NK.DAP10-)	22	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.DAP10-)	7452	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.DAP10-)	688	6	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	NK cells (NK.DAP10-)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	NK cells (NK.DAP10-)	4	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NK cells (NK.DAP10-)	210	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NK cells (NK.DAP10-)	115	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.DAP12-)	2	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.DAP12-)	4	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.H+.MCMV1)	17	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.H+.MCMV1)	26	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.H+.MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.H+.MCMV7)	3	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.H+.MCMV7)	7	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	NK cells (NK.H+MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NK cells (NK.H+MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	NK cells (NK.H+MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	NK cells (NK.H+MCMV1)	3	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.H+MCMV1)	419	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	NK cells (NK.H+MCMV1)	34	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	NK cells (NK.H+MCMV1)	25	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	NK cells (NK.H+MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.H+MCMV1)	614	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.H+MCMV1)	65	5	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	NK cells (NK.H+MCMV1)	1	1	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NK cells (NK.H+MCMV1)	7	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NK cells (NK.H+MCMV1)	12	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK.MCMV7)	35	4	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK.MCMV7)	116	7	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NK cells (NK.MCMV7)	7	3	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NK cells (NK.MCMV7)	2	2	NK_EXPLICIT	NK	NK	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NK cells (NK)	84	4	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NK cells (NK)	316	6	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NK cells (NK)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NKT (NKT.4-)	31	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NKT (NKT.4-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NKT (NKT.4-)	269	6	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NKT (NKT.4-)	3	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NKT (NKT.4+)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NKT (NKT.4+)	17	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NKT (NKT.4+)	3	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NKT (NKT.4+)	831	6	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NKT (NKT.4+)	14	3	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NKT (NKT.4+)	4	3	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NKT (NKT.44-NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NKT (NKT.44-NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NKT (NKT.44-NK1.1-)	2	2	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NKT (NKT.44-NK1.1-)	2	2	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NKT (NKT.44-NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	NKT (NKT.44+NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	NKT (NKT.44+NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NKT (NKT.44+NK1.1-)	14	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	NKT (NKT.44+NK1.1-)	2	2	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NKT (NKT.44+NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NKT (NKT.44+NK1.1-)	298	6	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	NKT (NKT.44+NK1.1-)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NKT (NKT.44+NK1.1-)	77	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NKT (NKT.44+NK1.1-)	32	5	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	NKT (NKT.44+NK1.1+)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	NKT (NKT.44+NK1.1+)	209	7	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	NKT (NKT.44+NK1.1+)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	NKT (NKT.44+NK1.1+)	1	1	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	NKT (NKT.44+NK1.1+)	38	5	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	NKT (NKT.44+NK1.1+)	1220	6	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	NKT (NKT.44+NK1.1+)	55	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	NKT (NKT.44+NK1.1+)	27	4	NKT_EXPLICIT	NKT	NKT	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (GMP)	2	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (GMP)	13	4	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (GMP)	44	4	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (GMP)	16	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (GMP)	100	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Stem cells (GMP)	2	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (GMP)	145	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (GMP)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Stem cells (GMP)	3	2	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (GMP)	15	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Stem cells (GMP)	1	1	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Stem cells (GMP)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (GMP)	186	5	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (GMP)	60	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (LTHSC)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Stem cells (LTHSC)	3	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (LTHSC)	6	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (LTHSC)	24	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Stem cells (LTHSC)	15	2	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (LTHSC)	9	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (LTHSC)	16	3	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (LTHSC)	23	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (LTHSC)	3	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (LTHSC)	21	2	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Stem cells (LTHSC)	3	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (LTHSC)	183	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (LTHSC)	16	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Stem cells (LTHSC)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Stem cells (LTHSC)	2	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (MLP)	5	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Stem cells (MLP)	8	2	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (MLP)	102	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (MLP)	276	4	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Stem cells (MLP)	1	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (MLP)	69	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (MLP)	375	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Stem cells (MLP)	10	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (MLP)	454	4	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (MLP)	9	2	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Stem cells (MLP)	5	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (MLP)	49	3	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Stem cells (MLP)	4	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Stem cells (MLP)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (MLP)	1552	6	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (MLP)	216	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Stem cells (MLP)	3	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Stem cells (MLP)	18	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.CD150-CD48-)	1	1	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.CD150-CD48-)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Stem cells (SC.CDP)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.CDP)	40	6	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.CDP)	19	4	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.CDP)	4	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.CDP)	92	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.CDP)	55	5	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.CDP)	17	5	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.CDP)	70	6	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.CDP)	20	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Stem cells (SC.CDP)	1	1	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.CMP.DR)	2	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.CMP.DR)	9	5	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.CMP.DR)	3	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (SC.LT34F)	30	2	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.LT34F)	4	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.LT34F)	17	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Stem cells (SC.LT34F)	1	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.LT34F)	3	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.LT34F)	20	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Stem cells (SC.LT34F)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.LT34F)	12	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (SC.LT34F)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.LT34F)	2	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.LT34F)	28	2	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.LT34F)	2	2	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (SC.MDP)	1	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Stem cells (SC.MDP)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.MDP)	4	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.MDP)	4	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.MDP)	6	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.MDP)	39	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.MDP)	57	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.MDP)	6	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.MDP)	91	6	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.MDP)	7	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (SC.MEP)	8	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.MEP)	42	3	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.MEP)	451	5	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Stem cells (SC.MEP)	3	1	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.MEP)	118	4	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.MEP)	1134	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Stem cells (SC.MEP)	6	2	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.MEP)	237	3	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (SC.MEP)	2	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Stem cells (SC.MEP)	2	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.MEP)	11	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Stem cells (SC.MEP)	1	1	NK_MAJOR	NK	NK	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Stem cells (SC.MEP)	2	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.MEP)	1247	5	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.MEP)	374	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Stem cells (SC.MEP)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Stem cells (SC.MEP)	23	3	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.MPP34F)	1	1	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.MPP34F)	20	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.MPP34F)	5	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.MPP34F)	10	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.MPP34F)	1	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.ST34F)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.ST34F)	13	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.ST34F)	5	2	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.ST34F)	53	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.ST34F)	8	2	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.ST34F)	61	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.ST34F)	7	4	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Stem cells (SC.STSL)	4	1	MAJOR_FALLBACK	B cells	B cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	Stem cells (SC.STSL)	1	1	MAJOR_FALLBACK	B cells, pro	B cells, pro	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stem cells (SC.STSL)	7	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stem cells (SC.STSL)	108	3	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stem cells (SC.STSL)	12	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stem cells (SC.STSL)	112	5	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stem cells (SC.STSL)	37	1	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Stem cells (SC.STSL)	1	1	MAJOR_FALLBACK	Mast cells	Mast cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stem cells (SC.STSL)	1	1	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stem cells (SC.STSL)	218	3	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stem cells (SC.STSL)	31	3	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stromal cells (DN.CFA)	1	1	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stromal cells (DN.CFA)	4	2	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stromal cells (DN.CFA)	54	4	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stromal cells (DN.CFA)	2	1	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stromal cells (DN.CFA)	90	5	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stromal cells (DN)	21	2	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stromal cells (DN)	19	1	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Stromal cells (ST.31-38-44-)	11	2	DC_MAJOR	DC	DC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Stromal cells (ST.31-38-44-)	108	4	MAJOR_FALLBACK	Endothelial cells	Endothelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	Stromal cells (ST.31-38-44-)	4	2	MAJOR_FALLBACK	Eosinophils	Eosinophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Stromal cells (ST.31-38-44-)	5	3	MAJOR_FALLBACK	Epithelial cells	Epithelial cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Stromal cells (ST.31-38-44-)	3723	6	MAJOR_FALLBACK	Fibroblasts	Fibroblasts	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Stromal cells (ST.31-38-44-)	1	1	MAJOR_FALLBACK	ILC	ILC	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Stromal cells (ST.31-38-44-)	200	6	MACROPHAGE_MAJOR	Macrophage	Macrophage	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	Stromal cells (ST.31-38-44-)	2	1	MAJOR_FALLBACK	Microglia	Microglia	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Stromal cells (ST.31-38-44-)	25	4	MAJOR_FALLBACK	Monocytes	Monocytes	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Stromal cells (ST.31-38-44-)	78	2	MAJOR_FALLBACK	Neutrophils	Neutrophils	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Stromal cells (ST.31-38-44-)	79	6	MAJOR_FALLBACK	Stem cells	Stem cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Stromal cells (ST.31-38-44-)	1187	7	MAJOR_FALLBACK	Stromal cells	Stromal cells	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4.Pa)	1	1	NKT_MAJOR	NKT	NKT	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4.Pa)	2	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4.PLN)	36	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4.PLN)	3	2	MAJOR_FALLBACK	Tgd	Tgd	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4)	11	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.4EFF49D+11A+.D8.LCMV)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.4EFF49D+11A+.D8.LCMV)	15	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.4EFF49D+11A+.D8.LCMV)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.4EFF49D+11A+.D8.LCMV)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4EFF49D+11A+.D8.LCMV)	204	7	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4EFF49D+11A+.D8.LCMV)	67	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4EFF49D+11A+.D8.LCMV)	8	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4FP3-)	23	2	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.4FP3+25+)	1	1	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.4FP3+25+)	21	4	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4FP3+25+)	264	6	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4FP3+25+)	770	6	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4FP3+25+)	23	5	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4int8+)	1	1	T_MAJOR	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.4Mem)	7	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.4Mem)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4Mem)	183	7	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4Mem)	169	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4Mem)	15	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4MEM)	4	3	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4MEM)	24	3	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.4MEM44H62L)	4	3	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.4MEM44H62L)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4MEM44H62L)	1003	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4MEM44H62L)	622	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4MEM44H62L)	7	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.4MEM49D+11A+.D30.LCMV)	2	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4MEM49D+11A+.D30.LCMV)	74	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4MEM49D+11A+.D30.LCMV)	83	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4MEM49D+11A+.D30.LCMV)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.4Nve)	3	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4Nve)	8	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4Nve)	2303	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.4Nve)	13	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4NVE)	28	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4SP24-)	4	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.4SP24int)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.4SP24int)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4SP24int)	14	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.4SP69+)	3	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8EFF.OT1.12HR.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.8EFF.OT1.12HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.12HR.LISOVA)	24	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.8EFF.OT1.12HR.LISOVA)	9	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.8EFF.OT1.12HR.LISOVA)	5	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.8EFF.OT1.12HR.LISOVA)	15	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.12HR.LISOVA)	324	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.12HR.LISOVA)	31	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.12HR.LISOVA)	10	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.8EFF.OT1.12HR.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.12HR.LISOVA)	111	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.12HR.LISOVA)	863	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFF.OT1.12HR.LISOVA)	13	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.8EFF.OT1.12HR.LISOVA)	10	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.12HR.LISOVA)	1524	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.12HR.LISOVA)	151	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.24HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.8EFF.OT1.24HR.LISOVA)	3	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.8EFF.OT1.24HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.24HR.LISOVA)	34	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.24HR.LISOVA)	5	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.24HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.8EFF.OT1.24HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.24HR.LISOVA)	23	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.24HR.LISOVA)	122	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFF.OT1.24HR.LISOVA)	4	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.8EFF.OT1.24HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.24HR.LISOVA)	888	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.24HR.LISOVA)	60	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8EFF.OT1.48HR.LISOVA)	16	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	T cells (T.8EFF.OT1.48HR.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.8EFF.OT1.48HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.48HR.LISOVA)	74	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.8EFF.OT1.48HR.LISOVA)	61	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.8EFF.OT1.48HR.LISOVA)	31	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.8EFF.OT1.48HR.LISOVA)	135	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.48HR.LISOVA)	176	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.48HR.LISOVA)	223	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	T cells (T.8EFF.OT1.48HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Microglia	T cells (T.8EFF.OT1.48HR.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.48HR.LISOVA)	19	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.48HR.LISOVA)	176	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.48HR.LISOVA)	575	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFF.OT1.48HR.LISOVA)	349	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.8EFF.OT1.48HR.LISOVA)	45	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.48HR.LISOVA)	936	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.48HR.LISOVA)	303	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D10.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D10.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D10.LISOVA)	6	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D10.LISOVA)	5	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.D10LIS)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D10LIS)	290	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.D10LIS)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.D10LIS)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D10LIS)	260	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D10LIS)	3469	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D10LIS)	2090	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D10LIS)	41	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D15.LISOVA)	4	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D15.LISOVA)	9	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D15.LISOVA)	13	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D15.LISOVA)	10	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D15.VSVOVA)	4	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D15.VSVOVA)	5	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D15.VSVOVA)	12	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D15.VSVOVA)	20	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D15.VSVOVA)	3	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D15LIS)	12	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D15LIS)	8	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D15LIS)	28	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D15LIS)	30	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D15LIS)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8EFF.OT1.D45VSV)	3	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.D45VSV)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D45VSV)	18	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D45VSV)	29	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D45VSV)	162	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D45VSV)	376	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D45VSV)	25	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.D5.VSVOVA)	4	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.8EFF.OT1.D5.VSVOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.8EFF.OT1.D5.VSVOVA)	3	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D5.VSVOVA)	27	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.D5.VSVOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.D5.VSVOVA)	2	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D5.VSVOVA)	45	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D5.VSVOVA)	918	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFF.OT1.D5.VSVOVA)	5	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D5.VSVOVA)	704	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D5.VSVOVA)	187	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D8.LISOVA)	4	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D8.LISOVA)	9	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D8.LISOVA)	7	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.D8.VSVOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.D8.VSVOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D8.VSVOVA)	49	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D8.VSVOVA)	52	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.D8LISO)	19	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.D8LISO)	5	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.8EFF.OT1.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.LISOVA)	5	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.LISOVA)	18	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.LISOVA)	173	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.LISOVA)	89	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.LISOVA)	15	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1.VSVOVA)	9	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1.VSVOVA)	16	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1.VSVOVA)	27	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1.VSVOVA)	44	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1.VSVOVA)	8	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8EFF.OT1LISO)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.OT1LISO)	70	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.OT1LISO)	7	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.OT1LISO)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.8EFF.OT1LISO)	3	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.OT1LISO)	54	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.OT1LISO)	1052	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFF.OT1LISO)	3	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.8EFF.OT1LISO)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.OT1LISO)	433	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.OT1LISO)	52	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.TBET-.OT1LISOVA)	31	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.TBET-.OT1LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.TBET-.OT1LISOVA)	8	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.TBET-.OT1LISOVA)	148	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.TBET-.OT1LISOVA)	509	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.TBET-.OT1LISOVA)	20	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.8EFF.TBET+.OT1LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFF.TBET+.OT1LISOVA)	113	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFF.TBET+.OT1LISOVA)	4	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFF.TBET+.OT1LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFF.TBET+.OT1LISOVA)	54	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFF.TBET+.OT1LISOVA)	269	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.8EFF.TBET+.OT1LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFF.TBET+.OT1LISOVA)	309	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFF.TBET+.OT1LISOVA)	33	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	232	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	5	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	15	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	125	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	327	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	403	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8EFFKLRG1+CD127-.D8.LISOVA)	20	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8MEM.OT1.D100.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8MEM.OT1.D100.LISOVA)	5	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8MEM.OT1.D100.LISOVA)	26	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8MEM.OT1.D100.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8MEM.OT1.D106.VSVOVA)	61	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8MEM.OT1.D106.VSVOVA)	60	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8MEM.OT1.D106.VSVOVA)	589	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8MEM.OT1.D106.VSVOVA)	720	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8MEM.OT1.D106.VSVOVA)	57	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8MEM.OT1.D45.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8MEM.OT1.D45.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	T cells (T.8MEM.OT1.D45.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.8MEM.OT1.D45.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8MEM.OT1.D45.LISOVA)	217	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8MEM.OT1.D45.LISOVA)	4	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8MEM.OT1.D45.LISOVA)	5	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.8MEM.OT1.D45.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8MEM.OT1.D45.LISOVA)	324	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8MEM.OT1.D45.LISOVA)	1960	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8MEM.OT1.D45.LISOVA)	2369	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8MEM.OT1.D45.LISOVA)	126	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8Mem)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8Mem)	50	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8Mem)	38	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8Mem)	325	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8Mem)	2169	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8Mem)	290	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.8MEM)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8MEM)	9	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8MEM)	7	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8MEM)	53	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8MEM)	827	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8MEM)	68	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	5	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	444	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	33	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	59	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	156	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	1503	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	1862	7	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8MEMKLRG1-CD127+.D8.LISOVA)	76	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8NVE.OT1)	1065	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8NVE.OT1)	13	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.8Nve)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.8Nve)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8Nve)	2	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8Nve)	3078	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8Nve)	14	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8NVE)	15	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.8SP24-)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.8SP24-)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8SP24-)	137	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.8SP24-)	4	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8SP24int)	2	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.8SP69+)	8	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD4.1H)	5	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4.1H)	60	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.1H)	182	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4.1H)	4	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.CD4.24H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.CD4.24H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD4.24H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4.24H)	52	7	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.CD4.24H)	5	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.24H)	46	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4.24H)	16	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4.48H)	46	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.48H)	44	7	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4.48H)	9	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.CD4.5H)	14	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.CD4.5H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.CD4.5H)	3	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.CD4.5H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD4.5H)	11	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.CD4.5H)	6	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.CD4.5H)	3	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.CD4.5H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4.5H)	47	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.CD4.5H)	8	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.CD4.5H)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.5H)	155	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4.5H)	3	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.96H)	10	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4.CTR)	13	3	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4.CTR)	841	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4.CTR)	4	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4+TESTDB)	5	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4+TESTNA)	5	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4CONTROL)	13	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4CONTROL)	38	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4CONTROL)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.CD4TESTCJ)	8	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.CD4TESTCJ)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.CD4TESTCJ)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD4TESTCJ)	27	4	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.CD4TESTCJ)	7	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	T cells (T.CD4TESTCJ)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.CD4TESTCJ)	2	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.CD4TESTCJ)	4	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4TESTCJ)	662	6	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.CD4TESTCJ)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4TESTCJ)	7934	7	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD4TESTCJ)	103	5	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD4TESTJS)	1	1	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD4TESTJS)	10	2	CD4_EXPLICIT	T cells	CD4 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.CD8.1H)	2	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD8.1H)	22	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.CD8.1H)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.1H)	101	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.1H)	272	6	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD8.1H)	33	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.24H)	5	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.24H)	8	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD8.24H)	5	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.48H)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.48H)	24	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD8.48H)	2	2	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.CD8.5H)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.CD8.5H)	9	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.5H)	35	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.5H)	191	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD8.5H)	10	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.96H)	1	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.96H)	39	4	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.CD8.CTR)	2	1	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.CD8.CTR)	291	5	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.CD8.CTR)	8	3	CD8_EXPLICIT	T cells	CD8 T	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	T cells (T.DN1-2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.DN2A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.DN2A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	T cells (T.DN2A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.DN2A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.DN2A)	3	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.DN2A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.DN2B)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.DN2B)	3	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.DN3-4)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.DN3A)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.DN3B)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.ETP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells, pro	T cells (T.ETP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Basophils	T cells (T.ETP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.ETP)	6	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.ETP)	3	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.ETP)	5	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.ETP)	6	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.ETP)	7	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	T cells (T.ETP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.ETP)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.ETP)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.ETP)	3	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.ETP)	4	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.ETP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.ISP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.ISP)	7	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.ISP)	6	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	T cells (T.ISP)	9	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.ISP)	4	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.ISP)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	T cells (T.Tregs)	5	2	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	T cells (T.Tregs)	37	5	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	T cells (T.Tregs)	2	1	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Eosinophils	T cells (T.Tregs)	2	1	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	T cells (T.Tregs)	9	3	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	T cells (T.Tregs)	455	6	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	T cells (T.Tregs)	63	6	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	T cells (T.Tregs)	32	4	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	T cells (T.Tregs)	36	2	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	T cells (T.Tregs)	9	2	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	T cells (T.Tregs)	5582	7	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	T cells (T.Tregs)	3	3	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	T cells (T.Tregs)	2215	7	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	T cells (T.Tregs)	72	6	TREG_EXPLICIT	T cells	Treg	High	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.imm.VG1+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.imm.VG1+VD6+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Tgd (Tgd.imm.vg2)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Epithelial cells	Tgd (Tgd.imm.vg2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Tgd (Tgd.imm.vg2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.imm.vg2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Tgd (Tgd.imm.vg2)	21	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Mast cells	Tgd (Tgd.imm.vg2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Tgd (Tgd.imm.vg2)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.imm.vg2)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Tgd (Tgd.imm.vg2)	10	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Tgd (Tgd.imm.vg2)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.imm.vg2)	7	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.mat.VG1+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.mat.VG1+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.mat.VG1+)	4	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.mat.VG1+)	2	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Tgd (Tgd.mat.VG1+VD6+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.mat.VG1+VD6+)	94	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Tgd (Tgd.mat.VG1+VD6+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.mat.VG1+VD6+)	84	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.mat.VG1+VD6+)	434	5	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Tgd (Tgd.mat.VG1+VD6+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Tgd (Tgd.mat.VG1+VD6+)	4	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.mat.VG1+VD6+)	137	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.mat.VG1+VD6+)	118	5	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Tgd (Tgd.mat.VG2+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.mat.VG2+)	287	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.mat.VG2+)	342	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.mat.VG2+)	30	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.mat.VG2+)	30	5	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.mat.vg3.)	6	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.mat.vg3.)	4	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.mat.vg3.)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.mat.vg3.)	7	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	B cells	Tgd (Tgd.mat.vg3)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Tgd (Tgd.mat.vg3)	4	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Tgd (Tgd.mat.vg3)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.mat.vg3)	80	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Tgd (Tgd.mat.vg3)	6	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.mat.vg3)	75	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.mat.vg3)	87	5	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Tgd (Tgd.mat.vg3)	25	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Tgd (Tgd.mat.vg3)	8	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.mat.vg3)	51	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.mat.vg3)	119	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.vg2-.act)	6	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Tgd (Tgd.vg2-.act)	2	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Tgd (Tgd.vg2-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Neutrophils	Tgd (Tgd.vg2-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.vg2-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.vg2-.act)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.vg2-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg2-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.vg2-.TCRbko)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.vg2-.TCRbko)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg2-.TCRbko)	3	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg2-)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.vg2+.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.vg2+.act)	10	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.vg2+.act)	3	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg2+.act)	6	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.vg2+.TCRbko)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.vg2+.TCRbko)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg2+.TCRbko)	10	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Fibroblasts	Tgd (Tgd.VG2+)	3	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG2+)	9	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG2+)	48	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG2+)	70	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG2+)	152	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG3+24AHI)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG3+24AHI)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG3+24AHI)	3	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG4+24AHI)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG4+24AHI)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Endothelial cells	Tgd (Tgd.VG4+24ALO)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG4+24ALO)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG4+24ALO)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stem cells	Tgd (Tgd.VG4+24ALO)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Stromal cells	Tgd (Tgd.VG4+24ALO)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG4+24ALO)	3	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg5-.act)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG5-)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG5-)	22	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG5-)	2	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG5-)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.vg5+.act)	14	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.vg5+.act)	3	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.vg5+.act)	21	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.vg5+.act)	9	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.vg5+.act)	15	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Tgd (Tgd.VG5+.ACT)	2	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG5+.ACT)	43	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.VG5+.ACT)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG5+.ACT)	96	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG5+.ACT)	26	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG5+.ACT)	42	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd.VG5+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd.VG5+)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd.VG5+)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG5+)	3	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG5+)	4	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd.VG5+24AHI)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd.VG5+24AHI)	8	3	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	DC	Tgd (Tgd)	1	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	ILC	Tgd (Tgd)	7	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Macrophages	Tgd (Tgd)	24	6	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Monocytes	Tgd (Tgd)	11	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NK cells	Tgd (Tgd)	6	1	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	NKT	Tgd (Tgd)	6	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	T cells	Tgd (Tgd)	5	2	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0
+seven_study_inventory	Tgd	Tgd (Tgd)	14	4	OTHER_T_FINE	T cells	Other T	Fallback	FALSE	immgen_harmonized_v1.0.0

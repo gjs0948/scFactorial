@@ -99,11 +99,51 @@ run_one_study <- function(study, path) {
   checkpoint <- file.path(output_dir, "datasets", paste0(study, "_scfactorial.rds"))
   if (resume && file.exists(checkpoint)) {
     existing <- tryCatch(read_scfactorial(checkpoint), error = function(error) NULL)
-    if (inherits(existing, "AnalysisResult")) {
+    current_gsea <- inherits(existing, "AnalysisResult") &&
+      inherits(existing$enrichment, "EnrichmentResult") &&
+      identical(existing$enrichment$source$class, "InteractionResult") &&
+      identical(
+        existing$enrichment$source$ranking_statistic,
+        "deseq2_wald_statistic"
+      )
+    if (current_gsea) {
       message("[", study, "] Loading current-schema checkpoint.")
       return(existing)
     }
-    message("[", study, "] Ignoring legacy or invalid checkpoint.")
+    can_refresh_gsea <- inherits(existing, "AnalysisResult") &&
+      inherits(existing$interaction, "InteractionResult") &&
+      identical(existing$interaction$method, "DESeq2") &&
+      existing$interaction$status != "FAIL"
+    if (can_refresh_gsea) {
+      refreshed <- tryCatch(
+        run_enrichment(
+          existing$interaction,
+          gene_sets = gene_sets,
+          min_size = gsea_min_size,
+          max_size = gsea_max_size,
+          fgsea_args = list(BPPARAM = BiocParallel::SerialParam()),
+          seed = enrichment_seed
+        ),
+        error = function(error) error
+      )
+      if (!inherits(refreshed, "error")) {
+        existing <- add_analysis_stage(existing, refreshed, overwrite = TRUE)
+        save_scfactorial(existing, checkpoint, compress = FALSE)
+        message(
+          "[", study,
+          "] Refreshed GSEA checkpoint with DESeq2 Wald-statistic ranking."
+        )
+        return(existing)
+      }
+      message(
+        "[", study, "] Checkpoint-only GSEA refresh failed: ",
+        conditionMessage(refreshed), ". Re-running the study."
+      )
+    }
+    message(
+      "[", study,
+      "] Ignoring checkpoint without current directional GSEA ranking provenance."
+    )
   }
 
   message("[", study, "] Reading Seurat object.")
@@ -199,6 +239,43 @@ if (!is.null(meta_enrichment)) {
   )
 }
 
+study_enrichments <- lapply(dataset_results, `[[`, "enrichment")
+study_enrichments <- study_enrichments[
+  !vapply(study_enrichments, is.null, logical(1)) &
+    vapply(study_enrichments, function(x) !is.null(x) && x$status != "FAIL", logical(1))
+]
+pathway_concordance <- if (length(study_enrichments) >= 2L) {
+  compare_study_enrichment(
+    study_enrichments,
+    min_studies = 2L,
+    fdr_cutoff = 0.05
+  )
+} else {
+  NULL
+}
+if (!is.null(pathway_concordance)) {
+  save_scfactorial(
+    pathway_concordance,
+    file.path(output_dir, "pathway_concordance.rds"),
+    compress = FALSE
+  )
+  utils::write.csv(
+    get_pathway_concordance(pathway_concordance, "summary"),
+    file.path(output_dir, "pathway_direction_concordance.csv"),
+    row.names = FALSE
+  )
+  utils::write.csv(
+    transform(
+      get_pathway_concordance(pathway_concordance, "leading_edge_overlap"),
+      shared_genes = vapply(
+        shared_genes, paste, FUN.VALUE = character(1), collapse = ";"
+      )
+    ),
+    file.path(output_dir, "pathway_leading_edge_overlap.csv"),
+    row.names = FALSE
+  )
+}
+
 utils::write.csv(
   meta$celltype_availability,
   file.path(output_dir, "celltype_availability.csv"),
@@ -244,7 +321,8 @@ saveRDS(
     dataset_failures = dataset_errors,
     celltype_availability = meta$celltype_availability,
     meta_file = file.path(output_dir, "meta_result.rds"),
-    meta_enrichment_file = if (is.null(meta_enrichment)) NULL else file.path(output_dir, "meta_enrichment.rds")
+    meta_enrichment_file = if (is.null(meta_enrichment)) NULL else file.path(output_dir, "meta_enrichment.rds"),
+    pathway_concordance_file = if (is.null(pathway_concordance)) NULL else file.path(output_dir, "pathway_concordance.rds")
   ),
   file.path(output_dir, "seven_dataset_manifest.rds")
 )
