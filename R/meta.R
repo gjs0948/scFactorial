@@ -26,6 +26,13 @@ meta_interaction <- function(
       .scf_stop("Study `", study, "` is not an InteractionResult object.")
     }
     validate_interaction_result(interactions[[study]])
+    if (!identical(interactions[[study]]$method, "DESeq2")) {
+      .scf_stop(
+        "Gene meta-analysis requires DESeq2 interaction results with native " ,
+        "Wald lfcSE; study `", study, "` uses `", interactions[[study]]$method,
+        "`. Run DESeq2 for the meta-analysis input."
+      )
+    }
   }
   if (!identical(method, "REML")) {
     .scf_stop("Version 0.1 supports only `method = \"REML\"`.")
