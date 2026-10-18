@@ -15,7 +15,7 @@ fit_interaction(
 \arguments{
 \item{pseudobulk}{A PseudoBulk object.}
 
-\item{method}{Modeling method. Version 0.1 supports \code{DESeq2}.}
+\item{method}{Modeling method: \code{DESeq2} or edgeR quasi-likelihood GLM.}
 
 \item{min_count}{Minimum total count across samples for gene filtering.}
 

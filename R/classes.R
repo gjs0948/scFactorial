@@ -1,4 +1,4 @@
-.scf_schema_version <- "0.1.0"
+.scf_schema_version <- "0.2.0"
 .scf_status_levels <- c("PASS", "PARTIAL", "FAIL")
 .scf_message_columns <- c("level", "stage", "item", "message")
 
@@ -222,6 +222,8 @@ validate_design_summary <- function(x) {
 .new_pseudobulk <- function(
     counts,
     sample_data,
+    celltype_sample_data = NULL,
+    sample_qc = NULL,
     design_table,
     celltype_qc,
     aggregation,
@@ -240,11 +242,17 @@ validate_design_summary <- function(x) {
   } else {
     "PASS"
   }
+  if (is.null(celltype_sample_data)) {
+    celltype_sample_data <- lapply(counts, function(z) sample_data[match(colnames(z), sample_data$sample), , drop = FALSE])
+  }
+  if (is.null(sample_qc)) sample_qc <- data.frame()
   object <- .scf_new_result(
     "PseudoBulk",
     list(
       counts = counts,
       sample_data = sample_data,
+      celltype_sample_data = celltype_sample_data,
+      sample_qc = sample_qc,
       design_table = design_table,
       celltype_qc = celltype_qc,
       retained_celltypes = retained,
@@ -261,7 +269,7 @@ validate_design_summary <- function(x) {
 
 validate_pseudobulk <- function(x) {
   .scf_validate_common(x)
-  .scf_require_fields(x, c("counts", "sample_data", "design_table", "celltype_qc", "retained_celltypes", "dropped_celltypes", "aggregation"), "PseudoBulk")
+  .scf_require_fields(x, c("counts", "sample_data", "celltype_sample_data", "sample_qc", "design_table", "celltype_qc", "retained_celltypes", "dropped_celltypes", "aggregation"), "PseudoBulk")
   if (!is.list(x$counts) || (length(x$counts) > 0L && (is.null(names(x$counts)) || any(!nzchar(names(x$counts)))))) {
     .scf_stop("`counts` must be a named list.")
   }
@@ -270,6 +278,17 @@ validate_pseudobulk <- function(x) {
     .scf_stop("Every `counts` element must be a matrix-like object.")
   }
   .scf_validate_data_frame(x$sample_data, "sample_data")
+  if (!is.list(x$celltype_sample_data) || !identical(names(x$celltype_sample_data), names(x$counts))) {
+    .scf_stop("`celltype_sample_data` must be named exactly like `counts`.")
+  }
+  for (celltype in names(x$counts)) {
+    metadata <- x$celltype_sample_data[[celltype]]
+    .scf_validate_data_frame(metadata, paste0("celltype_sample_data[[", celltype, "]]"), c("sample", "condition", "ConditionA", "ConditionB"))
+    if (!identical(colnames(x$counts[[celltype]]), as.character(metadata$sample))) {
+      .scf_stop("Count columns and cell-type sample metadata must have identical order for `", celltype, "`.")
+    }
+  }
+  .scf_validate_data_frame(x$sample_qc, "sample_qc")
   .scf_validate_data_frame(x$design_table, "design_table")
   .scf_validate_data_frame(x$celltype_qc, "celltype_qc", c("celltype", "retained", "reason"))
   if (!is.list(x$aggregation)) {
@@ -353,6 +372,102 @@ validate_interaction_result <- function(x) {
   invisible(x)
 }
 
+.new_abundance_interaction_result <- function(
+    sample_proportions, effects, sensitivity, model_design, celltype_qc,
+    sample_qc, parameters = list(), provenance = NULL, messages = NULL) {
+  statuses <- effects$model_status
+  status <- if (length(statuses) == 0L || all(statuses == "STOP")) {
+    "FAIL"
+  } else if (any(statuses == "STOP")) {
+    "PARTIAL"
+  } else {
+    "PASS"
+  }
+  object <- .scf_new_result(
+    "AbundanceInteractionResult",
+    list(sample_proportions = sample_proportions, effects = effects,
+         sensitivity = sensitivity, model_design = model_design,
+         celltype_qc = celltype_qc, sample_qc = sample_qc),
+    status = status, parameters = parameters, provenance = provenance,
+    messages = messages
+  )
+  validate_abundance_interaction_result(object)
+}
+
+validate_abundance_interaction_result <- function(x) {
+  .scf_validate_common(x)
+  .scf_require_fields(x, c("sample_proportions", "effects", "sensitivity",
+    "model_design", "celltype_qc", "sample_qc"), "AbundanceInteractionResult")
+  .scf_validate_data_frame(x$sample_proportions, "sample_proportions",
+    c("sample", "condition", "cell_type", "cell_count", "total_cells",
+      "raw_proportion", "asin_proportion", "logit_proportion"))
+  .scf_validate_data_frame(x$effects, "effects", .scf_abundance_effect_columns)
+  .scf_validate_data_frame(x$sensitivity, "sensitivity", .scf_abundance_effect_columns)
+  .scf_validate_data_frame(x$celltype_qc, "celltype_qc")
+  .scf_validate_data_frame(x$sample_qc, "sample_qc")
+  if (!is.matrix(x$model_design)) .scf_stop("`model_design` must be a matrix.")
+  statuses <- x$effects$model_status
+  expected <- if (!length(statuses) || all(statuses == "STOP")) "FAIL" else if (any(statuses == "STOP")) "PARTIAL" else "PASS"
+  .scf_expect_status(x, expected)
+  invisible(x)
+}
+
+.new_program_score <- function(expression, raw_scores, z_scores, coverage, sample_qc,
+                               sample_data, scoring_method, failures = data.frame(),
+                               parameters = list(), provenance = NULL, messages = NULL) {
+  status <- .scf_status_from_counts(length(raw_scores), nrow(failures))
+  object <- .scf_new_result("ProgramScore", list(
+    expression = expression, raw_scores = raw_scores, z_scores = z_scores,
+    coverage = coverage, sample_qc = sample_qc, sample_data = sample_data,
+    scoring_method = scoring_method, failures = failures
+  ), status, parameters, provenance, messages)
+  validate_program_score(object)
+}
+
+validate_program_score <- function(x) {
+  .scf_validate_common(x)
+  .scf_require_fields(x, c("expression", "raw_scores", "z_scores", "coverage", "sample_qc", "sample_data", "scoring_method", "failures"), "ProgramScore")
+  for (field in c("expression", "raw_scores", "z_scores", "sample_data")) if (!is.list(x[[field]])) .scf_stop("`", field, "` must be a list.")
+  .scf_validate_data_frame(x$coverage, "coverage", c("celltype", "program_id", "original_size", "matched_size", "coverage", "status"))
+  .scf_validate_data_frame(x$sample_qc, "sample_qc")
+  .scf_validate_data_frame(x$failures, "failures")
+  invisible(x)
+}
+
+.new_program_interaction <- function(scoring_method, inference_scale, celltype_results,
+                                     effects, failures, score_source, parameters = list(), provenance = NULL) {
+  object <- .scf_new_result("ProgramInteractionResult", list(
+    scoring_method = scoring_method, inference_scale = inference_scale,
+    celltype_results = celltype_results, effects = effects, failures = failures,
+    score_source = score_source
+  ), .scf_status_from_counts(length(celltype_results), nrow(failures)), parameters, provenance)
+  validate_program_interaction_result(object)
+}
+
+validate_program_interaction_result <- function(x) {
+  .scf_validate_common(x)
+  .scf_require_fields(x, c("scoring_method", "inference_scale", "celltype_results", "effects", "failures", "score_source"), "ProgramInteractionResult")
+  .scf_validate_data_frame(x$effects, "effects", c("celltype", "program_id", "effect", "standard_error", "p_value", "fdr"))
+  .scf_validate_data_frame(x$failures, "failures")
+  invisible(x)
+}
+
+.new_program_meta <- function(method, test, results, models, leave_one_out, failures,
+                              parameters = list(), provenance = NULL) {
+  object <- .scf_new_result("ProgramMetaResult", list(
+    method = method, test = test, results = results, models = models,
+    leave_one_out = leave_one_out, failures = failures
+  ), .scf_status_from_counts(nrow(results), nrow(failures)), parameters, provenance)
+  validate_program_meta_result(object)
+}
+
+validate_program_meta_result <- function(x) {
+  .scf_validate_common(x)
+  .scf_require_fields(x, c("method", "test", "results", "models", "leave_one_out", "failures"), "ProgramMetaResult")
+  .scf_validate_data_frame(x$results, "results", c("celltype", "program_id", "scoring_method", "effect", "standard_error", "ci_lower", "ci_upper", "prediction_lower", "prediction_upper", "tau2", "i2", "q", "q_p_value", "direction_consistency", "n_studies", "p_value", "fdr"))
+  invisible(x)
+}
+
 .new_enrichment_result <- function(
     method,
     source,
@@ -392,6 +507,66 @@ validate_enrichment_result <- function(x) {
   .scf_validate_data_frame(x$gene_set_summary, "gene_set_summary", c("pathway", "pathway_size"))
   .scf_validate_data_frame(x$failures, "failures", c("celltype", "stage", "error"))
   .scf_expect_status(x, .scf_status_from_counts(length(x$results), nrow(x$failures)))
+  invisible(x)
+}
+
+.new_pathway_concordance_result <- function(
+    study_results,
+    pathway_summary,
+    leading_edge_overlap,
+    parameters = list(),
+    provenance = NULL,
+    messages = NULL) {
+  object <- .scf_new_result(
+    "PathwayConcordanceResult",
+    list(
+      study_results = study_results,
+      pathway_summary = pathway_summary,
+      leading_edge_overlap = leading_edge_overlap
+    ),
+    status = if (nrow(pathway_summary) > 0L) "PASS" else "FAIL",
+    parameters = parameters,
+    provenance = provenance,
+    messages = messages
+  )
+  validate_pathway_concordance_result(object)
+}
+
+validate_pathway_concordance_result <- function(x) {
+  .scf_validate_common(x)
+  .scf_require_fields(
+    x,
+    c("study_results", "pathway_summary", "leading_edge_overlap"),
+    "PathwayConcordanceResult"
+  )
+  .scf_validate_data_frame(
+    x$study_results,
+    "study_results",
+    c("study", "celltype", "pathway", "nes", "fdr", "leading_edge")
+  )
+  .scf_validate_data_frame(
+    x$pathway_summary,
+    "pathway_summary",
+    c(
+      "celltype", "pathway", "n_studies", "n_positive", "n_negative",
+      "direction_consistency", "consensus_direction", "n_fdr_significant",
+      "mean_nes_descriptive", "median_nes_descriptive", "inference_scope"
+    )
+  )
+  .scf_validate_data_frame(
+    x$leading_edge_overlap,
+    "leading_edge_overlap",
+    c(
+      "celltype", "pathway", "study_a", "study_b",
+      "leading_edge_size_a", "leading_edge_size_b", "n_shared", "jaccard",
+      "overlap_coefficient", "shared_genes"
+    )
+  )
+  if (nrow(x$pathway_summary) > 0L &&
+      any(x$pathway_summary$inference_scope != "descriptive_only_no_nes_meta")) {
+    .scf_stop("Pathway concordance must remain descriptive and must not meta-analyze NES.")
+  }
+  .scf_expect_status(x, if (nrow(x$pathway_summary) > 0L) "PASS" else "FAIL")
   invisible(x)
 }
 

@@ -14,7 +14,7 @@ testthat::test_that("all stage objects inherit from the common result class", {
 
   testthat::expect_identical(unname(vapply(objects, class, character(2))[1, ]), expected)
   testthat::expect_true(all(vapply(objects, inherits, logical(1), "scFactorialResult")))
-  testthat::expect_true(all(vapply(objects, function(x) x$schema_version == "0.1.0", logical(1))))
+  testthat::expect_true(all(vapply(objects, function(x) x$schema_version == "0.2.0", logical(1))))
 })
 
 testthat::test_that("status is derived from result content", {

@@ -17,6 +17,10 @@ run_enrichment.default <- function(x, ...) {
 #' @param gene_sets A named list of character gene vectors.
 #' @param method Enrichment method. Version 0.1 supports `GSEA`.
 #' @param effect Effect to rank.
+#' @param ranking_statistic Gene-level statistic used for single-study
+#'   pre-ranked GSEA. `"auto"` uses the DESeq2 Wald statistic or, for a
+#'   one-degree-of-freedom edgeR quasi-likelihood F test,
+#'   `sign(logFC) * sqrt(F)`. `"effect"` retains log2-fold-change ranking.
 #' @param min_size Minimum pathway size.
 #' @param max_size Maximum pathway size.
 #' @param fgsea_args Additional named arguments passed to [fgsea::fgsea()].
@@ -29,6 +33,7 @@ run_enrichment.InteractionResult <- function(
     gene_sets,
     method = "GSEA",
     effect = c("interaction", "main_a", "main_b"),
+    ranking_statistic = c("auto", "effect", "test_statistic"),
     min_size = 10L,
     max_size = 500L,
     fgsea_args = list(),
@@ -37,14 +42,18 @@ run_enrichment.InteractionResult <- function(
     ...) {
   validate_interaction_result(x)
   effect <- match.arg(effect)
-  ranked <- lapply(
+  ranking_statistic <- match.arg(ranking_statistic)
+  ranking <- lapply(
     x$successful_celltypes,
-    function(celltype) .scf_rank_table(
+    function(celltype) .scf_interaction_rank(
       x$celltype_results[[celltype]]$effects[[effect]],
-      "log2_fold_change"
+      method = x$method,
+      ranking_statistic = ranking_statistic
     )
   )
+  ranked <- lapply(ranking, `[[`, "statistics")
   names(ranked) <- x$successful_celltypes
+  resolved <- unique(vapply(ranking, `[[`, character(1), "statistic_name"))
   .scf_run_enrichment(
     ranked,
     gene_sets,
@@ -54,7 +63,11 @@ run_enrichment.InteractionResult <- function(
     fgsea_args,
     seed,
     verbose,
-    source = list(class = "InteractionResult", effect = effect),
+    source = list(
+      class = "InteractionResult",
+      effect = effect,
+      ranking_statistic = if (length(resolved) == 1L) resolved else resolved
+    ),
     call = match.call()
   )
 }
@@ -219,6 +232,51 @@ run_enrichment.MetaResult <- function(
     .scf_stop("No finite gene-level statistics are available for enrichment.")
   }
   output
+}
+
+.scf_interaction_rank <- function(
+    table,
+    method,
+    ranking_statistic = c("auto", "effect", "test_statistic")) {
+  ranking_statistic <- match.arg(ranking_statistic)
+  .scf_assert_scalar(method, "method", "character")
+  if (!method %in% c("DESeq2", "edgeR")) {
+    .scf_stop("Unsupported interaction method for GSEA ranking: ", method, ".")
+  }
+  if (identical(ranking_statistic, "effect")) {
+    return(list(
+      statistics = .scf_rank_table(table, "log2_fold_change"),
+      statistic_name = "log2_fold_change"
+    ))
+  }
+  .scf_assert_columns(table, c("gene", "statistic"), "interaction result table")
+  if (identical(method, "DESeq2")) {
+    return(list(
+      statistics = .scf_rank_table(table, "statistic"),
+      statistic_name = "deseq2_wald_statistic"
+    ))
+  }
+  .scf_assert_columns(
+    table,
+    c("gene", "log2_fold_change", "statistic", "test_df"),
+    "edgeR interaction result table"
+  )
+  test_df <- unique(table$test_df[!is.na(table$test_df)])
+  if (length(test_df) != 1L || !isTRUE(all.equal(as.numeric(test_df), 1))) {
+    .scf_stop(
+      "Signed sqrt(F) ranking is valid only for a one-degree-of-freedom edgeR test. ",
+      "Re-fit a one-degree-of-freedom contrast or provide another directional statistic."
+    )
+  }
+  temporary <- data.frame(
+    gene = table$gene,
+    signed_sqrt_f = sign(table$log2_fold_change) * sqrt(table$statistic),
+    stringsAsFactors = FALSE
+  )
+  list(
+    statistics = .scf_rank_table(temporary, "signed_sqrt_f"),
+    statistic_name = "edger_signed_sqrt_f"
+  )
 }
 
 .scf_standardize_fgsea <- function(result) {

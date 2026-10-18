@@ -7,7 +7,8 @@
 get_qc(x)
 }
 \arguments{
-\item{x}{A DesignSummary, PseudoBulk, InteractionResult, or AnalysisResult.}
+\item{x}{A SampleDesignAudit, DesignSummary, PseudoBulk, InteractionResult,
+or AnalysisResult.}
 }
 \value{
 A data frame containing the QC table for the selected stage.

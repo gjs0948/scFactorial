@@ -124,6 +124,20 @@ as.data.frame.InteractionResult <- function(
   .scf_bind_named_tables(tables, "celltype")
 }
 
+#' Convert abundance interaction results to a data frame
+#'
+#' @param x An AbundanceInteractionResult object.
+#' @param row.names Ignored.
+#' @param optional Ignored.
+#' @param sensitivity Return alternate-transformation results.
+#' @param ... Additional arguments, currently unused.
+#' @return The primary or sensitivity effects table.
+#' @export
+as.data.frame.AbundanceInteractionResult <- function(
+    x, row.names = NULL, optional = FALSE, sensitivity = FALSE, ...) {
+  get_abundance_effects(x, sensitivity = sensitivity)
+}
+
 #' Convert enrichment results to a data frame
 #'
 #' @param x An EnrichmentResult object.
@@ -198,6 +212,9 @@ as.data.frame.MetaResult <- function(
 }
 
 .scf_object_metrics <- function(x) {
+  if (inherits(x, "SampleDesignAudit")) {
+    return(c(`Audit status` = x$audit_status, Samples = nrow(x$sample_data)))
+  }
   if (inherits(x, "DesignSummary")) {
     return(c(
       Samples = nrow(x$sample_summary),
@@ -219,8 +236,27 @@ as.data.frame.MetaResult <- function(
       Failures = nrow(x$failures)
     ))
   }
+  if (inherits(x, "AbundanceInteractionResult")) {
+    return(c(
+      Transformation = x$parameters$transform,
+      `Cell types` = nrow(x$effects),
+      `Modelled cell types` = sum(x$effects$model_status != "STOP"),
+      `Stopped cell types` = sum(x$effects$model_status == "STOP")
+    ))
+  }
+  if (inherits(x, "ProgramScore")) return(c(Method = x$scoring_method, `Cell types` = length(x$raw_scores), Programs = length(unique(x$coverage$program_id))))
+  if (inherits(x, "ProgramInteractionResult")) return(c(Method = x$scoring_method, `Cell types` = length(x$celltype_results), Effects = nrow(x$effects)))
+  if (inherits(x, "ProgramMetaResult")) return(c(Method = x$method, Results = nrow(x$results), Failures = nrow(x$failures)))
   if (inherits(x, "EnrichmentResult")) {
     return(c(Method = x$method, `Cell types` = length(x$results), Failures = nrow(x$failures)))
+  }
+  if (inherits(x, "PathwayConcordanceResult")) {
+    return(c(
+      Studies = length(unique(x$study_results$study)),
+      `Pathway strata` = nrow(x$pathway_summary),
+      `Leading-edge comparisons` = nrow(x$leading_edge_overlap),
+      Inference = "descriptive only"
+    ))
   }
   if (inherits(x, "DrugResult")) {
     return(c(

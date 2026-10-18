@@ -1,10 +1,12 @@
 Package: scFactorial
 Title: Factorial Interaction Analysis for Single-Cell RNA Sequencing
-Version: 0.1.0.9000
+Version: 0.2.1.9000
 Authors@R:
     person("scFactorial", "Developers",
            email = "scfactorial@example.org",
            role = c("aut", "cre"))
+Author: scFactorial Developers [aut, cre]
+Maintainer: scFactorial Developers <scfactorial@example.org>
 Description: Provides a modular framework for pseudobulk interaction analysis
     of single-cell RNA sequencing experiments with a two-by-two factorial
     design. The workflow validates experimental designs, aggregates counts by
@@ -19,17 +21,24 @@ LazyData: false
 Depends:
     R (>= 4.3.0)
 Imports:
+    BiocParallel,
     DESeq2,
     dplyr,
+    edgeR,
     fgsea,
+    GSVA (>= 2.0.0),
+    limma,
     Matrix,
+    methods,
     metafor,
-    Seurat,
     SeuratObject,
+    speckle,
+    statmod,
     stats,
     utils
 Suggests:
     Asgard,
+    Seurat,
     knitr,
     pkgdown,
     rmarkdown,

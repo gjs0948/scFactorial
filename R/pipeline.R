@@ -14,6 +14,8 @@
 #' @param gene_sets Optional named gene-set list. If `NULL`, enrichment is not run.
 #' @param enrichment_method Enrichment method.
 #' @param enrichment_effect Effect used for enrichment ranking.
+#' @param enrichment_ranking_statistic Single-study GSEA ranking statistic.
+#'   `"auto"` uses the method-appropriate directional test statistic.
 #' @param min_size,max_size Gene-set size limits.
 #' @param fgsea_args Additional arguments passed to fgsea.
 #' @param enrichment_seed Integer seed used by fgsea.
@@ -40,6 +42,7 @@ run_scfactorial <- function(
     gene_sets = NULL,
     enrichment_method = "GSEA",
     enrichment_effect = "interaction",
+    enrichment_ranking_statistic = "auto",
     min_size = 10L,
     max_size = 500L,
     fgsea_args = list(),
@@ -98,6 +101,7 @@ run_scfactorial <- function(
       gene_sets = gene_sets,
       method = enrichment_method,
       effect = enrichment_effect,
+      ranking_statistic = enrichment_ranking_statistic,
       min_size = min_size,
       max_size = max_size,
       fgsea_args = fgsea_args,

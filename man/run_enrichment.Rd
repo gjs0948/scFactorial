@@ -13,6 +13,7 @@ run_enrichment(x, ...)
   gene_sets,
   method = "GSEA",
   effect = c("interaction", "main_a", "main_b"),
+  ranking_statistic = c("auto", "effect", "test_statistic"),
   min_size = 10L,
   max_size = 500L,
   fgsea_args = list(),
@@ -43,6 +44,11 @@ run_enrichment(x, ...)
 \item{method}{Enrichment method. Version 0.1 supports \code{GSEA}.}
 
 \item{effect}{Effect to rank.}
+
+\item{ranking_statistic}{Gene-level statistic used for single-study
+pre-ranked GSEA. \code{"auto"} uses the DESeq2 Wald statistic or, for a
+one-degree-of-freedom edgeR quasi-likelihood F test,
+\code{sign(logFC) * sqrt(F)}. \code{"effect"} retains log2-fold-change ranking.}
 
 \item{min_size}{Minimum pathway size.}
 

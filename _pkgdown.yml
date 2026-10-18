@@ -9,20 +9,35 @@ articles:
   contents:
   - complete-workflow
   - api-contract
+  - matrix-input
 
 reference:
 - title: Experimental design
   contents:
   - check_design
+  - audit_sample_design
+  - as.data.frame.SampleDesignAudit
   - get_qc
 - title: Pseudobulk and interaction analysis
   contents:
   - make_pseudobulk
+  - pseudobulk_from_matrix
   - fit_interaction
   - run_scfactorial
   - get_counts
   - get_effects
   - get_models
+- title: Experimental program analysis
+  contents:
+  - score_programs
+  - fit_program_interaction
+  - meta_program_interaction
+  - get_scores
+  - get_program_effects
+  - get_program_meta
+  - as.data.frame.ProgramScore
+  - as.data.frame.ProgramInteractionResult
+  - as.data.frame.ProgramMetaResult
 - title: Enrichment
   contents:
   - run_enrichment

@@ -3,17 +3,27 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - r-base>=4.5
-  - r-devtools
-  - r-testthat
-  - r-roxygen2
+  - r-base=4.5.3
+  - r-devtools=2.5.2
+  - r-testthat=3.3.2
+  - r-roxygen2=8.0.0
   - r-rmarkdown
+  - r-knitr
   - r-pkgdown
   - r-seurat
-  - r-seuratobject
-  - r-matrix
-  - bioconductor-deseq2
-  - bioconductor-fgsea
-  - r-metafor
+  - r-seuratobject=5.4.0
+  - r-matrix=1.7.5
+  - r-dplyr=1.2.1
+  - bioconductor-deseq2=1.50.2
+  - bioconductor-fgsea=1.36.2
+  - bioconductor-gsva=2.4.4
+  - bioconductor-limma=3.66.0
+  - bioconductor-edger=4.8.2
+  - bioconductor-biocparallel=1.44.0
+  - bioconductor-speckle=1.10.0
+  - r-statmod=1.5.2
+  - r-metafor=5.0.1
   - r-msigdbr
-
+  - qpdf
+  - tidy-html5
+  - texlive-core

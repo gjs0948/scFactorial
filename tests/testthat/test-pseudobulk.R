@@ -52,6 +52,38 @@ testthat::test_that("pseudobulk preserves sample names containing underscores", 
   )
 })
 
+testthat::test_that("eligible filtering excludes low-cell samples before aggregation", {
+  testthat::skip_if_not_installed("SeuratObject")
+  samples <- paste0("sample_", seq_len(16))
+  groups <- rep(c("Control", "ConditionA", "ConditionB", "Combination"), each = 4)
+  cells <- paste0("cell", seq_len(32))
+  counts <- Matrix::Matrix(
+    matrix(1, nrow = 2, ncol = 32, dimnames = list(c("GeneA", "GeneB"), cells)),
+    sparse = TRUE
+  )
+  seu <- SeuratObject::CreateSeuratObject(counts = counts)
+  seu$sample_id <- rep(samples, each = 2)
+  seu$condition_group <- rep(groups, each = 2)
+  seu$cell_type <- "Target"
+  seu$cell_type[seu$sample_id == "sample_16" & seq_len(ncol(seu)) %% 2L == 0L] <- "Other"
+  design <- scFactorial::check_design(
+    seu, sample_col = "sample_id", condition_col = "condition_group",
+    celltype_col = "cell_type", min_samples_per_condition = 3L, verbose = FALSE
+  )
+
+  observed <- scFactorial::make_pseudobulk(
+    seu, design, min_cells_per_sample = 2L, min_total_cells = 1L,
+    sample_filter = "eligible_by_celltype", min_samples_per_condition = 3L,
+    celltypes = "Target", verbose = FALSE
+  )
+
+  testthat::expect_identical(observed$status, "PASS")
+  testthat::expect_identical(colnames(observed$counts$Target), samples[-16])
+  testthat::expect_identical(observed$celltype_sample_data$Target$sample, samples[-16])
+  testthat::expect_false(observed$sample_qc$eligible[observed$sample_qc$sample == "sample_16"])
+  testthat::expect_true(all(as.vector(observed$counts$Target) == 2))
+})
+
 testthat::test_that("pseudobulk columns follow design sample order and retain integer counts", {
   testthat::skip_if_not_installed("Seurat")
   testthat::skip_if_not_installed("SeuratObject")

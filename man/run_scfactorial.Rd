@@ -22,6 +22,7 @@ run_scfactorial(
   gene_sets = NULL,
   enrichment_method = "GSEA",
   enrichment_effect = "interaction",
+  enrichment_ranking_statistic = "auto",
   min_size = 10L,
   max_size = 500L,
   fgsea_args = list(),
@@ -57,6 +58,9 @@ run_scfactorial(
 \item{enrichment_method}{Enrichment method.}
 
 \item{enrichment_effect}{Effect used for enrichment ranking.}
+
+\item{enrichment_ranking_statistic}{Single-study GSEA ranking statistic.
+\code{"auto"} uses the method-appropriate directional test statistic.}
 
 \item{min_size, max_size}{Gene-set size limits.}
 

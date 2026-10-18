@@ -4,6 +4,8 @@
 ^[.]github$
 ^[.]agents$
 ^[.]codex$
+^[.]aws$
+^config$
 ^dev$
 ^analysis$
 ^results$
@@ -11,3 +13,5 @@
 ^docs$
 ^_pkgdown[.]yml$
 ^LICENSE[.]md$
+^data-raw$
+^environment$

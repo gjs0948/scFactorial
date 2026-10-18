@@ -64,15 +64,29 @@ interactions <- list(
 )
 meta <- meta_interaction(interactions, method = "REML", min_studies = 3L)
 meta_gsea <- run_enrichment(meta, gene_sets = pathways)
+
+study_gsea <- list(
+  study_1 = analysis_1$enrichment,
+  study_2 = analysis_2$enrichment,
+  study_3 = analysis_3$enrichment
+)
+pathway_concordance <- compare_study_enrichment(study_gsea)
 ```
 
 Cell types and genes are matched automatically. Models use interaction
 `log2_fold_change` and `standard_error`. Meta P values are adjusted with BH
 across all successfully fitted genes separately within each cell type.
+Single-study pre-ranked GSEA uses the DESeq2 interaction Wald statistic or,
+for a one-degree-of-freedom edgeR quasi-likelihood test,
+`sign(logFC) * sqrt(F)`. Pathway concordance is descriptive: it reports NES
+direction consistency and pairwise leading-edge overlap, but does not perform
+a formal Meta-analysis of NES. Formal cross-study pathway inference uses the
+program interaction effect and its standard error through
+`meta_program_interaction()`.
 
 ## Accessors and persistence
 
 Use `get_counts()`, `get_effects()`, `get_models()`, `get_enrichment()`,
-`get_drugs()`, and `get_meta()` to access stage content. Use
+`get_drugs()`, `get_meta()`, and `get_pathway_concordance()` to access stage content. Use
 `save_scfactorial()` and `read_scfactorial()` for schema-validated RDS
 persistence.

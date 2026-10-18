@@ -1,0 +1,115 @@
+---
+title: "Audited factorial analysis from pseudobulk matrices"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Audited factorial analysis from pseudobulk matrices}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(scFactorial)
+```
+
+This workflow uses independent biological samples in a 2 x 2 experiment.
+The sample, not the cell, is the experimental replicate. Raw counts must be
+aggregated separately by biological sample and cell type before using this
+entry point. Neither normalized expression nor log-CPM belongs in `counts`.
+
+```{r input}
+group <- rep(0:3, each = 3)
+samples <- data.frame(
+  sample_id = paste0("sample", seq_along(group)),
+  factor_A = group %% 2L,
+  factor_B = group %/% 2L,
+  subject_id = paste0("animal", seq_along(group)),
+  n_cells = 100L
+)
+set.seed(1016)
+counts <- matrix(rnbinom(200 * nrow(samples), mu = 100, size = 5), 200,
+  dimnames = list(paste0("gene", 1:200), samples$sample_id))
+```
+
+Intervention coding is `00=Control`, `10=ConditionA`, `01=ConditionB`, and
+`11=Combination`. When both interventions are present, the interaction
+coefficient measures the deviation from the multiplicative expectation on the
+original expression scale. It does not establish pharmacological synergy or
+therapeutic benefit.
+
+```{r audit}
+audit <- audit_sample_design(
+  samples, independent_samples = TRUE,
+  independence_source = "Simulation with distinct independent individuals",
+  celltype = "Macrophage", verbose = FALSE
+)
+as.data.frame(audit)
+get_qc(audit)
+```
+
+A unique ID does not prove independence. The declaration and its source must
+come from experimental records, not an automatically generated label. Repeated
+`subject_id` or `pair_id`, or a TRUE `repeated_measure`/`shared_control` flag,
+produces STOP. `batch` and `batch_id` are checked if provided: incomplete labels
+or multiple batches produce STOP because this first interface does not fit a
+batch-adjusted model. With no batch column, the audit reports "not assessed";
+it does not claim absence of confounding. Do not remove known batch or pairing
+information to obtain PASS.
+
+```{r model}
+pb <- pseudobulk_from_matrix(
+  counts, samples, celltype = "Macrophage",
+  independent_samples = TRUE,
+  independence_source = "Simulation with distinct independent individuals",
+  verbose = FALSE
+)
+pb$design_audit
+fit <- fit_interaction(pb, method = "edgeR", verbose = FALSE)
+head(get_effects(fit)$Macrophage)
+```
+
+With known `n_cells`, the default threshold of 50 cells is applied separately
+to each sample before reassessing biological replication. Without `n_cells`,
+the audit reports cell-count QC as unassessed; the matrix is not silently
+certified to meet a single-cell QC threshold. Every group needs at least three
+eligible independent samples for PASS under this project's default rule.
+Two samples in any group produces EXPLORATORY; fewer than two, missing groups,
+or a nonestimable model produces STOP. These are project inclusion rules,
+not universal sample-size guarantees.
+
+The returned PseudoBulk contains all audit rows, while `get_counts(pb)` contains
+only admitted strata. By default, EXPLORATORY is excluded as well as STOP.
+`include_exploratory = TRUE` explicitly admits exploratory strata; downstream
+gene and program effects carry `model_status = "EXPLORATORY"`. The common object
+status PASS/PARTIAL/FAIL describes processing success; use `audit_status` or
+`model_status` for the inferential evidence category.
+
+For multiple cell types, pass named lists:
+
+```{r multi, eval=FALSE}
+pb <- pseudobulk_from_matrix(
+  list(Macrophage = macrophage_counts, CD8_T = cd8_counts),
+  list(Macrophage = macrophage_samples, CD8_T = cd8_samples),
+  independent_samples = TRUE,
+  independence_source = "Independent animals confirmed in study records"
+)
+```
+
+Each matrix and its sample table must contain exactly the same sample IDs;
+their orders are aligned. Use separate tables when sample coverage or cell
+counts differ. Column mappings such as `sample_col = "sample"` can be supplied
+to both public functions. Existing canonical condition columns, when supplied,
+must agree with the A/B encoding.
+
+`score_programs(pb, gene_sets, method = "GSVA")` and
+`fit_program_interaction()` use the same admitted input for continuous
+program outcomes. They do not reinterpret program scores as count data.
+The current QLF-derived gene SE/CI are implementation outputs; numeric agreement
+with historical output is not a substitute for statistical coverage evaluation.
+
+For the real-data export, historical regression and plots, run
+`analysis/run_matrix_input_example.R --library=/path/to/current/package/library`
+from this source tree. Its defaults locate the existing GSE217160 harmonized
+bundle in the neighboring `2_scFactorial_project_files` directory; the original
+large Seurat object is not required. Results include text inputs and a smaller
+standalone script that reruns the gene analysis from the exported files.

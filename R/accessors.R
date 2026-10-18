@@ -19,11 +19,13 @@ result_messages <- function(x) {
 
 #' Extract quality-control tables
 #'
-#' @param x A DesignSummary, PseudoBulk, InteractionResult, or AnalysisResult.
+#' @param x A SampleDesignAudit, DesignSummary, PseudoBulk, InteractionResult,
+#'   or AnalysisResult.
 #'
 #' @return A data frame containing the QC table for the selected stage.
 #' @export
 get_qc <- function(x) {
+  if (inherits(x, "SampleDesignAudit")) return(x$qc)
   if (inherits(x, "AnalysisResult")) {
     if (!is.null(x$pseudobulk)) return(x$pseudobulk$celltype_qc)
     return(x$design$qc)

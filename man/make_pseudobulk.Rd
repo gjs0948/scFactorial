@@ -12,6 +12,8 @@ make_pseudobulk(
   min_total_cells = 150L,
   aggregation_method = "sum",
   celltypes = NULL,
+  sample_filter = c("eligible_by_celltype", "strict_all_samples"),
+  min_samples_per_condition = NULL,
   verbose = TRUE
 )
 }
@@ -29,6 +31,13 @@ make_pseudobulk(
 \item{aggregation_method}{Aggregation method. Version 0.1 supports \code{sum}.}
 
 \item{celltypes}{Optional cell types to analyze.}
+
+\item{sample_filter}{Sample eligibility policy. The default drops low-cell
+samples separately within each cell type; \code{strict_all_samples} reproduces
+the version 0.1 all-samples rule.}
+
+\item{min_samples_per_condition}{Required eligible biological replicates in
+each factorial group. \code{NULL} inherits the design check threshold.}
 
 \item{verbose}{Emit progress messages.}
 }

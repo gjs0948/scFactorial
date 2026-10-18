@@ -31,7 +31,7 @@
 }
 
 .scf_assert_named_list <- function(x, name) {
-  if (!is.list(x) || is.null(names(x)) || any(!nzchar(names(x)))) {
+  if (!is.list(x) || is.null(names(x)) || anyNA(names(x)) || any(!nzchar(names(x)))) {
     .scf_stop("`", name, "` must be a named list.")
   }
   invisible(x)
