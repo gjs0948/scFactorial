@@ -193,9 +193,17 @@ fit_interaction <- function(
   })
   adjusted_means <- .scf_deseq2_adjusted_means(dds)
   effects <- lapply(effects, .scf_append_adjusted_means, adjusted_means = adjusted_means)
+  # The fast vst() helper requires 1,000 genes with normalized mean > 5.
+  # Small public matrix inputs still have valid Wald fits and use the full VST.
+  enough_for_fast_vst <- sum(rowMeans(DESeq2::counts(dds, normalized = TRUE)) > 5) >= 1000L
+  transformed <- if (enough_for_fast_vst) {
+    DESeq2::vst(dds, blind = FALSE)
+  } else {
+    DESeq2::varianceStabilizingTransformation(dds, blind = FALSE)
+  }
   list(
     model = dds,
-    transform = DESeq2::vst(dds, blind = FALSE),
+    transform = transformed,
     coefficient_names = coefficients,
     effects = effects,
     adjusted_means = adjusted_means,
@@ -216,6 +224,8 @@ fit_interaction <- function(
     statistic = table$stat,
     test_df = 1L,
     statistic_type = "wald_z",
+    precision_source = "DESeq2_Wald_lfcSE",
+    effect_source = "DESeq2_results_unshrunk",
     p_value = table$pvalue,
     fdr = table$padj,
     stringsAsFactors = FALSE,

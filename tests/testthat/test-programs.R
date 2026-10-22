@@ -44,7 +44,23 @@ test_that("program meta keeps exact strata separate", {
     data.frame(), list(), list())
   studies <- list(a = make_result(.8), b = make_result(1), c = make_result(1.2))
   meta <- meta_program_interaction(studies, verbose = FALSE)
+  expect_length(meta$leave_one_out, 0L)
   expect_s3_class(meta, "ProgramMetaResult")
   expect_equal(nrow(get_program_meta(meta)), 1L)
   expect_equal(meta$results$n_studies, 3L)
+  direct <- metafor::rma.uni(yi = c(.8, 1, 1.2), sei = rep(.2, 3), method = "REML", test = "knha")
+  expect_equal(meta$results$effect, as.numeric(direct$b), tolerance = 1e-10)
+  expect_equal(meta$results$standard_error, direct$se, tolerance = 1e-10)
+  mixed <- studies
+  mixed$c$effects$inference_scale <- "raw"
+  mixed$c$inference_scale <- "raw"
+  expect_equal(nrow(meta_program_interaction(mixed, verbose = FALSE)$results), 0L)
+  expect_error(meta_program_interaction(studies, min_studies = 2L, verbose = FALSE), "greater than or equal to 3")
+  expect_error(meta_program_interaction(setNames(studies, c("a", "a", "c")), verbose = FALSE), "uniquely named")
+  empty <- studies
+  empty$a$effects <- empty$a$effects[FALSE, ]
+  empty$a$celltype_results <- list()
+  expect_equal(nrow(meta_program_interaction(empty, verbose = FALSE)$results), 0L)
+  empty$b <- empty$c <- empty$a
+  expect_equal(nrow(meta_program_interaction(empty, verbose = FALSE)$results), 0L)
 })

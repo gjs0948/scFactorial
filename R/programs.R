@@ -160,6 +160,8 @@ fit_program_interaction <- function(scores, inference_scale = c("z", "raw"), rob
 
 #' Meta-analyze program interactions across studies
 #' @param results Named list of `ProgramInteractionResult` objects.
+#'   Use comparable tissues, annotations, thresholds and scoring protocols.
+#'   Scoring methods and raw/z inference scales are pooled separately.
 #' @param method Random-effects estimator passed to `metafor`.
 #' @param test Test passed to `metafor`; defaults to Knapp-Hartung.
 #' @param min_studies Minimum studies per exact cell-type/program/method stratum.
@@ -170,36 +172,53 @@ fit_program_interaction <- function(scores, inference_scale = c("z", "raw"), rob
 #' @export
 meta_program_interaction <- function(results, method = "REML", test = "knha", min_studies = 3L,
                                      celltypes = NULL, p_adjust_method = "BH", verbose = TRUE) {
-  if (!is.list(results) || length(results) < min_studies) .scf_stop("`results` must contain at least `min_studies` studies.")
-  if (is.null(names(results)) || any(!nzchar(names(results)))) names(results) <- paste0("study", seq_along(results))
-  tables <- Map(function(x, id) { validate_program_interaction_result(x); z <- x$effects; z$study <- id; z }, results, names(results))
+  .scf_assert_scalar(min_studies, "min_studies", "numeric")
+  if (!is.finite(min_studies) || min_studies < 3L || min_studies %% 1 != 0) .scf_stop("`min_studies` must be an integer greater than or equal to 3.")
+  .scf_assert_named_list(results, "results")
+  if (length(results) < min_studies || anyDuplicated(names(results)))
+    .scf_stop("`results` must contain at least `min_studies` uniquely named studies.")
+  if (!p_adjust_method %in% stats::p.adjust.methods) .scf_stop("Unknown `p_adjust_method`.")
+  tables <- Map(function(x, id) {
+    validate_program_interaction_result(x)
+    z <- x$effects
+    z$study <- rep(id, nrow(z))
+    if (!nrow(z)) {
+      z$scoring_method <- character()
+      z$inference_scale <- character()
+    }
+    z
+  }, results, names(results))
   dat <- dplyr::bind_rows(tables); if (!is.null(celltypes)) dat <- dat[dat$celltype %in% celltypes, , drop = FALSE]
-  key <- interaction(dat$celltype, dat$program_id, dat$scoring_method, drop = TRUE, lex.order = TRUE)
-  models <- loo <- rows <- failures <- list()
+  .scf_assert_columns(dat, c("scoring_method", "inference_scale"), "program effects")
+  if (anyNA(dat$inference_scale) || any(!dat$inference_scale %in% c("raw", "z"))) .scf_stop("Unknown program inference scale.")
+  identity_cols <- c("study", "celltype", "program_id", "scoring_method", "inference_scale")
+  if (anyDuplicated(dat[identity_cols])) .scf_stop("Duplicate study/program effects cannot be counted as independent studies.")
+  if ("model_status" %in% names(dat)) dat <- dat[!is.na(dat$model_status) & dat$model_status == "PASS", , drop = FALSE]
+  key <- interaction(dat$celltype, dat$program_id, dat$scoring_method, dat$inference_scale, drop = TRUE, lex.order = TRUE)
+  models <- rows <- failures <- list()
   for (k in levels(key)) {
     d <- dat[key == k & is.finite(dat$effect) & is.finite(dat$standard_error) & dat$standard_error > 0, , drop = FALSE]
     if (nrow(d) < min_studies) next
-    id <- paste(d$celltype[1], d$program_id[1], d$scoring_method[1], sep = "::")
+    id <- paste(d$celltype[1], d$program_id[1], d$scoring_method[1], d$inference_scale[1], sep = "::")
     fit <- tryCatch(metafor::rma.uni(yi = d$effect, sei = d$standard_error, method = method, test = test), error = function(e) e)
     if (inherits(fit, "error")) { failures[[id]] <- data.frame(item = id, stage = "program_meta", error = conditionMessage(fit)); next }
     pred <- stats::predict(fit); models[[id]] <- fit
-    loo[[id]] <- dplyr::bind_rows(lapply(seq_len(nrow(d)), function(i) {
-      f <- metafor::rma.uni(yi = d$effect[-i], sei = d$standard_error[-i], method = method, test = test)
-      data.frame(omitted_study = d$study[i], effect = as.numeric(f$b), ci_lower = f$ci.lb, ci_upper = f$ci.ub)
-    }))
     rows[[id]] <- data.frame(celltype = d$celltype[1], program_id = d$program_id[1], scoring_method = d$scoring_method[1],
+      inference_scale = d$inference_scale[1],
       effect = as.numeric(fit$b), standard_error = fit$se, ci_lower = fit$ci.lb, ci_upper = fit$ci.ub,
       prediction_lower = pred$pi.lb, prediction_upper = pred$pi.ub, tau2 = fit$tau2, i2 = fit$I2,
       q = fit$QE, q_p_value = fit$QEp, direction_consistency = max(mean(d$effect >= 0), mean(d$effect <= 0)),
       n_studies = nrow(d), p_value = fit$pval, stringsAsFactors = FALSE)
   }
   out <- dplyr::bind_rows(rows)
-  if (nrow(out)) out$fdr <- stats::ave(out$p_value, out$celltype, FUN = function(p) stats::p.adjust(p, p_adjust_method)) else
-    out <- data.frame(celltype = character(), program_id = character(), scoring_method = character(), effect = numeric(),
+  if (nrow(out)) out$fdr <- stats::ave(out$p_value, interaction(out$celltype, out$scoring_method, out$inference_scale, drop = TRUE), FUN = function(p) stats::p.adjust(p, p_adjust_method)) else
+    out <- data.frame(celltype = character(), program_id = character(), scoring_method = character(), inference_scale = character(), effect = numeric(),
       standard_error = numeric(), ci_lower = numeric(), ci_upper = numeric(), prediction_lower = numeric(),
       prediction_upper = numeric(), tau2 = numeric(), i2 = numeric(), q = numeric(), q_p_value = numeric(),
       direction_consistency = numeric(), n_studies = integer(), p_value = numeric(), fdr = numeric())
-  .new_program_meta(method, test, out, models, loo, dplyr::bind_rows(failures),
+  # Leave-one-study-out refits are intentionally not run in this release.
+  # Keep an empty compatibility field in the result schema.
+  .new_program_meta(method, test, out, models, list(), dplyr::bind_rows(failures),
     list(min_studies = as.integer(min_studies), p_adjust_method = p_adjust_method), .scf_new_provenance(match.call()))
 }
 

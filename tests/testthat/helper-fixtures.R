@@ -94,7 +94,10 @@ mock_effect_table <- function() {
     base_mean = c(100, 80),
     log2_fold_change = c(1.2, -0.8),
     standard_error = c(0.2, 0.3),
-    statistic = c(6, -2.67),
+    statistic = c(1.2, -0.8) / c(0.2, 0.3),
+    statistic_type = "wald_z",
+    precision_source = "DESeq2_Wald_lfcSE",
+    effect_source = "DESeq2_results_unshrunk",
     p_value = c(1e-5, 0.01),
     fdr = c(2e-5, 0.02)
   )

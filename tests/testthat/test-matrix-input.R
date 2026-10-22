@@ -150,6 +150,28 @@ test_that("public matrix fitting agrees with direct edgeR on the same input", {
     (tab$adjusted_mean_icb * tab$adjusted_mean_partner)), tab$log2_fold_change, tolerance = 1e-8)
 })
 
+test_that("small matrix DESeq2 fits retain native Wald precision and verifiable legacy provenance", {
+  skip_if_not_installed("DESeq2")
+  f <- matrix_input_fixture()
+  pb <- matrix_fixture(f$counts, f$md, celltype = "Macrophage")
+  result <- fit_interaction(pb, method = "DESeq2", verbose = FALSE)
+  expect_equal(nrow(result$failures), 0L)
+  fit <- result$celltype_results$Macrophage
+  expect_s4_class(fit$transform, "DESeqTransform")
+  native <- as.data.frame(DESeq2::results(fit$model, name = fit$coefficient_names[["interaction"]]))
+  tab <- fit$effects$interaction
+  expect_equal(tab$gene, rownames(native))
+  expect_equal(tab$log2_fold_change, native$log2FoldChange)
+  expect_equal(tab$standard_error, native$lfcSE)
+  expect_equal(tab$statistic, native$stat)
+  expect_true(all(tab$precision_source == "DESeq2_Wald_lfcSE"))
+  fit$effects$interaction$precision_source <- NULL
+  fit$effects$interaction$effect_source <- NULL
+  expect_equal(scFactorial:::.scf_gene_meta_table(fit, "legacy", "Macrophage"), fit$effects$interaction)
+  fit$effects$interaction$log2_fold_change <- tab$log2_fold_change / 2
+  expect_error(scFactorial:::.scf_gene_meta_table(fit, "legacy", "Macrophage"), "differs from the native")
+})
+
 test_that("sample audits persist using the common result API", {
   f <- matrix_input_fixture()
   a <- audit_fixture(f$md)

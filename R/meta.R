@@ -2,6 +2,9 @@
 #'
 #' @param interactions A named list of InteractionResult objects. Names are
 #'   unique study identifiers.
+#'   Only unshrunk DESeq2 interaction effects with matching native Wald SE
+#'   are accepted. Non-PASS model rows are excluded when status is recorded.
+#'   Supply one comparable tissue, annotation level and threshold per call.
 #' @param method Random-effects estimator. Version 0.1 supports `REML`.
 #' @param min_studies Minimum studies required for each cell type and gene.
 #' @param celltypes Optional cell types to analyze.
@@ -42,7 +45,7 @@ meta_interaction <- function(
   }
   .scf_assert_scalar(verbose, "verbose", "logical")
   if (!is.numeric(min_studies) || length(min_studies) != 1L ||
-      is.na(min_studies) || min_studies < 3L || min_studies %% 1 != 0) {
+      !is.finite(min_studies) || min_studies < 3L || min_studies %% 1 != 0) {
     .scf_stop("`min_studies` must be one integer greater than or equal to 3.")
   }
   .scf_require_namespace("metafor")
@@ -76,10 +79,11 @@ meta_interaction <- function(
     study_tables <- lapply(names(interactions), function(study) {
       interaction <- interactions[[study]]
       if (!celltype %in% interaction$successful_celltypes) return(NULL)
-      table <- interaction$celltype_results[[celltype]]$effects$interaction
+      table <- .scf_gene_meta_table(interaction$celltype_results[[celltype]], study, celltype)
+      if ("model_status" %in% names(table)) table <- table[!is.na(table$model_status) & table$model_status == "PASS", , drop = FALSE]
       data.frame(
         gene = table$gene,
-        study = study,
+        study = rep(study, nrow(table)),
         effect = table$log2_fold_change,
         standard_error = table$standard_error,
         stringsAsFactors = FALSE
@@ -95,7 +99,6 @@ meta_interaction <- function(
     gene_tables <- split(study_data, study_data$gene)
     summaries <- list()
     models <- list()
-    leave_one_out <- list()
     for (gene in names(gene_tables)) {
       gene_data <- gene_tables[[gene]]
       if (length(unique(gene_data$study)) < min_studies) next
@@ -115,7 +118,6 @@ meta_interaction <- function(
       }
       summaries[[gene]] <- fit$summary
       models[[gene]] <- fit$model
-      leave_one_out[[gene]] <- fit$leave_one_out
     }
     summary <- dplyr::bind_rows(summaries)
     if (nrow(summary) == 0L) {
@@ -132,7 +134,9 @@ meta_interaction <- function(
     results[[celltype]] <- list(
       summary = summary,
       models = models,
-      leave_one_out = leave_one_out,
+      # Leave-one-study-out refits are intentionally not run in this release.
+      # Keep the field for object compatibility with earlier schemas.
+      leave_one_out = list(),
       study_data = study_data
     )
   }
@@ -151,6 +155,34 @@ meta_interaction <- function(
     provenance = .scf_new_provenance(match.call()),
     messages = if (length(messages) > 0L) .scf_bind_rows(messages) else NULL
   )
+}
+
+.scf_gene_meta_table <- function(result, study, celltype) {
+  table <- result$effects$interaction
+  context <- paste0("study `", study, "`, cell type `", celltype, "`")
+  if (anyNA(table$gene) || anyDuplicated(table$gene)) .scf_stop("Gene IDs must be unique and nonmissing in ", context, ".")
+  tagged <- all(c("precision_source", "effect_source", "statistic_type") %in% names(table)) &&
+    all(!is.na(table$precision_source) & table$precision_source == "DESeq2_Wald_lfcSE") &&
+    all(!is.na(table$effect_source) & table$effect_source == "DESeq2_results_unshrunk") &&
+    all(!is.na(table$statistic_type) & table$statistic_type == "wald_z")
+  # Older objects can be verified against their stored native DESeq2 model.
+  # A method name alone is not evidence of an unshrunk effect/SE pair.
+  if (!tagged) {
+    coefficient <- result$coefficient_names[["interaction"]]
+    if (!inherits(result$model, "DESeqDataSet") || is.null(coefficient))
+      .scf_stop("Cannot verify unshrunk DESeq2 Wald precision in ", context, ". Refit with fit_interaction().")
+    native <- as.data.frame(DESeq2::results(result$model, name = coefficient))
+    i <- match(table$gene, rownames(native))
+    if (anyNA(i) || !isTRUE(all.equal(table$log2_fold_change, native$log2FoldChange[i], tolerance = 1e-7)) ||
+        !isTRUE(all.equal(table$standard_error, native$lfcSE[i], tolerance = 1e-7)) ||
+        !isTRUE(all.equal(table$statistic, native$stat[i], tolerance = 1e-7)))
+      .scf_stop("Effect or SE differs from the native unshrunk DESeq2 Wald result in ", context, ".")
+  }
+  ok <- is.finite(table$log2_fold_change) & is.finite(table$standard_error) & table$standard_error > 0
+  if (any(!is.finite(table$statistic[ok])) ||
+      !isTRUE(all.equal(table$statistic[ok], table$log2_fold_change[ok] / table$standard_error[ok], tolerance = 1e-7)))
+    .scf_stop("Effect, Wald statistic and SE do not match in ", context, "; do not mix shrunk effects and unshrunk precision.")
+  table
 }
 
 .scf_fit_meta_gene <- function(data, method) {
@@ -178,11 +210,7 @@ meta_interaction <- function(
     direction_consistency = .scf_direction_consistency(data$effect),
     stringsAsFactors = FALSE
   )
-  list(
-    summary = summary,
-    model = fit,
-    leave_one_out = metafor::leave1out(fit)
-  )
+  list(summary = summary, model = fit)
 }
 
 .scf_direction_consistency <- function(effect) {

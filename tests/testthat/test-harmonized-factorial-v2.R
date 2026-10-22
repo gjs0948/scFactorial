@@ -16,7 +16,9 @@ testthat::test_that("v2 directional ranking rejects multi-df edgeR", {
 })
 
 testthat::test_that("v2 program registry freezes all 438 mouse programs", {
-  workbook <- testthat::test_path("..", "..", "..", "..", "2_scFactorial_project_files", "汇总免疫状态基因集_final.xlsx")
+  materials <- Sys.getenv("SCFACTORIAL_PROJECT_FILES",
+    testthat::test_path("..", "..", "..", "2_scFactorial_project_files"))
+  workbook <- file.path(materials, "02_reference_inputs", "gene_sets", "汇总免疫状态基因集_final.xlsx")
   testthat::skip_if_not(file.exists(workbook))
   reg <- v2_build_program_registry(workbook)
   testthat::expect_equal(nrow(reg), 438L)
