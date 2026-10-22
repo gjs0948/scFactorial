@@ -15,7 +15,9 @@ meta_program_interaction(
 )
 }
 \arguments{
-\item{results}{Named list of \code{ProgramInteractionResult} objects.}
+\item{results}{Named list of \code{ProgramInteractionResult} objects.
+Use comparable tissues, annotations, thresholds and scoring protocols.
+Scoring methods and raw/z inference scales are pooled separately.}
 
 \item{method}{Random-effects estimator passed to \code{metafor}.}
 

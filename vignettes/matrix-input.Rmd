@@ -104,8 +104,10 @@ must agree with the A/B encoding.
 `score_programs(pb, gene_sets, method = "GSVA")` and
 `fit_program_interaction()` use the same admitted input for continuous
 program outcomes. They do not reinterpret program scores as count data.
-The current QLF-derived gene SE/CI are implementation outputs; numeric agreement
-with historical output is not a substitute for statistical coverage evaluation.
+edgeR reports logFC, QL F, P and FDR; its SE/CI fields are deliberately `NA`.
+Gene Meta accepts only DESeq2 unshrunk interaction log2 fold changes with their
+matching native Wald SE. It rejects mismatched effects/statistics/precision.
+Program Meta uses limma model SE and keeps raw and z score scales separate.
 
 For the real-data export, historical regression and plots, run
 `analysis/run_matrix_input_example.R --library=/path/to/current/package/library`
@@ -113,3 +115,7 @@ from this source tree. Its defaults locate the existing GSE217160 harmonized
 bundle in the neighboring `2_scFactorial_project_files` directory; the original
 large Seurat object is not required. Results include text inputs and a smaller
 standalone script that reruns the gene analysis from the exported files.
+This is a historical harmonized-label example. The reviewed seven-study
+application instead uses the original `ImmGenData_labels_major` strings,
+threshold 50, and separate 20/100 sensitivity analyses. Never substitute the
+historical example's label definitions or outputs for those reviewed results.

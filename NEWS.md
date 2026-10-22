@@ -1,3 +1,16 @@
+# scFactorial 0.2.2.9000
+
+* Small DESeq2 matrix inputs use the full variance-stabilizing transformation
+  when the fast VST subset requirement is not met, preserving valid Wald fits.
+
+* Gene Meta verifies native unshrunk DESeq2 Wald precision and excludes
+  recorded non-PASS rows. Legacy tables require a matching stored DESeq2 model.
+* Program Meta separates raw/z scales and scoring methods, rejects duplicate
+  study effects and excludes recorded non-PASS rows.
+* Gene and program Meta no longer run leave-one-study-out refits automatically;
+  empty compatibility fields remain available in result objects.
+* Updated the native-label analysis scope, precision guidance and Meta tutorials.
+
 # scFactorial 0.2.1.9000
 
 * Added `audit_sample_design()` and `SampleDesignAudit` for explicit

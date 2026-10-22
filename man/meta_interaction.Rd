@@ -15,7 +15,10 @@ meta_interaction(
 }
 \arguments{
 \item{interactions}{A named list of InteractionResult objects. Names are
-unique study identifiers.}
+unique study identifiers.
+Only unshrunk DESeq2 interaction effects with matching native Wald SE
+are accepted. Non-PASS model rows are excluded when status is recorded.
+Supply one comparable tissue, annotation level and threshold per call.}
 
 \item{method}{Random-effects estimator. Version 0.1 supports \code{REML}.}
 

@@ -17,6 +17,10 @@ modeling, enrichment, ASGARD drug repositioning, and positive simulation of the
 interaction signature. Code chunks are not evaluated during the package build;
 replace paths and metadata column names with values appropriate for your data.
 
+Drug repositioning and simulation below are optional historical capabilities.
+The current seven-study revision uses the matrix-input and program-analysis
+vignettes for its original-major gene/program interaction and Meta workflow.
+
 ## 1. Input data and factorial design
 
 The Seurat metadata must identify the biological sample, experimental
@@ -31,8 +35,10 @@ four canonical values:
 | Combination | 1 | 1 |
 
 The model is `~ ConditionA * ConditionB`. Its interaction term estimates the
-non-additive Combination effect relative to the sum of the two single-factor
-effects. It is not a conventional Combination-versus-Control contrast.
+Combination effect beyond the sum of the two single-factor effects on the log
+scale. On the count-mean scale, no interaction implies
+`mu11 = mu10 * mu01 / mu00`. This coefficient alone does not establish
+pharmacological synergy.
 
 ```{r input, eval=FALSE}
 library(scFactorial)

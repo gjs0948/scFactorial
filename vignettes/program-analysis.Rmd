@@ -17,7 +17,7 @@ separate from `run_scfactorial()`.
 
 ```{r example, eval=FALSE}
 score <- score_programs(pseudobulk, gene_sets, method = "GSVA")
-interaction <- fit_program_interaction(score, inference_scale = "z")
+interaction <- fit_program_interaction(score, inference_scale = "raw")
 meta <- meta_program_interaction(list(study_a = interaction_a,
                                       study_b = interaction_b,
                                       study_c = interaction_c))
@@ -30,5 +30,18 @@ cell type. The fitted contrast is
 programs within each cell type. A positive or negative interaction is a
 statistical direction; it does not by itself mean beneficial/harmful or
 synergistic/antagonistic biology. Meta-analysis combines only identical cell
-type, program ID, and scoring-method strata and reports heterogeneity,
-prediction intervals, and leave-one-out estimates.
+type, program ID, scoring method and inference-scale strata and reports
+heterogeneity and prediction intervals. Raw and within-study z scores have
+different units and are never pooled together. SE is taken from the fitted
+limma model (`stdev.unscaled * sqrt(s2.post)` for empirical Bayes fits).
+Leave-one-study-out refits are not run automatically.
+
+Supply one comparable tissue, annotation level, cell-count threshold, gene-set
+definition, normalization and scoring protocol per Meta call. Matching program
+names alone does not establish comparability. For the reviewed mouse application,
+use the frozen mouse programs only, apply their recorded cell-type scope,
+and require at least five matched genes and 50% coverage before GSVA scoring.
+The current main protocol is TMM log-CPM (prior count 1), Gaussian GSVA, raw
+score interaction and limma empirical Bayes SE. Scores and observed sample
+points should be labelled as observed values. At least three independently
+identified studies are required; recorded non-PASS model rows are excluded.

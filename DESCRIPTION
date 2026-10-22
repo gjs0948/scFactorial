@@ -1,6 +1,6 @@
 Package: scFactorial
 Title: Factorial Interaction Analysis for Single-Cell RNA Sequencing
-Version: 0.2.1.9000
+Version: 0.2.2.9000
 Authors@R:
     person("scFactorial", "Developers",
            email = "scfactorial@example.org",

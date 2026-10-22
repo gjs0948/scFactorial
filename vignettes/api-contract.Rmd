@@ -73,8 +73,11 @@ study_gsea <- list(
 pathway_concordance <- compare_study_enrichment(study_gsea)
 ```
 
-Cell types and genes are matched automatically. Models use interaction
-`log2_fold_change` and `standard_error`. Meta P values are adjusted with BH
+Cell types and genes are matched automatically. Gene models use verified
+unshrunk DESeq2 interaction `log2_fold_change` and native Wald `standard_error`.
+edgeR QL results are valid for study-level analysis but cannot supply gene Meta
+precision. Older objects without provenance tags must match their saved native
+DESeq2 model. Recorded non-PASS model rows are excluded. Meta P values are adjusted with BH
 across all successfully fitted genes separately within each cell type.
 Single-study pre-ranked GSEA uses the DESeq2 interaction Wald statistic or,
 for a one-degree-of-freedom edgeR quasi-likelihood test,
@@ -83,6 +86,11 @@ direction consistency and pairwise leading-edge overlap, but does not perform
 a formal Meta-analysis of NES. Formal cross-study pathway inference uses the
 program interaction effect and its standard error through
 `meta_program_interaction()`.
+
+Before either Meta call, separate tissue, annotation level, cell-count threshold
+and scoring protocols. Automatic label matching cannot establish comparability
+across these choices. Both Meta APIs retain an empty `leave_one_out` field for
+object compatibility and do not run leave-one-study-out refits.
 
 ## Accessors and persistence
 
