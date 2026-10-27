@@ -22,13 +22,13 @@ suppressPackageStartupMessages(library(scFactorial))
 # Configuration ---------------------------------------------------------------
 
 dataset_paths <- c(
-  GSE167192 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE167192/rds/aggr_seurat.rds",
-  GSE180296 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE180296/rds/aggr_seurat.rds",
-  GSE207029 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE207029/rds/aggr_seurat.rds",
+  GSE167192 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE167192/rds/aggr_seurat.rds",
+  GSE180296 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE180296/rds/aggr_seurat.rds",
+  GSE207029 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE207029/rds/aggr_seurat.rds",
   GSE217160 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE217160/rds/aggr_seurat.rds",
   GSE264426 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE264426/rds/aggr_seurat.rds",
-  GSE295974 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE295974/rds/aggr_seurat.rds",
-  GSE300712 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset_backup/GSE300712/rds/aggr_seurat.rds"
+  GSE295974 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE295974/rds/aggr_seurat.rds",
+  GSE300712 = "~/0_from_s1/1_Project/1_scRNA-seq_db/dataset/GSE300712/rds/aggr_seurat.rds"
 )
 immport_path <- "~/0_from_s1/5_Refdata/gene_set/ImmPort/mouse_filter_gene_list_list.rds"
 output_dir <- Sys.getenv(
