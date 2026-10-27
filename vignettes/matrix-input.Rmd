@@ -109,13 +109,11 @@ Gene Meta accepts only DESeq2 unshrunk interaction log2 fold changes with their
 matching native Wald SE. It rejects mismatched effects/statistics/precision.
 Program Meta uses limma model SE and keeps raw and z score scales separate.
 
-For the real-data export, historical regression and plots, run
-`analysis/run_matrix_input_example.R --library=/path/to/current/package/library`
-from this source tree. Its defaults locate the existing GSE217160 harmonized
-bundle in the neighboring `2_scFactorial_project_files` directory; the original
-large Seurat object is not required. Results include text inputs and a smaller
-standalone script that reruns the gene analysis from the exported files.
-This is a historical harmonized-label example. The reviewed seven-study
-application instead uses the original `ImmGenData_labels_major` strings,
-threshold 50, and separate 20/100 sensitivity analyses. Never substitute the
-historical example's label definitions or outputs for those reviewed results.
+For a portable real-data example, see `REAL_DATA_EXAMPLE.md` in the source
+tree and the release delivery's `example/` directory. It uses GSE217160 Tumor,
+the original `ImmGenData_labels_major=Macrophages`, 16 biological samples and
+threshold 50. The text-input runner uses an installed package and relative
+paths without requiring the original Seurat object or local project files.
+Its historical reference comparisons verify software consistency, not new
+biological evidence. Earlier harmonized-label project scripts remain
+historical examples and must not replace original-label reviewed results.

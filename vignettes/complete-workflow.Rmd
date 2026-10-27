@@ -17,6 +17,11 @@ modeling, enrichment, ASGARD drug repositioning, and positive simulation of the
 interaction signature. Code chunks are not evaluated during the package build;
 replace paths and metadata column names with values appropriate for your data.
 
+For a new analysis start with the executable `getting-started` vignette.
+The convenience pipeline below does not perform the full independent-sample
+audit and does not transfer subject/batch fields from Seurat automatically.
+Use the audited aggregation-to-matrix route in that tutorial before inference.
+
 Drug repositioning and simulation below are optional historical capabilities.
 The current seven-study revision uses the matrix-input and program-analysis
 vignettes for its original-major gene/program interaction and Meta workflow.

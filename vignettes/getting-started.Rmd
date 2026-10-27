@@ -1,0 +1,253 @@
+---
+title: "Getting started: audited gene and program interactions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started: audited gene and program interactions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Install and choose a design
+
+Version 0.2.3 is a release candidate until a release address is recorded.
+See the source tree's `INSTALL.md` for dependency installation. Given its
+reviewed source archive in your working directory:
+
+```{r install, eval=FALSE}
+install.packages("scFactorial_0.2.3.tar.gz", repos = NULL, type = "source")
+library(scFactorial)
+vignette("getting-started", package = "scFactorial")
+```
+
+scFactorial is a general R package using established statistical methods.
+The replicate is a biological sample, not an individual cell. For an ICB
+combination experiment, set A = ICB and B = Partner:
+
+| Group | A | B |
+|---|---:|---:|
+| Control | 0 | 0 |
+| ICB (`ConditionA`) | 1 | 0 |
+| Partner (`ConditionB`) | 0 | 1 |
+| Combination | 1 | 1 |
+
+The gene model is `~ A + B + A:B`. Partner versus Control is betaB;
+Combination versus ICB is betaB + betaAB; the interaction is betaAB.
+On the original mean scale, no interaction means
+`mu11 = mu10 * mu01 / mu00`. Interaction alone establishes neither
+pharmacological synergy nor clinical benefit.
+
+## A runnable input example
+
+This simulated dataset teaches software use; it is not a power or calibration
+study. Every sample here has 60 cells of one cell type. Replace these simulated
+inputs with your raw counts and experimental records for real analysis.
+
+```{r inputs}
+library(scFactorial)
+set.seed(20261027)
+group <- rep(0:3, each = 3)
+samples <- data.frame(
+  sample_id = paste0("sample", seq_along(group)),
+  factor_A = group %% 2L, factor_B = group %/% 2L,
+  subject_id = paste0("simulated_animal", seq_along(group)),
+  n_cells = 60L
+)
+declaration <- "Simulated distinct independent animals; no repeated samples"
+cell_sample <- rep(samples$sample_id, each = 60)
+cell_counts <- matrix(rnbinom(300 * length(cell_sample), mu = 2, size = 2),
+  nrow = 300,
+  dimnames = list(paste0("gene", 1:300), paste0("cell", seq_along(cell_sample))))
+counts <- vapply(samples$sample_id, function(id)
+  rowSums(cell_counts[, cell_sample == id, drop = FALSE]), numeric(300))
+rownames(counts) <- rownames(cell_counts)
+```
+
+For text input, use a TSV with first column `gene` and remaining columns named
+by sample, plus a sample TSV with `sample_id`, `factor_A`, `factor_B` and
+optional `n_cells`, `subject_id`, batch and pairing information:
+
+```{r text-input, eval=FALSE}
+x <- read.delim("counts.tsv.gz", check.names = FALSE)
+counts <- as.matrix(x[-1])
+rownames(counts) <- x$gene
+samples <- read.delim("sample_metadata.tsv", check.names = FALSE)
+```
+
+Counts must be finite nonnegative raw integers, with unique gene and sample
+names. Matrix and sample table IDs must match exactly; their orders are aligned.
+Never supply normalized expression, integrated assays or log counts here.
+
+## Audit before inference
+
+```{r audit}
+audit <- audit_sample_design(samples, celltype = "Macrophage",
+  independent_samples = TRUE, independence_source = declaration,
+  verbose = FALSE)
+as.data.frame(audit)
+get_qc(audit)
+stopifnot(audit$audit_status == "PASS")
+```
+
+For real data, set the declaration from experimental records. Unique IDs do not
+prove independence. Retain known `subject_id`, `pair_id`, `repeated_measure`,
+`shared_control`, `batch` and `batch_id` columns. Repeated subjects/pairs,
+shared controls, repeated measurements and multiple batches are unsupported
+and produce STOP. This model does not adjust for covariates. Missing batch or
+cell-count data are explicitly unassessed; do not remove known information to
+obtain PASS.
+
+The default is at least 50 cells per sample and three eligible samples in each
+group. Filtering precedes the per-cell-type replication audit. Two per group
+is EXPLORATORY and excluded unless `include_exploratory = TRUE`; fewer than
+two, a missing group or a nonestimable model is STOP. These inclusion rules
+are not sample-size or statistical-power guarantees.
+
+## Raw pseudobulk input
+
+```{r matrix}
+pb <- pseudobulk_from_matrix(counts, samples, celltype = "Macrophage",
+  independent_samples = TRUE, independence_source = declaration,
+  verbose = FALSE)
+pb$design_audit
+pb$sample_qc
+stopifnot(result_status(pb) == "PASS")
+```
+
+For multiple cell types, supply matching named lists of count matrices and
+sample tables; each table must record that cell type's sample counts.
+
+## Seurat input and the same audited model
+
+For real Seurat input use its raw RNA count layer, with biological sample,
+condition and cell-type columns in metadata. If Seurat v5 has split count
+layers, join the raw layers first with Seurat's `JoinLayers()` and verify
+that the resulting count layer contains the intended cells.
+
+```{r seurat}
+cell_md <- data.frame(sample = cell_sample,
+  condition = c("Control", "ConditionA", "ConditionB", "Combination")[
+    group[match(cell_sample, samples$sample_id)] + 1L],
+  celltype = "Macrophage", row.names = colnames(cell_counts))
+seu <- SeuratObject::CreateSeuratObject(
+  counts = Matrix::Matrix(cell_counts, sparse = TRUE), meta.data = cell_md)
+design <- check_design(seu, verbose = FALSE)
+stopifnot(result_status(design) == "PASS")
+aggregated <- make_pseudobulk(seu, design, assay = "RNA", verbose = FALSE)
+stopifnot(result_status(aggregated) == "PASS")
+```
+
+`check_design()` checks labels and group replication. It does not establish
+sample independence or perform the full matrix-interface audit. For audited
+inference, combine the aggregation with a separate sample table from experiment
+records, retaining all known design fields. Use per-cell-type cell counts
+from aggregation, rather than total cells across all cell types:
+
+```{r seurat-audit}
+ct <- "Macrophage"
+ct_samples <- samples
+qc <- aggregated$sample_qc
+qc <- qc[qc$celltype == ct, ]
+ct_samples$n_cells <- qc$n_cells[match(ct_samples$sample_id, qc$sample)]
+ct_counts <- get_counts(aggregated)[[ct]]
+ct_samples <- ct_samples[match(colnames(ct_counts), ct_samples$sample_id), ]
+pb_seurat <- pseudobulk_from_matrix(ct_counts, ct_samples, celltype = ct,
+  independent_samples = TRUE, independence_source = declaration,
+  verbose = FALSE)
+stopifnot(isTRUE(all.equal(as.matrix(get_counts(pb_seurat)[[ct]]), counts)))
+pb_seurat$design_audit
+```
+
+Keep the aggregation QC for excluded samples and cell types as well as this
+audit. For real labels, `condition_map = c(untreated = "Control", icb =
+"ConditionA", partner = "ConditionB", combination = "Combination")` can be
+passed to `check_design()`. Do not assume that Seurat metadata automatically
+transfers batch or subject information into the aggregated object.
+
+## Two gene engines and result extraction
+
+```{r genes}
+edge <- fit_interaction(pb, method = "edgeR", verbose = FALSE)
+wald <- fit_interaction(pb, method = "DESeq2", verbose = FALSE)
+stopifnot(result_status(edge) == "PASS", result_status(wald) == "PASS")
+interaction <- get_effects(wald, effect = "interaction")[[ct]]
+head(interaction[, c("gene", "log2_fold_change", "standard_error",
+  "statistic", "p_value", "fdr", "model_status")])
+partner_vs_control <- get_effects(wald, effect = "main_b")[[ct]]
+icb_vs_control <- get_effects(wald, effect = "main_a")[[ct]]
+```
+
+`main_a` is the ICB effect with Partner absent; `main_b` is the Partner
+effect with ICB absent. These are not effects averaged across both levels.
+There is no public Combination-versus-ICB contrast extractor in 0.2.3.
+That contrast needs a native engine contrast of betaB + betaAB, including
+covariance for uncertainty; adding two standard errors or reusing the
+interaction P value is incorrect.
+
+edgeR retains its native logFC, QL F, P and BH FDR; SE/CI remain NA.
+DESeq2 retains unshrunk log2 fold change and matching native Wald SE/statistic.
+Missing P/FDR values are not evidence of no interaction. Inspect warnings,
+model convergence and `get_models(wald)` before interpretation. FDR is assessed
+within cell type and effect, rather than across all analyses in a project.
+
+## GSVA or ssGSEA and limma program interaction
+
+Use species-appropriate gene sets with matching identifiers and predefined
+cell-type scope. These synthetic sets exist only to demonstrate the API.
+
+```{r programs}
+sets <- setNames(lapply(0:5, function(i) paste0("gene", i * 30 + 1:30)),
+  paste0("program", 1:6))
+scores <- score_programs(pb, sets, method = "GSVA", prior_count = 1,
+  min_genes = 5L, min_coverage = 0.5, kcdf = "Gaussian", verbose = FALSE)
+program_fit <- fit_program_interaction(scores, inference_scale = "raw",
+  verbose = FALSE)
+stopifnot(result_status(scores) == "PASS", result_status(program_fit) == "PASS")
+scores$coverage
+head(get_program_effects(program_fit))
+head(as.data.frame(scores))
+ssgsea <- score_programs(pb, sets, method = "ssGSEA", verbose = FALSE)
+stopifnot(result_status(ssgsea) == "PASS")
+```
+
+Count input uses expression filtering and TMM log-CPM. Program interaction
+is `Combination - ConditionA - ConditionB + Control` on continuous scores.
+Raw and within-study z scores have different units; choose the inference scale
+explicitly. SE comes from limma (`stdev.unscaled * sqrt(s2.post)` for empirical
+Bayes fits). Fewer than three estimable programs use an unmoderated linear fit;
+inspect the `engine` column. Save coverage for excluded as well as retained
+programs. A score or interaction sign alone does not establish benefit.
+
+## Status, saving and next steps
+
+```{r save}
+result_status(wald)
+result_messages(wald)
+wald$failures
+get_qc(pb)
+file <- tempfile(fileext = ".rds")
+save_scfactorial(wald, file)
+restored <- read_scfactorial(file)
+stopifnot(identical(get_effects(restored), get_effects(wald)))
+unlink(file)
+```
+
+PASS/PARTIAL/FAIL describe processing. Audit/model PASS/EXPLORATORY/STOP
+describe design admission; preserve both. Malformed inputs can throw R errors;
+per-cell-type fitting failures are recorded in `$failures`. Never interpret an
+empty table as a negative result. Use TSV/CSV for portable result tables and
+save the parameters, warnings, input hashes and `sessionInfo()` alongside them.
+RDS persistence is intended for trusted local results.
+
+For optional enrichment see `?run_enrichment`. For advanced Meta, see the
+API and program-analysis vignettes: use comparable studies without significance
+prefiltering. Gene Meta requires verified DESeq2 effects and matching Wald SE;
+edgeR QL is ineligible. Program Meta requires matching scoring protocol and
+scale. Neither Meta API automatically runs leave-one-study-out refits.
+
+The portable GSE217160 example is described in `REAL_DATA_EXAMPLE.md` in the
+source tree. It reproduces an existing software result and does not require
+the original project Seurat files or local project paths.

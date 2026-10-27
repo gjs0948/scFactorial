@@ -1,3 +1,16 @@
+# scFactorial 0.2.3
+
+Release candidate prepared 2026-10-27; publication pending channel verification.
+
+* Added an executable beginner tutorial for audited Seurat and raw pseudobulk
+  inputs, both gene engines, GSVA/ssGSEA programs, extraction and interpretation.
+* Documented source installation, required/optional dependencies and the fixed
+  input/audit/output/error contract for integrations using the public API.
+* Documented a portable original-label GSE217160 text example and its expected
+  outputs. Historical project paths are no longer the beginner entry point.
+* Confirmed gaojs as author/maintainer and copyright holder.
+* No statistical engine, public function signature or object schema changed.
+
 # scFactorial 0.2.2.9000
 
 * Small DESeq2 matrix inputs use the full variance-stabilizing transformation

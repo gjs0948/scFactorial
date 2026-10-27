@@ -1,48 +1,63 @@
 # scFactorial
 
-`scFactorial` is an R package under active development for modular analysis of
-single-cell RNA-seq experiments with a 2 x 2 factorial design.
+scFactorial is a general R package for biological-sample pseudobulk analysis
+of single-cell RNA-seq experiments with a 2 x 2 factorial design. It uses
+established edgeR QL, DESeq2 Wald and GSVA/ssGSEA plus limma methods; it does
+not introduce a new statistical test.
 
-The package operates on Seurat objects and separates design validation,
-pseudobulk aggregation, interaction modeling, enrichment, optional drug
-repositioning, and cross-study random-effects meta-analysis.
+Version **0.2.3 is a release candidate**, prepared 2026-10-27. A local source
+archive is not a public release. A verified publication address is pending;
+CRAN and Bioconductor submission are separate future decisions.
 
-Raw pseudobulk matrices can also be analyzed directly:
+- [Installation and dependencies](INSTALL.md)
+- [Start here: executable Seurat and matrix tutorial](vignettes/getting-started.Rmd)
+- [Real text-input example and expected outputs](REAL_DATA_EXAMPLE.md)
+- [Integration contract: input, audit, calls, output and errors](vignettes/api-contract.Rmd)
+- [Matrix audit details](vignettes/matrix-input.Rmd)
+- [Program analysis and advanced Meta](vignettes/program-analysis.Rmd)
+- [Changes](NEWS.md)
+
+After installation, use `vignette("getting-started", package = "scFactorial")`.
+The package supports Seurat raw-count aggregation and raw gene-by-sample
+pseudobulk matrices. The audited matrix entry point is:
 
 ```r
-audit <- audit_sample_design(
-  sample_metadata, independent_samples = TRUE,
-  independence_source = "Independent animals confirmed in the experiment records"
-)
+library(scFactorial)
+# counts: raw integer gene-by-sample matrix; samples: one row per sample
+# Declare independence only when supported by experimental records.
 pb <- pseudobulk_from_matrix(
-  counts, sample_metadata, celltype = "Macrophage",
+  counts, samples, celltype = "Macrophage",
   independent_samples = TRUE,
-  independence_source = "Independent animals confirmed in the experiment records"
+  independence_source = "Independent animals confirmed in experiment records"
 )
-fit <- fit_interaction(pb, method = "edgeR")
-effects <- get_effects(fit)$Macrophage
+pb$design_audit
+if (result_status(pb) != "FAIL") {
+  fit <- fit_interaction(pb, method = "edgeR")
+  result_status(fit)
+  fit$failures
+  effects <- get_effects(fit, effect = "interaction")
+}
 ```
 
-Here `counts` is a raw integer gene-by-sample matrix. `sample_metadata` has
-`sample_id`, binary `factor_A`/`factor_B`, and optional `subject_id` and
-`n_cells`. Only declare independence when supported by experiment records.
-STOP strata are excluded, and exploratory admission requires
-`include_exploratory = TRUE`. This interface does not fit repeated-measures,
-shared-control, or multiple-batch models. Missing batch/cell-count information
-is explicitly unassessed. See the [matrix-input tutorial](vignettes/matrix-input.Rmd).
+`samples` contains `sample_id`, binary `factor_A`/`factor_B`, and available
+cell-count, subject, pairing and batch information. The model supports
+independent samples without batch adjustment. STOP strata are excluded;
+EXPLORATORY admission must be explicit. Missing batch/cell-count information
+is unassessed. The Seurat convenience pipeline does not perform the full
+independence audit; follow the beginner tutorial for audited Seurat analysis.
 
-See the [complete workflow](vignettes/complete-workflow.Rmd) for an end-to-end
-example covering factorial modeling, enrichment, ASGARD drug repositioning,
-and positive simulation of the interaction signature.
+For ICB combinations use A=ICB, B=Partner. Interaction is betaAB in
+`~ A + B + A:B`; Combination versus ICB is betaB + betaAB and has no public
+contrast extractor in this version. No interaction on the original mean
+scale means `mu11 = mu10 * mu01 / mu00`. Interaction does not establish
+pharmacological synergy or clinical benefit.
 
-The current revision application uses seven mouse studies with original
-`ImmGenData_labels_major`, a 50-cell main threshold and separate 20/100-cell
-sensitivity analyses. It includes edgeR/DESeq2, mouse programs with GSVA/limma,
-and comparable-tissue gene/program Meta and GSEA. Drug prediction and simulation
-in the historical complete-workflow tutorial are optional legacy capabilities
-and are outside this revision's scope.
+edgeR preserves native logFC/F/P/FDR and does not infer SE/CI. Gene Meta
+requires qualified unshrunk DESeq2 effects and matching Wald SE, without
+significance prefiltering. Program SE comes from limma; Meta separates raw/z
+scales and scoring methods. Comparability of tissue, annotation, thresholds
+and protocols must be established by the analyst.
 
-edgeR QL SE/CI are not inferred from F statistics. Gene Meta verifies unshrunk
-DESeq2 effects and their matching Wald SE; program Meta keeps raw/z score scales
-and scoring methods separate. Prepare comparable tissue, annotation, threshold
-and scoring-protocol inputs for each call. Neither Meta API runs LOSO refits.
+Cell-proportion and drug-repositioning modules are optional. The historical
+[complete workflow](vignettes/complete-workflow.Rmd) covers drug analysis;
+these external services are outside the core release validation scope.

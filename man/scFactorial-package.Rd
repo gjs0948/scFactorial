@@ -13,18 +13,17 @@ synthesis of 2 x 2 factorial single-cell RNA-seq experiments.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://gaojs.github.io/scFactorial/}
-  \item \url{https://github.com/gaojs/scFactorial}
-  \item Report bugs at \url{https://github.com/gaojs/scFactorial/issues}
+  \item \url{https://github.com/gjs0948/scFactorial}
+  \item Report bugs at \url{https://github.com/gjs0948/scFactorial/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: scFactorial Developers \email{scfactorial@example.org}
+\strong{Maintainer}: gaojs \email{gjs652564675@163.com}
 
 Authors:
 \itemize{
-  \item scFactorial Developers \email{scfactorial@example.org}
+  \item gaojs \email{gjs652564675@163.com}
 }
 
 }

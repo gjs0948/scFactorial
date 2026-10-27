@@ -98,3 +98,141 @@ Use `get_counts()`, `get_effects()`, `get_models()`, `get_enrichment()`,
 `get_drugs()`, `get_meta()`, and `get_pathway_concordance()` to access stage content. Use
 `save_scfactorial()` and `read_scfactorial()` for schema-validated RDS
 persistence.
+
+## Integration contract 0.2.3
+
+This section fixes the package-side contract for the website and other clients.
+It specifies public package calls; it does not add a web service or another
+statistical implementation. Package version is 0.2.3; object schema remains
+0.2.0. Pin the exact source archive SHA256 from the delivery manifest alongside
+the package version. Candidate publication is pending channel verification.
+
+### Input
+
+Prefer raw pseudobulk text matrices and sample tables. A count TSV has first
+column `gene`, unique nonempty gene IDs and uniquely named sample columns.
+Each matrix is raw, finite, nonnegative integer gene-by-sample counts. Metadata
+has one row per sample: `sample_id`, `factor_A`, `factor_B` (0/1), and available
+`n_cells`, `subject_id`, `pair_id`, `repeated_measure`, `shared_control`, `batch`
+and `batch_id`. Match matrix/table IDs exactly. For multiple cell types, pass
+matching named lists; use per-cell-type sample counts and coverage. Gene IDs
+must match the species and identifiers of any submitted gene sets, represented
+as a uniquely named list of character vectors. Program scope must be explicit.
+
+The client must obtain the independent-sample declaration and its source from
+the submitter's experimental records. Do not fabricate subject IDs or drop
+known design fields. This interface supports independent samples without
+batch/covariate adjustment. Correlated samples, shared controls and multiple
+batches are unsupported. Missing batch or cell counts remain unassessed.
+
+For Seurat, use `check_design()` then `make_pseudobulk()` on a verified complete
+raw count layer. Transfer the original sample-record design fields separately
+and pass retained matrices through `pseudobulk_from_matrix()` for the same
+audit. `check_design()`/`run_scfactorial()` alone are not the independence audit.
+See `getting-started` for executable calls. Preserve aggregation exclusions.
+
+### Audit and calls
+
+Keep both status vocabularies separate:
+
+| Layer | Values | Client action |
+|---|---|---|
+| Object processing (`result_status`) | PASS / PARTIAL / FAIL | Inspect stage results, messages and failures |
+| Design admission (`audit_status`, `model_status`) | PASS / EXPLORATORY / STOP | Gate inference and retain evidence category |
+
+PASS defaults to >=3 eligible independent samples in each of four groups,
+after per-cell-type filtering at >=50 cells/sample when counts are supplied.
+Two per group below the PASS threshold is EXPLORATORY; explicit
+`include_exploratory = TRUE` is required to admit it. STOP is never admitted.
+These are inclusion rules, not power guarantees. Never convert FAIL/STOP or
+an empty effect table into a completed negative finding.
+
+```{r integration, eval=FALSE}
+audit <- audit_sample_design(sample_metadata,
+  celltype = celltype, independent_samples = independent_samples,
+  independence_source = independence_source, min_cells_per_sample = 50L,
+  min_samples_per_condition = 3L)
+
+pb <- pseudobulk_from_matrix(counts, sample_metadata, celltype = celltype,
+  independent_samples = independent_samples,
+  independence_source = independence_source, min_cells_per_sample = 50L,
+  min_samples_per_condition = 3L, include_exploratory = FALSE)
+if (result_status(pb) == "FAIL") stop("No admitted cell types; inspect audit")
+fit <- fit_interaction(pb, method = "edgeR", min_count = 10L, alpha = 0.05)
+# Alternative: method = "DESeq2". Preserve each engine's provenance.
+effects <- get_effects(fit, effect = "interaction")
+
+scores <- score_programs(pb, gene_sets, program_celltypes = program_scope,
+  method = "GSVA", prior_count = 1, min_genes = 5L, min_coverage = 0.5,
+  kcdf = "Gaussian")
+program <- fit_program_interaction(scores, inference_scale = "raw")
+program_effects <- get_program_effects(program)
+```
+
+One scoring method and inference scale per call. `method = "ssGSEA"` is an
+alternative scoring call. Use serial BiocParallel execution unless worker
+resource policy has been defined by the host. Optional Meta must receive
+comparable fitted studies; it must not refit counts in another implementation.
+
+### Output
+
+Use accessors for results; the following documented fields also carry audit
+and diagnostic information. Preserve them in the client export:
+
+| Stage | Tables/fields |
+|---|---|
+| Audit | `as.data.frame(audit)`, `get_qc(audit)`, `audit$sample_qc` |
+| Pseudobulk | `pb$design_audit`, `pb$design_checks`, `pb$sample_qc`, `get_qc(pb)` |
+| Gene | `get_effects(fit)` named by cell type, `fit$failures`, `result_messages(fit)` |
+| Program scores | `as.data.frame(scores)`, `get_scores(scores)`, `scores$coverage`, `scores$failures` |
+| Program effects | `get_program_effects(program)`, `program$failures` |
+| Models | `get_models(fit)` for trusted local diagnostics |
+
+Gene tables include `gene`, `log2_fold_change`, `standard_error`, `statistic`,
+`p_value`, `fdr` and, for audited inputs, `model_status`. Preserve native
+`precision_source`/`effect_source` when present. edgeR exposes QL F and
+test degrees of freedom; SE/CI are NA and must remain missing. DESeq2 provides
+unshrunk effects and matching Wald SE/statistic. Program tables include
+`program_id`, `celltype`, `effect`, `standard_error`, `statistic`, `p_value`,
+`fdr`, `scoring_method`, `inference_scale`, `engine` and audit `model_status`.
+Program SE comes from limma. Never interpret raw and z units interchangeably.
+
+Export unfiltered result tables as TSV/CSV with missing values preserved,
+plus input SHA256, parameters, package/archive identity, dependency versions,
+`sessionInfo()`, warnings, audit and processing statuses. For a web job,
+put these in a job-owned output directory and expose downloads using the
+host's file handling. `save_scfactorial()`/`read_scfactorial()` support trusted
+local persistence; they are not an untrusted upload validation interface.
+
+`get_effects()` accepts only `interaction`, `main_a`, `main_b`. A=ICB, B=Partner:
+`main_b` is Partner versus Control (betaB), whereas Combination versus ICB
+requires betaB + betaAB. Version 0.2.3 has no public extractor for that combined
+contrast. Do not label an interaction table as Combination versus ICB or infer
+contrast uncertainty by adding marginal SEs. Use the native fitted-engine
+contrast if a future separately reviewed client requires it.
+
+### Errors and completion
+
+The package may throw for malformed input or unsupported arguments. Wrap calls
+with `tryCatch()` at the application boundary and record `conditionMessage()`.
+Capture warnings with `withCallingHandlers()` and retain them, even if the
+client routes them out of the console. Do not parse error prose as a stable
+machine code: the package does not expose a numbered error-code API.
+
+Recommended client-owned job states (not new package return values):
+
+| State | Meaning |
+|---|---|
+| INPUT_ERROR | Parsing, matrix validation or argument error; no inference |
+| AUDIT_STOP | No admitted strata; downloadable audit, no inference |
+| RUNNING | An admitted analysis is executing |
+| COMPLETE | Requested stages succeeded; evidence labels and warnings retained |
+| PARTIAL | Some requested strata/stages failed; successful tables retained |
+| FAILED | No usable requested model result or an uncaught runtime failure |
+
+Check `result_status()` after every stage; inspect `$failures` for fitting
+stages and preserve messages even for PASS. A completed exploratory job must
+still display EXPLORATORY. The host may add queue/cancellation states separately.
+Known missing batch information is a warning/limitation rather than proof of
+an unconfounded design. An interaction is not pharmacological synergy or
+clinical benefit, and unit tests are not comprehensive performance validation.
